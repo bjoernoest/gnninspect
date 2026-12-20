@@ -134,7 +134,7 @@ real `relate.connect`, so run `--dry-run` first on both scripts.
 ## Related
 
 The Neo4j → Cytoscape.js / Parquet / PyG tooling lives in the separate
-`neo4j-to-cytoscape` repository. `js/relate-wasm-loader` uses its
+`neo4j2cytoscape` repository. `js/relate-wasm-loader` uses its
 `cypher-to-elements` package as an optional peer.
 
 
