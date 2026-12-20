@@ -37,10 +37,8 @@ So there are no training or explaining stages here. There are adapters.
 | `vantage_relate/feedback.py` | verdicts, keyed on the pair so they outlive a retrain |
 | `vantage_relate/literature.py` | Europe PMC check: is this already reported? |
 | `scripts/package_zero_shot.py` | zero-shot run → `.rl` store |
-| `scripts/neo4j_load_cafa5.py` | CAFA5 data → Neo4j, plus the matching export config |
-| `scripts/neo4j_export.py`, `pyg_load.py` | Neo4j → Parquet snapshot → PyG |
 | `agent/` | read-only agent instructions, query cookbook, citation verifier |
-| `js/` | `cypher-to-elements` (Cypher → Cytoscape.js) and the Relate WASM loader |
+| `js/` | the Relate WASM loader and the evidence viewer |
 
 ## Zero-shot: the case that needs packaging
 
@@ -132,18 +130,8 @@ entirely on text mining is visible as such.
 
 ## Neo4j
 
-```bash
-python scripts/neo4j_load_cafa5.py \
-    --processed data_cafa5/processed \
-    --obo data_cafa5/raw/eval/full_evaluation/go-basic.obo \
-    --string-dir data_cafa5/raw/string/v11.5 \
-    --aspect BPO --out neo4j_import/
-```
-
-Writes CSVs plus `load.cypher` and `export_schema.yaml`, so the graph can be
-read straight back out with `neo4j_export.py`. CSV is the default mode because
-the propagated BPO matrix has tens of millions of non-zeros and no driver loop
-will finish; `--mode bolt` exists for a subset.
+The Neo4j → Cytoscape.js / Parquet / PyG tooling, and the CAFA5 loader, now live in the separate
+`neo4j-to-cytoscape` repository. `js/relate-wasm-loader` uses its `cypher-to-elements` package as an optional peer.
 
 Annotation edges carry `propagated: true`, because the matrix is propagated —
 a protein annotated to a term is annotated to its ancestors too. That is what
@@ -154,7 +142,7 @@ of curated annotations.
 
 ```bash
 cd relate && for t in tests/test_*.py; do python3 "$t" || break; done
-cd js/cypher-to-elements && npm test
+cd js/relate-wasm-loader && npm test
 ```
 
 The adapters are tested **against the real tables** when pointed at them:
