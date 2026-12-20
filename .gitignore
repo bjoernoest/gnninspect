@@ -1,0 +1,18 @@
+# Generated evidence: these carry REAL predictions from the CAFA5 work --
+# accessions, GO terms, scores, logit decompositions, AP against the parent
+# baseline. Same class of output as reports/**/predictions*.tsv, which the
+# repository root already excludes. Regenerate them with
+# scripts/export_evidence_json.py; do not commit them.
+js/evidence-viewer/evidence.json
+js/evidence-viewer/evidence.js
+js/evidence-viewer/*_viewer.html
+evidence/
+*.rl
+
+# Node
+js/*/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.litcache/

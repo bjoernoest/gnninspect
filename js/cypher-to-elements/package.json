@@ -1,0 +1,43 @@
+{
+  "name": "cypher-to-elements",
+  "version": "0.1.0",
+  "description": "Convert Cypher results from any driver into Cytoscape.js elements, with deduplication, path expansion and dangling-edge handling",
+  "type": "module",
+  "main": "./cypher-to-elements.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./cypher-to-elements.js"
+    }
+  },
+  "files": [
+    "cypher-to-elements.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:unit": "node --test test/converter.test.js"
+  },
+  "keywords": [
+    "cypher",
+    "neo4j",
+    "cytoscape",
+    "cytoscape.js",
+    "graph",
+    "graph-visualization",
+    "relate"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "dependencies": {},
+  "devDependencies": {
+    "cytoscape": "^3.30.0",
+    "neo4j-driver": "^5.25.0"
+  }
+}
