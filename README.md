@@ -1,4 +1,4 @@
-# gnninspect
+# GNNInspect
 
 **A prediction is only useful if someone can check it.**
 
@@ -62,6 +62,25 @@ The run above explains the same papers as the committed demo when given
 The result is a graph store, so "which part of the score leads for rare
 objects" is one query instead of a reread of a report. A static viewer and a
 read-only agent read the same store.
+
+## A prediction as an argument
+
+Each prediction is stored as a Toulmin-style argument (Toulmin, *The Uses of
+Argument*, 1958). A reader checks an argument by asking for each part in turn:
+
+| Toulmin | question | in the store |
+| --- | --- | --- |
+| claim | what is proposed? | `Prediction`: subject, object, score |
+| grounds | on what evidence? | `EvidenceEdge`: the links the explanation kept, with their weights |
+| warrant | why does that evidence bear on the claim? | `Explanation`: the method that ties those links to the score |
+| backing | what else supports the warrant? | added layers: literature candidates, annotation provenance, other networks |
+| qualifier | how strongly is it claimed? | the score, and the explanation's fidelity and sparsity |
+| rebuttal | when would it not hold? | sanity flags (`support_is_circular`, `hub_concentration`, `ancestor_already_annotated`) and `refuted` verdicts |
+
+The frame makes an empty part visible. A prediction with grounds but no
+warrant, or a warrant whose fidelity was never computed, shows up as such
+rather than as a gap nobody notices. Backing stays a candidate: a literature
+edge says a paper may report the link, not that it does.
 
 ## Bring your own model
 
