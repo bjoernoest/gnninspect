@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[2])]
 
 from vantagego_adapters import zero_shot as zs
-from prediction_evidence.package_relate import write_package
+from gnninspect.package_relate import write_package
 
 
 def main(argv=None):

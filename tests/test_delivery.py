@@ -4,10 +4,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from prediction_evidence.brief import (
+from gnninspect.brief import (
     disconfirmers, interpret_flags, render_brief,
 )
-from prediction_evidence.feedback import (
+from gnninspect.feedback import (
     FeedbackStore, INFORMATIVE, Verdict, VERDICTS, pair_key, split_pair,
 )
 

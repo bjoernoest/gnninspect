@@ -168,7 +168,7 @@ def _as_dict(row: Any) -> dict:
 def main(argv=None):
     """Record a scientist's verdict.
 
-        python -m prediction_evidence.feedback --store feedback.rl \
+        python -m gnninspect.feedback --store feedback.rl \
             --gene ENSG00000012048 --term GO:0006281 \
             --verdict refuted --by "A. Scientist" --note "no change in the assay"
     """

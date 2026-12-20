@@ -1,13 +1,13 @@
 # Literature check
 
 ```bash
-python -m gnn_pipeline.literature \
+python -m gnninspect.literature \
     --explanations runs/v1/explanations.json \
     --snapshot export/gene_go_2026_12 \
     --cache .litcache --contact you@institute.example \
     --out runs/v1/literature.json
 
-python -m gnn_pipeline.brief --store evidence/v1.rl --out briefs/ \
+python -m gnninspect.brief --store evidence/v1.rl --out briefs/ \
     --literature runs/v1/literature.json --feedback feedback.rl
 ```
 

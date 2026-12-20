@@ -6,11 +6,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from prediction_evidence.evidence import (
+from gnninspect.evidence import (
     EvidenceEdge, Explanation, Prediction, edge_key, evidence_type_shares,
     hub_concentration, prediction_id, sanity_flags, select_predictions,
 )
-from prediction_evidence.package_relate import (
+from gnninspect.package_relate import (
     EvidenceWriter, _clean, add_evidence_source, method_slug, q, write_literature,
     write_package,
 )

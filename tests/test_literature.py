@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from prediction_evidence.literature import (
+from gnninspect.literature import (
     Article, EuropePMC, Finding, LiteratureError, RateLimited, build_query,
     check_pair, clean_phrase, parse_response, tier_article, usable_terms,
 )

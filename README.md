@@ -1,4 +1,4 @@
-# prediction-evidence
+# gnninspect
 
 **A prediction is only useful if someone can check it.** This turns a model's
 prediction plus whatever explains it into a portable, queryable evidence package:
@@ -26,12 +26,12 @@ read-only agent read the same store.
 
 | path | content |
 | --- | --- |
-| `prediction_evidence/evidence.py` | the schema: Prediction, Explanation, EvidenceEdge, sanity flags |
-| `prediction_evidence/package_relate.py`, `package.py` | write a package to a Relate store, and add layers later |
-| `prediction_evidence/literature.py` | Europe PMC check: is this already reported? |
-| `prediction_evidence/brief.py` | one-page briefs for a bench scientist |
-| `prediction_evidence/feedback.py` | verdicts, keyed on the pair so they outlive a retrain |
-| `prediction_evidence/gaf.py`, `provenance.py` | optional, gene-ontology specific: collapse annotation provenance |
+| `gnninspect/evidence.py` | the schema: Prediction, Explanation, EvidenceEdge, sanity flags |
+| `gnninspect/package_relate.py`, `package.py` | write a package to a Relate store, and add layers later |
+| `gnninspect/literature.py` | Europe PMC check: is this already reported? |
+| `gnninspect/brief.py` | one-page briefs for a bench scientist |
+| `gnninspect/feedback.py` | verdicts, keyed on the pair so they outlive a retrain |
+| `gnninspect/gaf.py`, `provenance.py` | optional, gene-ontology specific: collapse annotation provenance |
 | `agent/` | read-only agent instructions, query cookbook, citation verifier |
 | `js/evidence-viewer`, `js/relate-wasm-loader` | static viewer, and the browser loader for a store |
 | `examples/vantagego/` | the worked example: adapters for a protein-function GNN, with its export and packaging scripts |
@@ -40,7 +40,7 @@ read-only agent read the same store.
 
 An adapter yields `Prediction`, `Explanation` and `EvidenceEdge` objects from
 whatever your model wrote. `examples/vantagego/vantagego_adapters/` has two:
-read them for the pattern. Nothing in `prediction_evidence/` imports them.
+read them for the pattern. Nothing in `gnninspect/` imports them.
 
 ## The example: protein function
 
@@ -67,7 +67,7 @@ Evidence accumulates. A store written from a model run takes further layers
 without being rebuilt:
 
 ```python
-from prediction_evidence.package_relate import add_evidence_source, write_literature
+from gnninspect.package_relate import add_evidence_source, write_literature
 
 add_evidence_source(conn, predictions, source="biogrid",
                     node_labels={"Protein"}, rel_types={"BIOGRID"},
@@ -134,7 +134,7 @@ real `relate.connect`, so run `--dry-run` first on both scripts.
 ## Related
 
 The Neo4j → Cytoscape.js / Parquet / PyG tooling lives in the separate
-`neo4j2cytoscape` repository. `js/relate-wasm-loader` uses its
+`cypher2cytoscape` repository. `js/relate-wasm-loader` uses its
 `cypher-to-elements` package as an optional peer.
 
 
@@ -171,7 +171,7 @@ test suite checks on the real v4 tables that they sum to the logit.
 ### Frozen GNN
 
 ```bash
-python -m prediction_evidence.package --snapshot ... --explanations ... --out ...
+python -m gnninspect.package --snapshot ... --explanations ... --out ...
 ```
 
 The `vantagego` adapter reads `cases.tsv` and `neighbours.tsv`, keeping the

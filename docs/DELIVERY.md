@@ -6,7 +6,7 @@ scientist can act on.
 ## Briefs
 
 ```bash
-python -m gnn_pipeline.brief --store evidence/v1.rl --out briefs/ \
+python -m gnninspect.brief --store evidence/v1.rl --out briefs/ \
     --feedback feedback.rl --limit 20
 ```
 
@@ -36,7 +36,7 @@ and an overclaim.
 ## Feedback
 
 ```bash
-python -m gnn_pipeline.feedback --store feedback.rl \
+python -m gnninspect.feedback --store feedback.rl \
     --gene ENSG00000012048 --term GO:0006281 \
     --verdict refuted --by "A. Scientist" --note "no change in the reporter assay"
 ```

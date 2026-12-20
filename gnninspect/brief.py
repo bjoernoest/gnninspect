@@ -240,7 +240,7 @@ def render_brief(
 def main(argv=None):
     """Generate briefs from an evidence package.
 
-        python -m prediction_evidence.brief --store evidence/v1.rl --out briefs/ \
+        python -m gnninspect.brief --store evidence/v1.rl --out briefs/ \
             --feedback feedback.rl --limit 20
     """
     import argparse
@@ -255,7 +255,7 @@ def main(argv=None):
     ap.add_argument("--feedback", default=None,
                     help="feedback store, to include history and skip settled pairs")
     ap.add_argument("--literature", default=None,
-                    help="literature.json from gnn_pipeline.literature")
+                    help="literature.json from gnninspect.literature")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--max-hub", type=float, default=0.5)
     ap.add_argument("--include-weak", action="store_true",

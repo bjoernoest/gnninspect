@@ -453,7 +453,7 @@ def write_literature(
 ) -> dict[str, int]:
     """Attach Europe PMC candidates to predictions already in the store.
 
-    ``findings`` is keyed by pair, as gnn_pipeline's literature step writes it:
+    ``findings`` is keyed by pair, as gnninspect's literature step writes it:
     ``{f"{subject}\x1f{object}": finding.for_brief()}``, with ``papers`` added
     by ``Finding.papers()``.
 

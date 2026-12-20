@@ -429,7 +429,7 @@ def _names_from_snapshot(root: str) -> dict[str, dict]:
 def main(argv=None):
     """Check each predicted pair against Europe PMC.
 
-        python -m prediction_evidence.literature --explanations runs/v1/explanations.json \
+        python -m gnninspect.literature --explanations runs/v1/explanations.json \
             --snapshot export/gene_go_2026_12 --cache .litcache \
             --out runs/v1/literature.json
     """

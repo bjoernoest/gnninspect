@@ -1,6 +1,6 @@
 """Stage 4: assemble the Relate evidence package.
 
-    python -m prediction_evidence.package --snapshot export/gene_go_2026_12 \
+    python -m gnninspect.package --snapshot export/gene_go_2026_12 \
         --explanations runs/v1/explanations.json --out evidence/v1.rl
 
 Context is read from the SNAPSHOT, not from Neo4j, so the package shows the

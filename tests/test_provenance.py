@@ -4,10 +4,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from prediction_evidence.gaf import (
+from gnninspect.gaf import (
     Annotation, evidence_class, parse, parse_line,
 )
-from prediction_evidence.provenance import (
+from gnninspect.provenance import (
     MAX_DEPTH, ProvenanceIndex, provenance_flags,
 )
 

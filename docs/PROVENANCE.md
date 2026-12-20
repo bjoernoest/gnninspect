@@ -1,7 +1,7 @@
 # Annotation provenance
 
 ```bash
-python -m gnn_pipeline.package --snapshot export/gene_go_2026_12 \
+python -m gnninspect.package --snapshot export/gene_go_2026_12 \
     --explanations runs/v1/explanations.json \
     --gaf goa_human.gaf.gz --out evidence/v1.rl
 ```
