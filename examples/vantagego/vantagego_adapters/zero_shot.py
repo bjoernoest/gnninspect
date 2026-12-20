@@ -35,7 +35,7 @@ import logging
 from pathlib import Path
 from typing import Iterator
 
-from ..evidence import EvidenceEdge, Explanation, Prediction
+from prediction_evidence.evidence import EvidenceEdge, Explanation, Prediction
 from .vantagego import PROTEIN_LABEL, TERM_LABEL, _bool, _float, _int, safe_type
 
 log = logging.getLogger(__name__)

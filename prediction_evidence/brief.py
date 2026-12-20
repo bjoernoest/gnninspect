@@ -240,7 +240,7 @@ def render_brief(
 def main(argv=None):
     """Generate briefs from an evidence package.
 
-        python -m vantage_relate.brief --store evidence/v1.rl --out briefs/ \
+        python -m prediction_evidence.brief --store evidence/v1.rl --out briefs/ \
             --feedback feedback.rl --limit 20
     """
     import argparse

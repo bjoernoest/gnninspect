@@ -2,7 +2,7 @@
 # accessions, GO terms, scores, logit decompositions, AP against the parent
 # baseline. Same class of output as reports/**/predictions*.tsv, which the
 # repository root already excludes. Regenerate them with
-# scripts/export_evidence_json.py; do not commit them.
+# examples/vantagego/export_evidence_json.py; do not commit them.
 js/evidence-viewer/evidence.json
 js/evidence-viewer/evidence.js
 js/evidence-viewer/*_viewer.html

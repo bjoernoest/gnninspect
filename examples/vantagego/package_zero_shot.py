@@ -1,6 +1,6 @@
 """Package VantageGO zero-shot link predictions into a Relate store.
 
-    python scripts/package_zero_shot.py \
+    python examples/vantagego/package_zero_shot.py \
         --report reports/cafa5stack_ext/zero_shot/v4 \
         --rarity zero --out evidence/zs_v4.rl
 
@@ -17,10 +17,10 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[2])]
 
-from vantage_relate.adapters import zero_shot as zs
-from vantage_relate.package_relate import write_package
+from vantagego_adapters import zero_shot as zs
+from prediction_evidence.package_relate import write_package
 
 
 def main(argv=None):

@@ -6,11 +6,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vantage_relate.evidence import (
+from prediction_evidence.evidence import (
     EvidenceEdge, Explanation, Prediction, edge_key, evidence_type_shares,
     hub_concentration, prediction_id, sanity_flags, select_predictions,
 )
-from vantage_relate.package_relate import (
+from prediction_evidence.package_relate import (
     EvidenceWriter, _clean, add_evidence_source, method_slug, q, write_literature,
     write_package,
 )

@@ -5,9 +5,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[3])]
 
-from vantage_relate.adapters.vantagego import (
+from vantagego_adapters.vantagego import (
     RunQuality, build_predictions, contribution_split, read_cases,
     read_quality, relation_type, schema,
 )

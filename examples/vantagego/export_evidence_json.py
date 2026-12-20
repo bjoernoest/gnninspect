@@ -8,7 +8,7 @@ Two sources, same output:
 The first needs nothing installed and is the one to use while iterating on the
 page; the second is the real path once a store exists.
 
-    python scripts/export_evidence_json.py \
+    python examples/vantagego/export_evidence_json.py \
         --report reports/cafa5stack_ext/zero_shot/v4 \
         --rarity zero --out js/evidence-viewer/evidence.json
 """
@@ -19,9 +19,9 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[2])]
 
-from vantage_relate.adapters import zero_shot as zs
+from vantagego_adapters import zero_shot as zs
 
 VIEWER_SCHEMA = 2
 

@@ -31,7 +31,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Iterator
 
-from ..evidence import EvidenceEdge, Explanation, Prediction
+from prediction_evidence.evidence import EvidenceEdge, Explanation, Prediction
 
 log = logging.getLogger(__name__)
 

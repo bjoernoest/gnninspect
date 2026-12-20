@@ -4,10 +4,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vantage_relate.brief import (
+from prediction_evidence.brief import (
     disconfirmers, interpret_flags, render_brief,
 )
-from vantage_relate.feedback import (
+from prediction_evidence.feedback import (
     FeedbackStore, INFORMATIVE, Verdict, VERDICTS, pair_key, split_pair,
 )
 
