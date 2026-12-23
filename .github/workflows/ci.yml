@@ -1,0 +1,117 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    # The fake-connection tests prove the Cypher is assembled as intended;
+    # tests/test_relate.py is the one that proves the engine accepts it, so
+    # relate-db is installed here rather than left optional.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install relate
+        run: python -m pip install --upgrade pip && pip install relate-db
+      - name: Report the engine version under test
+        run: |
+          python - <<'PY'
+          import relate
+          db = relate.connect(":memory:")
+          for row in db.execute("CALL dbms.components()", {}):
+              print(row["name"], row["versions"])
+          PY
+      - name: Tests against fakes
+        run: |
+          for t in tests/test_agent.py tests/test_delivery.py \
+                   tests/test_literature.py tests/test_pipeline.py \
+                   tests/test_provenance.py \
+                   examples/vantagego/tests/test_*.py; do
+            echo "== $t"
+            python "$t" || exit 1
+          done
+      - name: Tests against a real Relate store
+        run: python tests/test_relate.py
+
+  loader:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js/relate-wasm-loader
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm test
+
+  browser:
+    # The loader's own tests run against a fake engine. This job opens a store
+    # written by the Python build in the real wasm engine, which is where the
+    # checkpoint-format mismatch showed up: the browser build reads JSON or
+    # Markdown checkpoints, never the Parquet ones Python writes by default.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install relate-db
+      - run: npm install @relate/relate-wasm
+        working-directory: js/relate-wasm-loader
+      - name: Write a package and transcode it for the browser
+        run: |
+          python - <<'PY'
+          import relate
+          from gnninspect.evidence import EvidenceEdge, Explanation, Prediction
+          from gnninspect.package_relate import write_package
+          from gnninspect.browser import republish_for_browser
+
+          evidence = [EvidenceEdge("G1", "INTERACTS_WITH", "G2", 0.9, 1,
+                                   "Gene", "Gene")]
+          prediction = Prediction("G1", "T1", "Gene", "Term", 0.9, "ci", "1",
+                                  explanation=Explanation("gnnexplainer",
+                                                          evidence, 100, 0.5))
+          conn = relate.connect("ci.rl")
+          write_package(conn, [prediction], node_labels={"Gene", "Term"},
+                        rel_types={"INTERACTS_WITH"},
+                        key_properties={"Gene": "ensembl_id", "Term": "go_id"})
+          conn.close()
+          republish_for_browser("ci.rl", "ci.web.rl")
+          PY
+      - name: Open it in the wasm engine
+        run: |
+          cd js/relate-wasm-loader
+          cat > ci-open.mjs <<'JS'
+          import { readFileSync } from "node:fs";
+          import * as pkg from "@relate/relate-wasm";
+          import { openRelate } from "./relate-loader.js";
+
+          const wasm = readFileSync(
+            "node_modules/@relate/relate-wasm/relate_bg.wasm");
+          const db = await openRelate({
+            bundle: new Uint8Array(readFileSync("../../ci.web.rl")),
+            pkg, wasm,
+          });
+          const { rows } = await db.query(
+            "MATCH (p:Prediction)-[:EXPLAINED_BY]->(x:Explanation) " +
+            "RETURN count(x) AS c");
+          if (rows[0].c !== 1) {
+            throw new Error(`expected one explanation, got ${rows[0].c}`);
+          }
+          console.log("the browser build opened the transcoded bundle");
+          JS
+          node ci-open.mjs

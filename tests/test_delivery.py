@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gnninspect.brief import (
-    disconfirmers, interpret_flags, render_brief,
+    disconfirmers, interpret_flags, missing_checks, render_brief,
 )
 from gnninspect.feedback import (
     FeedbackStore, INFORMATIVE, Verdict, VERDICTS, pair_key, split_pair,
@@ -195,7 +195,8 @@ brief = render_brief(
     {"gene_label": "BRCA1", "term_label": "DNA repair", "dst_key": "GO:0006281",
      "score": 0.913, "model": "runs/v1", "rank": 3,
      "flag_hub_concentration": 0.42, "flag_experimental_neighbours": 1,
-     "flag_support_is_circular": False},
+     "flag_support_is_circular": False, "flag_neighbours_with_term": 2,
+     "flag_ancestor_already_annotated": False},
     evidence=[
         {"source": "BRCA1", "rel_type": "INTERACTS_WITH", "target": "BARD1", "weight": 0.83},
         {"source": "BARD1", "rel_type": "ANNOTATED_TO", "target": "DNA repair", "weight": 0.61},
@@ -215,6 +216,23 @@ check("the unchecked literature step is called out",
       "Run the literature step before sending" in brief)
 check("the brief ends with the hypothesis caveat", "is a hypothesis" in brief)
 check("no caution section when nothing fires", "## Treat with caution" not in brief)
+
+# A package from a model with no ontology and no curated neighbourhood carries
+# none of the optional flags. Omitting them silently reads as a clean bill.
+bare = render_brief({"src_key": "a", "dst_key": "b", "score": 0.7,
+                     "flag_hub_concentration": 0.2})
+check("checks that did not run are named, not omitted",
+      "Not checked here" in bare
+      and "whether neighbours already carry the predicted label" in bare, bare)
+check("their absence is not presented as a pass",
+      "absence is not a pass" in bare)
+check("a package carrying every check says nothing about absent ones",
+      "Not checked here" not in brief)
+check("missing_checks lists exactly the absent ones",
+      missing_checks({"flag_support_is_circular": False,
+                      "flag_neighbours_with_term": None}) ==
+      ["whether neighbours already carry the predicted label",
+       "whether something broader is already recorded"])
 
 weak = render_brief({"src_key": "ENSG002", "dst_key": "GO:9", "score": 0.52,
                      "flag_support_is_circular": True,

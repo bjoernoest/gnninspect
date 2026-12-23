@@ -1,8 +1,8 @@
 # relate-wasm-loader
 
-> **Status: unverified.** Every test here runs against a fake `RelateDb`. This
-> code has never been executed against the real `@relate/relate-wasm` package,
-> a browser, or OPFS. Treat it as a starting point, not a dependency.
+> **Status: early.** The unit tests run against a fake `RelateDb`; CI also
+> opens a real store in the real `@relate/relate-wasm` engine under Node. Not
+> yet exercised in a browser, in a worker, or against OPFS.
 >
 > Unofficial, and not affiliated with Neo4j.
 
@@ -20,6 +20,20 @@ const relate = await openRelate({
 
 const { rows } = await relate.query("MATCH (n:Gene) RETURN n LIMIT 50");
 ```
+
+## The bundle has to carry JSON checkpoints
+
+The wasm build does not include the Parquet checkpoint codec, which is what the
+Python and CLI builds write by default. Open such a bundle and it fails with
+`parquet snapshot codec is not compiled into this build`. Transcode it first:
+
+```bash
+python -m gnninspect.browser --store evidence/v1.rl --out web/evidence.rl
+# or: relate clone --to-snapshot-format json evidence/v1.rl web/evidence.rl
+```
+
+The result is a normal `.rl` file that every build reads, and a few times
+larger, because JSON checkpoints do not compress the way Parquet does.
 
 ## Opening modes
 
@@ -77,9 +91,10 @@ and statement splitting with quotes, backticks and both comment styles. The
 `toElements` path is covered in both directions: converting when the optional
 peer is installed, and failing with a useful message when it is not.
 
-**Not covered:** the real package, a browser, a worker, and OPFS. The call
-signatures follow the published `relate.d.ts`, but verify `execute`'s envelope
-keys against the version you install before relying on any of this.
+**Not covered:** a browser, a worker, and OPFS. CI opens a transcoded store in
+the real engine under Node, which covers the call signatures and the envelope
+keys for the version it installs; the worker and OPFS paths are still only
+tested against the fake.
 
 ## License
 

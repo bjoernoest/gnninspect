@@ -90,9 +90,9 @@ FLAG_RULES: list[tuple[str, str, Callable[[Any], bool], Callable[[Any], str]]] =
                   f"many annotations per independent result.",
     ),
     (
-        "flag_term_already_on_gene", "caution",
+        "flag_object_already_on_subject", "caution",
         lambda v: v is True,
-        lambda v: "This term is already annotated to this gene in the snapshot.",
+        lambda v: "This label is already recorded on this subject in the snapshot.",
     ),
 ]
 
@@ -113,6 +113,30 @@ def interpret_flags(flags: dict[str, Any]) -> dict[str, list[str]]:
             if text not in out[section]:
                 out[section].append(text)
     return out
+
+
+#: (flag, what it would have checked). A package from a model with no ontology
+#: and no curated neighbourhood carries none of these, and a brief that simply
+#: omits them reads as though the checks passed.
+OPTIONAL_CHECKS: list[tuple[str, str]] = [
+    ("flag_support_is_circular",
+     "whether the supporting links are of a kind the model trained on"),
+    ("flag_neighbours_with_term",
+     "whether neighbours already carry the predicted label"),
+    ("flag_ancestor_already_annotated",
+     "whether something broader is already recorded"),
+]
+
+
+def missing_checks(flags: dict[str, Any]) -> list[str]:
+    """Checks this package carries no answer for.
+
+    A flag that is absent, or present but null, was never computed: the
+    adapter did not supply what it needs. Saying so is the difference between
+    "nothing was wrong" and "nobody looked".
+    """
+    return [description for name, description in OPTIONAL_CHECKS
+            if flags.get(name) is None]
 
 
 def disconfirmers(flags: dict[str, Any]) -> list[str]:
@@ -187,9 +211,17 @@ def render_brief(
                 f"{row.get('target', '?')}{suffix}"
             )
 
-    if reading["caution"]:
+    absent = missing_checks(flags)
+    if reading["caution"] or absent:
         lines += ["", "## Treat with caution", ""]
         lines += [f"- {s}" for s in reading["caution"]]
+        if absent:
+            lines.append(
+                "- Not checked here: "
+                + "; ".join(absent)
+                + ". These need a curated graph or an ontology the package does "
+                  "not carry, so their absence is not a pass."
+            )
 
     if quality:
         kept = quality.get("kept_edges")

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gnninspect — evidence for a model's predictions</title>
+<meta name="claude:search" content="An evidence viewer for machine-learning predictions: a list of predictions on the left, and for each one the subgraph its explanation rests on, the checks that passed or failed, and how much of the candidate evidence was kept. The demo data is a graph neural network predicting the topic of a Cora paper. Also called an explanation browser or a model-evidence inspector.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+<style>
+  :root {
+    --bg: #0e1013; --panel: #161a20; --panel-2: #1d222a; --line: #262c36;
+    --ink: #dfe4ea; --ink-dim: #8c96a3;
+    --subject: #4fb3a5; --object: #d9925f; --other: #6f7a88;
+    --pos: #5fb98f; --neg: #cc6f6f;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: grid; grid-template-columns: 330px 1fr; height: 100vh;
+  }
+  aside { background: var(--panel); border-right: 1px solid var(--line);
+          display: flex; flex-direction: column; min-height: 0; }
+  aside header { padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
+  aside h1 { margin: 0 0 3px; font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+  aside .meta { color: var(--ink-dim); font-size: 12px; font-family: var(--mono); }
+  .filters { padding: 10px 16px; border-bottom: 1px solid var(--line);
+             display: flex; gap: 6px; flex-wrap: wrap; }
+  .filters button {
+    background: var(--panel-2); color: var(--ink-dim); border: 1px solid var(--line);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--subject); }
+  ol { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; min-height: 0; }
+  ol li { border-bottom: 1px solid var(--line); }
+  ol button { width: 100%; text-align: left; background: none; border: 0;
+              color: inherit; padding: 11px 16px; cursor: pointer; display: grid; gap: 3px; }
+  ol button:hover { background: var(--panel-2); }
+  ol li[aria-current="true"] button { background: var(--panel-2);
+    box-shadow: inset 3px 0 0 var(--subject); }
+  .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .acc { font-family: var(--mono); font-size: 13px; }
+  .score { font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+  .termline { color: var(--ink-dim); font-size: 12px; overflow: hidden;
+              text-overflow: ellipsis; white-space: nowrap; }
+  .pips { display: flex; gap: 4px; }
+  .pip { width: 7px; height: 7px; border-radius: 50%; background: var(--other); }
+  .pip.warn { background: var(--neg); } .pip.good { background: var(--pos); }
+  main { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; min-height: 0; }
+  .head { padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
+  .head h2 { margin: 0 0 7px; font-size: 16px; font-weight: 600; font-family: var(--mono); }
+  .flags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .flag { font-size: 11.5px; padding: 2px 8px; border-radius: 4px;
+          background: var(--panel-2); border: 1px solid var(--line); color: var(--ink-dim); }
+  .flag.good { color: var(--pos); border-color: #2f5c48; }
+  .flag.warn { color: var(--neg); border-color: #5c3434; }
+  .flag b { font-weight: 600; color: inherit; }
+  #cy { width: 100%; height: 100%; min-height: 0; }
+  #cy .nograph { padding: 24px 20px; color: var(--ink-dim); font-size: 12.5px; }
+  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--ink-dim);
+            padding: 0 20px 10px; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+         margin-right: 5px; vertical-align: 1px; }
+  .panel { border-top: 1px solid var(--line); padding: 12px 20px 18px;
+           max-height: 42vh; overflow-y: auto; }
+  .panel h3 { margin: 0 0 2px; font-size: 12px; font-weight: 600;
+              text-transform: uppercase; letter-spacing: .06em; color: var(--ink-dim); }
+  .panel .note { margin: 0 0 10px; font-size: 12px; color: var(--ink-dim); }
+  .method { margin-bottom: 16px; }
+  .method h4 { margin: 0 0 3px; font-size: 13px; font-weight: 600;
+               display: flex; align-items: baseline; gap: 8px; }
+  .method .quality { font-family: var(--mono); font-size: 11.5px; color: var(--ink-dim);
+                     font-weight: 400; }
+  .bar { display: grid; grid-template-columns: 1fr 120px 60px; gap: 10px;
+         align-items: center; margin-bottom: 3px; }
+  .bar .name { font-family: var(--mono); font-size: 11.5px; color: var(--ink-dim);
+               overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar .track { position: relative; height: 12px; background: var(--panel-2);
+                border-radius: 3px; overflow: hidden; }
+  .bar .fill { position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 2px; }
+  .bar .val { font-family: var(--mono); font-size: 11.5px; text-align: right; }
+  .more { font-size: 11.5px; color: var(--ink-dim); font-style: italic; }
+  table.kv { border-collapse: collapse; font-size: 12px; }
+  table.kv td { padding: 1px 12px 1px 0; vertical-align: top; }
+  table.kv td.k { font-family: var(--mono); color: var(--ink-dim); }
+  .empty { padding: 40px 20px; color: var(--ink-dim); }
+  a { color: var(--subject); }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Evidence packages</h1>
+    <div class="meta" id="source">loading…</div>
+  </header>
+  <div class="filters" id="filters"></div>
+  <ol id="cases"></ol>
+</aside>
+
+<main>
+  <div class="head">
+    <h2 id="title">—</h2>
+    <div class="flags" id="flags"></div>
+  </div>
+  <div id="cy"></div>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--subject)"></span>subject</span>
+    <span><span class="dot" style="background:var(--object)"></span>predicted label</span>
+    <span><span class="dot" style="background:var(--other)"></span>neighbour</span>
+    <span><span class="dot" style="background:var(--pos)"></span>raises the score</span>
+    <span><span class="dot" style="background:var(--neg)"></span>lowers it</span>
+    <span>thickness = weight in the mask</span>
+  </div>
+  <div class="panel" id="panel"></div>
+</main>
+
+<script>
+(async function () {
+  // Served over http the page fetches evidence.json. Opened straight from
+  // disk it cannot -- fetch() of a local file is blocked -- so the exporter
+  // also writes evidence.js, which sets window.EVIDENCE, and that is loaded
+  // only as the fallback: asking for it first logs a 404 everywhere else.
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    const tag = document.createElement("script");
+    tag.src = src;
+    tag.onload = resolve;
+    tag.onerror = () => reject(new Error(`could not load ${src}`));
+    document.head.appendChild(tag);
+  });
+
+  let data = window.EVIDENCE;
+  if (!data) {
+    try {
+      const response = await fetch("evidence.json");
+      if (!response.ok) throw new Error(String(response.status));
+      data = await response.json();
+    } catch (err) {
+      try {
+        await loadScript("evidence.js");
+        data = window.EVIDENCE;
+      } catch (fallbackError) { /* reported below */ }
+    }
+  }
+  if (!data) {
+    document.getElementById("cases").innerHTML =
+      '<li class="empty">No evidence.json or evidence.js beside this page. ' +
+      'Run <code>python -m gnninspect.view --store &lt;package&gt;.rl ' +
+      '--out web/evidence.json --js</code> first.</li>';
+    return;
+  }
+
+  const cases = data.cases || [];
+  const layers = data.source.layers || [];
+  document.getElementById("source").textContent =
+    `${data.source.run || "package"} · ${cases.length} predictions`
+    + (layers.length ? ` · ${layers.join(", ")}` : "");
+
+  const flagOf = (c, name) => (c.flags || {})[name];
+  const hub = (c) => flagOf(c, "flag_hub_concentration");
+
+  // ---- filters ----------------------------------------------------------
+  const filterDefs = [
+    ["hub", "rests on one neighbour", (c) => (hub(c) ?? 0) >= 0.5],
+    ["circular", "no independent support",
+      (c) => flagOf(c, "flag_support_is_circular") === true],
+    ["wrong", "disagrees with the held-out label",
+      (c) => flagOf(c, "flag_matches_held_out_topic") === false],
+  ].filter(([, , test]) => cases.some(test));
+
+  const active = {};
+  const filterBar = document.getElementById("filters");
+  filterDefs.forEach(([key, label, test]) => {
+    const b = document.createElement("button");
+    b.textContent = `${label} (${cases.filter(test).length})`;
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      active[key] = !active[key];
+      b.setAttribute("aria-pressed", String(!!active[key]));
+      renderList();
+    };
+    filterBar.appendChild(b);
+  });
+
+  const visible = () => cases.filter((c) =>
+    filterDefs.every(([key, , test]) => !active[key] || test(c)));
+
+  // ---- cytoscape --------------------------------------------------------
+  // Drawn only if the library arrived. Everything that matters -- the
+  // predictions, the checks, the evidence and its weights -- is rendered
+  // without it, so a blocked or slow CDN costs the picture, not the page.
+  const cy = typeof cytoscape === "undefined" ? null : cytoscape({
+    container: document.getElementById("cy"),
+    style: [
+      { selector: "node", style: {
+          label: "data(label)", color: "#dfe4ea", "font-size": 11,
+          "font-family": "ui-monospace, Menlo, monospace",
+          "text-valign": "center", "text-halign": "center",
+          "text-outline-width": 2, "text-outline-color": "#0e1013",
+          width: 30, height: 30, "background-color": "#6f7a88" } },
+      { selector: ".subject", style: {
+          "background-color": "#4fb3a5", width: 56, height: 56,
+          "font-size": 12, shape: "round-rectangle" } },
+      { selector: ".object", style: {
+          "background-color": "#d9925f", width: 52, height: 52,
+          shape: "round-rectangle" } },
+      { selector: ".neighbour", style: {
+          "text-valign": "bottom", "text-margin-y": 3, "font-size": 10,
+          color: "#8c96a3" } },
+      { selector: "edge", style: {
+          width: "data(width)", "line-color": "data(colour)",
+          "curve-style": "bezier", "target-arrow-shape": "none" } },
+      { selector: ".predicts", style: {
+          width: 3, "line-color": "#d9925f", label: "data(label)",
+          "font-size": 11, color: "#d9925f",
+          "text-background-color": "#0e1013", "text-background-opacity": 1,
+          "text-background-padding": 2 } },
+    ],
+  });
+
+  function graphFor(c) {
+    const nodes = [
+      { data: { id: "subject", label: c.subject }, classes: "subject" },
+      { data: { id: "object", label: c.object }, classes: "object" },
+    ];
+    const edges = [{
+      data: { id: "pred", source: "subject", target: "object",
+              label: c.score == null ? "" : `${(c.score * 100).toFixed(0)}%`,
+              width: 3, colour: "#d9925f" },
+      classes: "predicts",
+    }];
+
+    const seen = new Set(["subject", "object"]);
+    const id = (key) => (key === c.subject ? "subject"
+      : key === c.object ? "object" : `n_${key}`);
+
+    // The model's own explanation drives the picture; a second method's
+    // evidence is listed in the panel rather than drawn over it.
+    const primary = (c.explanations || [])[0];
+    const evidence = (primary ? primary.evidence : []) || [];
+    const biggest = Math.max(1e-9, ...evidence.map((e) => Math.abs(e.weight)));
+
+    evidence.slice(0, 24).forEach((e, i) => {
+      [e.source, e.target].forEach((key) => {
+        if (key == null) return;
+        const nid = id(key);
+        if (seen.has(nid)) return;
+        seen.add(nid);
+        nodes.push({ data: { id: nid, label: String(key) }, classes: "neighbour" });
+      });
+      const magnitude = Math.abs(e.weight) / biggest;
+      edges.push({ data: {
+        id: `ev${i}`, source: id(e.source), target: id(e.target),
+        width: 1 + magnitude * 4,
+        colour: e.weight >= 0 ? "#34604d" : "#5c3a3a",
+      } });
+    });
+    return { nodes, edges };
+  }
+
+  // ---- panel ------------------------------------------------------------
+  function qualityLine(x) {
+    const bits = [];
+    // Never the kept count on its own: an explanation that kept 3 of 2,800 is
+    // not automatically crisp, it may just have a high threshold.
+    if (x.kept_edges != null && x.candidate_edges) {
+      bits.push(`kept ${x.kept_edges} of ${x.candidate_edges} candidate edges`);
+    }
+    if (x.sparsity != null) bits.push(`sparsity ${x.sparsity.toFixed(2)}`);
+    bits.push(x.fidelity == null
+      ? "fidelity not computed"
+      : `fidelity ${x.fidelity.toFixed(2)}`);
+    if (x.threshold != null) bits.push(`threshold ${x.threshold}`);
+    return bits.join(" · ");
+  }
+
+  function methodBlock(x) {
+    const evidence = x.evidence || [];
+    const biggest = Math.max(1e-9, ...evidence.map((e) => Math.abs(e.weight)));
+    const rows = evidence.slice(0, 8).map((e) => {
+      const magnitude = Math.abs(e.weight) / biggest * 100;
+      const colour = e.weight >= 0 ? "var(--pos)" : "var(--neg)";
+      return `<div class="bar">
+          <span class="name">${e.source ?? "?"} –${e.rel_type ?? "?"}→ ${e.target ?? "?"}</span>
+          <span class="track"><span class="fill"
+            style="width:${magnitude}%; background:${colour}"></span></span>
+          <span class="val" style="color:${colour}">${e.weight >= 0 ? "+" : ""}${e.weight.toFixed(2)}</span>
+        </div>`;
+    }).join("");
+    const hidden = evidence.length - 8;
+    return `<div class="method">
+        <h4>${x.method}<span class="quality">${qualityLine(x)}</span></h4>
+        ${rows || '<p class="note">No evidence edges in this explanation.</p>'}
+        ${hidden > 0 ? `<p class="more">+ ${hidden} more edge(s) in the store.</p>` : ""}
+      </div>`;
+  }
+
+  function layerBlock(layer) {
+    const items = (layer.items || []).map((item) => `
+        <tr><td class="k">${item.label}</td><td>${item.title || ""}${
+          item.title && item.detail ? " · " : ""}${item.detail || ""}</td></tr>`).join("");
+    return `<div class="method">
+        <h4>${layer.label || layer.source}
+          <span class="quality">${layer.status || ""}</span></h4>
+        ${layer.note ? `<p class="note">${layer.note}</p>` : ""}
+        ${items ? `<table class="kv">${items}</table>`
+                : '<p class="more">Nothing in this layer for this prediction.</p>'}
+      </div>`;
+  }
+
+  function show(c) {
+    document.getElementById("title").textContent = `${c.subject} → ${c.object}`;
+
+    const chips = [];
+    if (c.score != null) chips.push({ label: "score", value: c.score.toFixed(3), kind: "" });
+    chips.push(...(c.badges || []));
+    document.getElementById("flags").innerHTML = chips.map((b) =>
+      `<span class="flag ${b.kind || ""}"><b>${b.label}</b> ${b.value}</span>`).join("");
+
+    if (cy) {
+      cy.elements().remove();
+      cy.add(graphFor(c));
+      cy.layout({
+        name: "concentric",
+        concentric: (n) => n.hasClass("subject") ? 3 : n.hasClass("object") ? 2 : 1,
+        levelWidth: () => 1, minNodeSpacing: 30, padding: 30, animate: false,
+      }).run();
+      cy.fit(undefined, 40);
+    } else {
+      document.getElementById("cy").innerHTML =
+        '<p class="nograph">The graph library did not load, so the subgraph is '
+        + "not drawn. The evidence it would show is listed below, with its "
+        + "weights.</p>";
+    }
+
+    const shares = c.flags && c.flags.flag_evidence_type_shares;
+    document.getElementById("panel").innerHTML =
+      `<h3>What the prediction rests on</h3>
+       <p class="note">Weights order the evidence; they do not measure
+         causation. A prediction here is a hypothesis.${
+         shares ? ` Mask weight by relationship type: ${shares}.` : ""}</p>`
+      + (c.explanations || []).map(methodBlock).join("")
+      + (c.layers || []).map(layerBlock).join("");
+  }
+
+  // ---- list -------------------------------------------------------------
+  let current = null;
+  function renderList() {
+    const list = document.getElementById("cases");
+    const shown = visible();
+    if (!shown.length) {
+      list.innerHTML = '<li class="empty">No predictions match these filters.</li>';
+      return;
+    }
+    list.innerHTML = shown.map((c, i) => {
+      const pips = (c.badges || []).filter((b) => b.kind).map((b) =>
+        `<span class="pip ${b.kind}" title="${b.label} ${b.value}"></span>`).join("");
+      return `<li data-i="${i}" ${c === current ? 'aria-current="true"' : ""}>
+        <button>
+          <span class="row"><span class="acc">${c.subject}</span>
+            <span class="score">${c.score == null ? "" : c.score.toFixed(3)}</span></span>
+          <span class="termline">${c.object}</span>
+          <span class="pips">${pips}</span>
+        </button>
+      </li>`;
+    }).join("");
+    [...list.querySelectorAll("li[data-i]")].forEach((li) => {
+      li.querySelector("button").onclick = () => {
+        current = shown[Number(li.dataset.i)];
+        renderList();
+        show(current);
+      };
+    });
+    if (!current || !shown.includes(current)) {
+      current = shown[0];
+      show(current);
+      list.querySelector("li").setAttribute("aria-current", "true");
+    }
+  }
+
+  renderList();
+})();
+</script>
+</body>
+</html>
