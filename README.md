@@ -56,7 +56,7 @@ and imports no model framework; copy its shape.
 ```python
 from gnninspect.evidence import EvidenceEdge, Explanation, Prediction, sanity_flags
 from gnninspect.package_relate import write_package
-import relate
+from gnninspect.store import connect
 
 prediction = Prediction(
     src_key="ENSG00000012048", dst_key="GO:0006281",
@@ -70,7 +70,9 @@ prediction = Prediction(
 )
 prediction.flags = sanity_flags(prediction, training_rel_types={"CO_EXPRESSED"})
 
-conn = relate.connect("evidence/v1.rl")
+# gnninspect.store.connect is relate.connect with the checkpoint format
+# settled first, so a page can open what you write.
+conn = connect("evidence/v1.rl")
 write_package(conn, [prediction],
               node_labels={"Gene", "Term"}, rel_types={"INTERACTS_WITH"},
               key_properties={"Gene": "ensembl_id", "Term": "go_id"})
@@ -88,7 +90,8 @@ python -m gnninspect.brief --store evidence/v1.rl --out briefs/
 # the viewer's data, from any package
 python -m gnninspect.view --store evidence/v1.rl --out web/evidence.json --js
 
-# a bundle the browser build can open (it reads JSON checkpoints, not Parquet)
+# a store that already exists, made openable in a page (the browser build
+# reads JSON checkpoints, not the Parquet ones Python writes by default)
 python -m gnninspect.browser --store evidence/v1.rl --out web/evidence.rl
 
 # a read-only agent over the store
@@ -106,7 +109,8 @@ stored. It cannot invent a score and have it pass.
 | --- | --- |
 | `gnninspect/evidence.py` | the schema: Prediction, Explanation, EvidenceEdge, sanity flags |
 | `gnninspect/package_relate.py`, `package.py` | write a package to a Relate store, and add layers later |
-| `gnninspect/view.py`, `browser.py` | the viewer's data, and a store a browser can open |
+| `gnninspect/view.py` | the viewer's data, from any package |
+| `gnninspect/store.py`, `browser.py` | stores a browser can open: when writing one, and for one that exists |
 | `gnninspect/brief.py`, `feedback.py` | briefs for a bench scientist, and verdicts that outlive a retrain |
 | `gnninspect/literature.py` | Europe PMC check: is this already reported? |
 | `gnninspect/gaf.py`, `provenance.py` | optional, gene-ontology specific |

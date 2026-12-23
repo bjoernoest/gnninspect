@@ -11,7 +11,7 @@
     "source": "cora_gcn",
     "test_accuracy": 0.808,
     "threshold": 0.2,
-    "written_at": "2026-12-23T17:25:33.100252+00:00"
+    "written_at": "2026-12-23T19:31:23.051934+00:00"
    },
    {
     "derived_from": "bag-of-words features",
@@ -19,7 +19,7 @@
     "independent_of_model_input": false,
     "layer": "vocabulary_overlap",
     "source": "vocabulary_overlap",
-    "written_at": "2026-12-23T17:25:33.169109+00:00"
+    "written_at": "2026-12-23T19:31:23.105306+00:00"
    }
   ],
   "layers": [

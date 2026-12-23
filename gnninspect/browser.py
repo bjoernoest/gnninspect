@@ -11,9 +11,14 @@ module is that step.
 
     python -m gnninspect.browser --store evidence/v1.rl --out web/v1.rl
 
-The result is a normal `.rl` bundle that every build reads; it is only larger,
-because JSON checkpoints do not compress the way Parquet does. Serve it beside
-the viewer, or hand the bytes to `openRelate({ bundle })`.
+The result is a normal `.rl` bundle that every build reads. Its size can go
+either way -- JSON does not compress like Parquet, but it also avoids
+Parquet's per-column overhead on a small store. Serve it beside the viewer, or
+hand the bytes to `openRelate({ bundle })`.
+
+This is the fix for a store that already exists. For one you are about to
+write, `gnninspect.store.connect` chooses the format up front and saves the
+round trip.
 """
 from __future__ import annotations
 

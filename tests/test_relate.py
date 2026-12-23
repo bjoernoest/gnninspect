@@ -42,6 +42,8 @@ except ImportError:
 from agent.queries import ALL, DEFAULTS
 from agent.verify_citations import Verifier
 from gnninspect.browser import republish_for_browser
+from gnninspect.store import BROWSER_FORMATS, ENVIRONMENT_VARIABLE
+from gnninspect.store import connect as connect_store
 from gnninspect.evidence import (
     EvidenceEdge, Explanation, Prediction, sanity_flags,
 )
@@ -212,6 +214,47 @@ try:
     check("a true citation verifies against a real store", report.ok, report.render())
     report = verifier.verify(f"The model gives a score of 0.0001 [pred:{one}].")
     check("an invented number fails against a real store", not report.ok)
+
+    # --- a store written browser-ready --------------------------------------
+
+    # The engine reads the format when it creates the store, so choosing it up
+    # front is the cheap path; the transcode below is for stores that exist.
+    import os
+
+    os.environ.pop(ENVIRONMENT_VARIABLE, None)
+    direct = work / "direct.rl"
+    conn_direct = connect_store(direct)
+    write_package(conn_direct, predictions, manifest={"source": "test"}, **SCHEMA)
+    conn_direct.close()
+    check("a store written through store.connect holds the package",
+          direct.exists() and direct.stat().st_size > 0)
+    check("the environment is left as it was found",
+          ENVIRONMENT_VARIABLE not in os.environ,
+          os.environ.get(ENVIRONMENT_VARIABLE, ""))
+
+    os.environ[ENVIRONMENT_VARIABLE] = "markdown"
+    connect_store(work / "restore.rl").close()
+    check("an existing setting is restored, not clobbered",
+          os.environ.get(ENVIRONMENT_VARIABLE) == "markdown",
+          os.environ.get(ENVIRONMENT_VARIABLE, ""))
+    os.environ.pop(ENVIRONMENT_VARIABLE, None)
+
+    try:
+        connect_store(work / "bad_format.rl", snapshot_format="parquet")
+        check("a format the browser cannot read is refused by connect", False,
+              "no error raised")
+    except ValueError as exc:
+        check("a format the browser cannot read is refused by connect",
+              "snapshot_format" in str(exc))
+    check("the default format is one the browser reads",
+          "json" in BROWSER_FORMATS)
+
+    reread = relate.connect(str(direct), read_only=True)
+    direct_count = list(reread.execute(
+        "MATCH (p:Prediction) RETURN count(p) AS c", {}))[0]["c"]
+    reread.close()
+    check("and it reopens with every prediction", direct_count == 20,
+          str(direct_count))
 
     # --- a store the browser can open ---------------------------------------
 

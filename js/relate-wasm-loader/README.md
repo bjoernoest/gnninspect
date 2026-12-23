@@ -27,13 +27,22 @@ The wasm build does not include the Parquet checkpoint codec, which is what the
 Python and CLI builds write by default. Open such a bundle and it fails with
 `parquet snapshot codec is not compiled into this build`. Transcode it first:
 
+Choose the format when the store is written:
+
+```python
+from gnninspect.store import connect
+conn = connect("web/evidence.rl")        # RELATE_SNAPSHOT_FORMAT=json
+```
+
+or transcode one that already exists:
+
 ```bash
 python -m gnninspect.browser --store evidence/v1.rl --out web/evidence.rl
 # or: relate clone --to-snapshot-format json evidence/v1.rl web/evidence.rl
 ```
 
-The result is a normal `.rl` file that every build reads, and a few times
-larger, because JSON checkpoints do not compress the way Parquet does.
+Either way the result is a normal `.rl` file that every build reads. Its size
+can go either way against Parquet, depending on the store.
 
 ## Opening modes
 

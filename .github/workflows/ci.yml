@@ -72,23 +72,32 @@ jobs:
       - run: pip install relate-db
       - run: npm install @relate/relate-wasm
         working-directory: js/relate-wasm-loader
-      - name: Write a package and transcode it for the browser
+      - name: Write a browser-ready package, and transcode one that is not
         run: |
           python - <<'PY'
           import relate
           from gnninspect.evidence import EvidenceEdge, Explanation, Prediction
           from gnninspect.package_relate import write_package
           from gnninspect.browser import republish_for_browser
+          from gnninspect.store import connect
 
           evidence = [EvidenceEdge("G1", "INTERACTS_WITH", "G2", 0.9, 1,
                                    "Gene", "Gene")]
           prediction = Prediction("G1", "T1", "Gene", "Term", 0.9, "ci", "1",
                                   explanation=Explanation("gnnexplainer",
                                                           evidence, 100, 0.5))
-          conn = relate.connect("ci.rl")
-          write_package(conn, [prediction], node_labels={"Gene", "Term"},
+          schema = dict(node_labels={"Gene", "Term"},
                         rel_types={"INTERACTS_WITH"},
                         key_properties={"Gene": "ensembl_id", "Term": "go_id"})
+
+          # written browser-ready
+          conn = connect("ci.direct.rl")
+          write_package(conn, [prediction], **schema)
+          conn.close()
+
+          # and the transcode path, for a store that already exists
+          conn = relate.connect("ci.rl")
+          write_package(conn, [prediction], **schema)
           conn.close()
           republish_for_browser("ci.rl", "ci.web.rl")
           PY
@@ -102,16 +111,18 @@ jobs:
 
           const wasm = readFileSync(
             "node_modules/@relate/relate-wasm/relate_bg.wasm");
-          const db = await openRelate({
-            bundle: new Uint8Array(readFileSync("../../ci.web.rl")),
-            pkg, wasm,
-          });
-          const { rows } = await db.query(
-            "MATCH (p:Prediction)-[:EXPLAINED_BY]->(x:Explanation) " +
-            "RETURN count(x) AS c");
-          if (rows[0].c !== 1) {
-            throw new Error(`expected one explanation, got ${rows[0].c}`);
+          for (const store of ["ci.direct.rl", "ci.web.rl"]) {
+            const db = await openRelate({
+              bundle: new Uint8Array(readFileSync(`../../${store}`)),
+              pkg, wasm,
+            });
+            const { rows } = await db.query(
+              "MATCH (p:Prediction)-[:EXPLAINED_BY]->(x:Explanation) " +
+              "RETURN count(x) AS c");
+            if (rows[0].c !== 1) {
+              throw new Error(`${store}: expected one explanation, got ${rows[0].c}`);
+            }
+            console.log(`the browser build opened ${store}`);
           }
-          console.log("the browser build opened the transcoded bundle");
           JS
           node ci-open.mjs

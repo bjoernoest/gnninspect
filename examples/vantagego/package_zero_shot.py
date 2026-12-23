@@ -88,10 +88,10 @@ def main(argv=None):
         print(json.dumps(summary, indent=2))
         return 0
 
-    import relate
+    from gnninspect.store import connect
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    conn = relate.connect(str(args.out))
+    conn = connect(args.out)
     try:
         counts = write_package(
             conn, predictions,

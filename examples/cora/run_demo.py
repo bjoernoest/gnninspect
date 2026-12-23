@@ -5,8 +5,7 @@
 
 Writes, into --out:
 
-    demo.rl         the evidence package
-    demo.web.rl     the same package, transcoded for the browser build
+    demo.rl         the evidence package, written so a page can open it
     evidence.json   the viewer's data (and evidence.js beside it)
     fixture.json    the adapter's input, so the tests run without torch
 
@@ -186,8 +185,8 @@ def main(argv=None):
     from torch_geometric.explain import Explainer, GNNExplainer
 
     from cora_adapters import cora
-    from gnninspect.browser import republish_for_browser
     from gnninspect.evidence import select_predictions
+    from gnninspect.store import connect
     from gnninspect.package_relate import add_evidence_source, write_package
     from gnninspect import view
 
@@ -276,9 +275,7 @@ def main(argv=None):
     store = out / "demo.rl"
     if store.exists():
         store.unlink()
-    import relate
-
-    conn = relate.connect(str(store))
+    conn = connect(store)
     try:
         counts = write_package(
             conn, predictions,
@@ -317,12 +314,7 @@ def main(argv=None):
         "window.EVIDENCE = " + json.dumps(payload) + ";\n"
     )
 
-    web_store = out / "demo.web.rl"
-    if web_store.exists():
-        web_store.unlink()
-    republish_for_browser(store, web_store)
-
-    print(f"\nwrote {out}/: demo.rl, demo.web.rl, evidence.json, fixture.json")
+    print(f"\nwrote {out}/: demo.rl, evidence.json, fixture.json")
     circular = sum(1 for c in payload["cases"]
                    if c["flags"].get("flag_support_is_circular"))
     wrong = sum(1 for c in payload["cases"]
