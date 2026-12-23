@@ -142,18 +142,20 @@ must not read as `not_checked`.
 
 ```bash
 for t in tests/test_*.py examples/*/tests/test_*.py; do python "$t" || break; done
-cd js/relate-wasm-loader && npm test
 ```
 
 `tests/test_relate.py` runs against a real Relate store and skips if
 `relate-db` is not installed; everything else runs against fakes. CI runs both,
-plus the loader in the real WebAssembly engine.
+and opens a package in the real WebAssembly engine.
 
 ## Related
 
-The Neo4j -> Cytoscape.js / Parquet / PyG tooling lives in the separate
-`cypher2cytoscape` repository. `js/relate-wasm-loader` uses its
-`cypher-to-elements` package as an optional peer.
+The browser side lives in the separate
+[`cypher2cytoscape`](https://github.com/bjoernoest/cypher2cytoscape)
+repository: `relate-wasm-loader` boots a `.rl` store in a page,
+`cypher-to-elements` turns query results into Cytoscape elements, and
+`cytoscape-cypher` draws them. The Neo4j -> Parquet -> PyG export tooling is
+there too.
 
 ## Citing this, and the paper behind it
 
@@ -172,5 +174,4 @@ read, and has a commented block to point at the paper once it exists.
 
 ## License
 
-AGPL-3.0-only, except `js/relate-wasm-loader/`, which is MIT so it can be
-published to npm and used in a page.
+AGPL-3.0-only.

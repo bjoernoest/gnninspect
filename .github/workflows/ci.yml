@@ -43,18 +43,6 @@ jobs:
       - name: Tests against a real Relate store
         run: python tests/test_relate.py
 
-  loader:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: js/relate-wasm-loader
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - run: npm test
-
   browser:
     # The loader's own tests run against a fake engine. This job opens a store
     # written by the Python build in the real wasm engine, which is where the
@@ -70,8 +58,7 @@ jobs:
         with:
           node-version: "20"
       - run: pip install relate-db
-      - run: npm install @relate/relate-wasm
-        working-directory: js/relate-wasm-loader
+      - run: npm init -y && npm install @relate/relate-wasm
       - name: Write a browser-ready package, and transcode one that is not
         run: |
           python - <<'PY'
@@ -101,24 +88,20 @@ jobs:
           conn.close()
           republish_for_browser("ci.rl", "ci.web.rl")
           PY
-      - name: Open it in the wasm engine
+      - name: Open both in the wasm engine
         run: |
-          cd js/relate-wasm-loader
           cat > ci-open.mjs <<'JS'
           import { readFileSync } from "node:fs";
-          import * as pkg from "@relate/relate-wasm";
-          import { openRelate } from "./relate-loader.js";
+          import init, { RelateDb } from "@relate/relate-wasm";
 
-          const wasm = readFileSync(
-            "node_modules/@relate/relate-wasm/relate_bg.wasm");
+          await init({ module_or_path:
+            readFileSync("node_modules/@relate/relate-wasm/relate_bg.wasm") });
           for (const store of ["ci.direct.rl", "ci.web.rl"]) {
-            const db = await openRelate({
-              bundle: new Uint8Array(readFileSync(`../../${store}`)),
-              pkg, wasm,
-            });
-            const { rows } = await db.query(
-              "MATCH (p:Prediction)-[:EXPLAINED_BY]->(x:Explanation) " +
-              "RETURN count(x) AS c");
+            const db = RelateDb.openBundle(new Uint8Array(readFileSync(store)));
+            const raw = db.execute(
+              "MATCH (:Prediction)-[:EXPLAINED_BY]->(x:Explanation) " +
+              "RETURN count(x) AS c", "{}");
+            const { rows } = JSON.parse(typeof raw === "string" ? raw : JSON.stringify(raw));
             if (rows[0].c !== 1) {
               throw new Error(`${store}: expected one explanation, got ${rows[0].c}`);
             }
