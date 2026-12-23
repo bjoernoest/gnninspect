@@ -13,10 +13,10 @@ this repository, so these scripts only run against a local run directory.
 
 ```bash
 python examples/vantagego/package_zero_shot.py \
-    --report reports/cafa5stack_ext/zero_shot/v4 \
-    --rarity zero --out evidence/zs_v4.rl
+    --report reports/<run>/zero_shot/<version> \
+    --rarity zero --out evidence/zs.rl
 python examples/vantagego/export_evidence_json.py \
-    --report reports/cafa5stack_ext/zero_shot/v4 \
+    --report reports/<run>/zero_shot/<version> \
     --rarity zero --out js/evidence-viewer/evidence.json
 ```
 
@@ -53,8 +53,9 @@ python -m gnninspect.package --snapshot ... --explanations ... --out ...
 
 The `vantagego` adapter reads `cases.tsv` and `neighbours.tsv`, keeping the
 contribution split the model actually makes: `mp` is message passing, `label`
-is guilt by association, and the two are different claims. On the current run
-the split is about 61% / 39%. STRING channels become part of the relationship
+is guilt by association, and the two are different claims. The split between
+them is a property of the run, and the package records it per prediction.
+STRING channels become part of the relationship
 type (`string_textmining`, `string_experimental`, …), so a prediction resting
 entirely on text mining is visible as such.
 

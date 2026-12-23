@@ -2,14 +2,14 @@
 
 Two sources, same output:
 
-    --report reports/cafa5stack_ext/zero_shot/v4    straight from the tables
-    --store  evidence/zs_v4.rl                      from a Relate package
+    --report reports/<run>/zero_shot/<version>    straight from the tables
+    --store  evidence/zs.rl                      from a Relate package
 
 The first needs nothing installed and is the one to use while iterating on the
 page; the second is the real path once a store exists.
 
     python examples/vantagego/export_evidence_json.py \
-        --report reports/cafa5stack_ext/zero_shot/v4 \
+        --report reports/<run>/zero_shot/<version> \
         --rarity zero --out js/evidence-viewer/evidence.json
 """
 from __future__ import annotations
