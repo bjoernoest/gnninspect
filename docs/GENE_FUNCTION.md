@@ -1,5 +1,9 @@
 # The gene-function pipeline
 
+> The work described here is a PhD chapter in preparation. The method is set
+> out below; the results, the benchmarks and the run behind them are in the
+> paper. See [citing this](../README.md#citing-this-and-the-paper-behind-it).
+
 The parts of gnninspect that are specific to proteins, genes and the Gene
 Ontology. Nothing in `gnninspect/` imports any of it; the core takes a subject,
 an object and a mask.

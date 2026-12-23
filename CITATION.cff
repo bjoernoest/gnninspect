@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: gnninspect
+abstract: >-
+  Turns a model's prediction and its explanation into a portable, queryable
+  evidence package: what was predicted, which parts of the score came from
+  where, what supports it, what argues against it, and what a reader still
+  has to verify.
+type: software
+authors:
+  - family-names: Oest Hansen
+    given-names: Bjoern
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/bjoernoest/gnninspect"
+license: AGPL-3.0-only
+version: 0.1.0
+date-released: "2026-12-23"
+keywords:
+  - graph neural networks
+  - explainability
+  - link prediction
+  - knowledge graphs
+  - provenance
+
+# The paper this came out of is in preparation. When the preprint is up, fill
+# this in and uncomment it: citation tools then point at the paper rather than
+# at the repository.
+#
+# preferred-citation:
+#   type: article
+#   status: preprint
+#   title: "<the chapter's title>"
+#   authors:
+#     - family-names: Oest Hansen
+#       given-names: Bjoern
+#   year: 2027
+#   doi: "<the preprint DOI>"

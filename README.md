@@ -151,6 +151,21 @@ The Neo4j -> Cytoscape.js / Parquet / PyG tooling lives in the separate
 `cypher2cytoscape` repository. `js/relate-wasm-loader` uses its
 `cypher-to-elements` package as an optional peer.
 
+## Citing this, and the paper behind it
+
+The gene-function work this came out of is a PhD chapter, in preparation. The
+design decisions the package encodes -- the logit split, `identity_reliance`,
+the parent baseline -- are described there in full, with the results. Until
+the preprint is up, cite the software:
+
+```
+Oest Hansen, B. gnninspect (version 0.1.0), 2026.
+https://github.com/bjoernoest/gnninspect
+```
+
+`CITATION.cff` carries the same thing in a form GitHub and reference managers
+read, and has a commented block to point at the paper once it exists.
+
 ## License
 
 AGPL-3.0-only, except `js/relate-wasm-loader/`, which is MIT so it can be
