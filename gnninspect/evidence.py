@@ -215,7 +215,8 @@ def sanity_flags(
         ]
         same = neighbour_terms.get(prediction.src_key, set())
         flags["neighbours_with_term"] = len(partners)
-        flags["term_already_on_gene"] = prediction.dst_key in same
+        # Named for any subject and object: this core is not GO-specific.
+        flags["object_already_on_subject"] = prediction.dst_key in same
         if annotations is not None:
             flags["experimental_neighbours"] = sum(
                 1 for g in partners

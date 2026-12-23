@@ -199,11 +199,11 @@ def main(argv=None):
         if key in involved
     }
 
-    import relate
+    from .store import connect
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    conn = relate.connect(str(out_path))
+    conn = connect(out_path)
     try:
         counts = write_package(
             conn,

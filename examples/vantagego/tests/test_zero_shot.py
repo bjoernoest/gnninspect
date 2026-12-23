@@ -1,5 +1,5 @@
-"""Zero-shot adapter tests. Runs against the real v4 report when
-VANTAGEGO_ZS points at it, otherwise a fixture."""
+"""Zero-shot adapter tests. Runs against a real report directory when
+VANTAGEGO_ZS points at one, otherwise a fixture."""
 import os
 import sys
 import tempfile

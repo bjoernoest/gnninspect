@@ -1,3 +1,9 @@
+# The Cora demo's output is open data and ships with the repository: it is
+# what the hosted viewer shows. Everything below stays out.
+!web/evidence.json
+!web/evidence.js
+!web/demo.web.rl
+
 # Generated evidence: these carry REAL predictions from the CAFA5 work --
 # accessions, GO terms, scores, logit decompositions, AP against the parent
 # baseline. Same class of output as reports/**/predictions*.tsv, which the
@@ -8,6 +14,11 @@ js/evidence-viewer/evidence.js
 js/evidence-viewer/*_viewer.html
 evidence/
 *.rl
+!web/*.rl
+
+# The demo downloads Cora here.
+examples/cora/data/
+data/cora/
 
 # Node
 js/*/node_modules/

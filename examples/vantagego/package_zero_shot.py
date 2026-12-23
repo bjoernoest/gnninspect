@@ -1,8 +1,8 @@
 """Package VantageGO zero-shot link predictions into a Relate store.
 
     python examples/vantagego/package_zero_shot.py \
-        --report reports/cafa5stack_ext/zero_shot/v4 \
-        --rarity zero --out evidence/zs_v4.rl
+        --report reports/<run>/zero_shot/<version> \
+        --rarity zero --out evidence/zs.rl
 
 Zero-shot is the case that most needs this: a reader cannot check the claim
 against the training set, because the term was never in it. What the store
@@ -26,7 +26,7 @@ from gnninspect.package_relate import write_package
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--report", required=True, type=Path,
-                    help="reports/cafa5stack_ext/zero_shot/<run_id>")
+                    help="reports/<run>/zero_shot/<version>")
     ap.add_argument("--out", required=True, type=Path, help="the .rl store to create")
     ap.add_argument("--examples", default="explain_examples.tsv",
                     help="the per-pair table inside --report")
@@ -88,10 +88,10 @@ def main(argv=None):
         print(json.dumps(summary, indent=2))
         return 0
 
-    import relate
+    from gnninspect.store import connect
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    conn = relate.connect(str(args.out))
+    conn = connect(args.out)
     try:
         counts = write_package(
             conn, predictions,

@@ -8,9 +8,11 @@ MANIFEST = "MATCH (m:PackageManifest) RETURN m"
 
 TRIAGE = """
 MATCH (p:Prediction)
-WHERE ($max_hub IS NULL OR p.flag_hub_concentration <= $max_hub)
-  AND ($exclude_circular = false OR p.flag_support_is_circular = false)
-  AND ($exclude_tautological = false OR p.flag_ancestor_already_annotated = false)
+WHERE ($max_hub IS NULL OR coalesce(p.flag_hub_concentration, 0.0) <= $max_hub)
+  AND ($exclude_circular = false
+       OR coalesce(p.flag_support_is_circular, false) = false)
+  AND ($exclude_tautological = false
+       OR coalesce(p.flag_ancestor_already_annotated, false) = false)
 RETURN p.id AS id, p.src_key AS gene, p.dst_key AS term, p.score AS score,
        p.flag_hub_concentration AS hub,
        p.flag_support_is_circular AS circular,

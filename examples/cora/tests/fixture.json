@@ -1,0 +1,8793 @@
+[
+ {
+  "paper": "paper_1916",
+  "topic": "Theory",
+  "score": 0.974,
+  "rank": 1,
+  "true_topic": "Theory",
+  "split": "test",
+  "degree": 3,
+  "candidate_edges": 120,
+  "evidence": [
+   {
+    "src": "paper_1592",
+    "dst": "paper_1914",
+    "weight": 0.7894,
+    "hop": 2
+   },
+   {
+    "src": "paper_1675",
+    "dst": "paper_1914",
+    "weight": 0.7847,
+    "hop": 2
+   },
+   {
+    "src": "paper_1920",
+    "dst": "paper_1914",
+    "weight": 0.7847,
+    "hop": 2
+   },
+   {
+    "src": "paper_2155",
+    "dst": "paper_1535",
+    "weight": 0.7819,
+    "hop": 2
+   },
+   {
+    "src": "paper_779",
+    "dst": "paper_1914",
+    "weight": 0.7809,
+    "hop": 2
+   },
+   {
+    "src": "paper_69",
+    "dst": "paper_1914",
+    "weight": 0.7736,
+    "hop": 2
+   },
+   {
+    "src": "paper_1676",
+    "dst": "paper_1914",
+    "weight": 0.7732,
+    "hop": 2
+   },
+   {
+    "src": "paper_1916",
+    "dst": "paper_1914",
+    "weight": 0.773,
+    "hop": 1
+   },
+   {
+    "src": "paper_2388",
+    "dst": "paper_1914",
+    "weight": 0.773,
+    "hop": 2
+   },
+   {
+    "src": "paper_604",
+    "dst": "paper_1914",
+    "weight": 0.7722,
+    "hop": 2
+   },
+   {
+    "src": "paper_596",
+    "dst": "paper_1914",
+    "weight": 0.7692,
+    "hop": 2
+   },
+   {
+    "src": "paper_2293",
+    "dst": "paper_1535",
+    "weight": 0.7688,
+    "hop": 2
+   },
+   {
+    "src": "paper_1849",
+    "dst": "paper_1914",
+    "weight": 0.7652,
+    "hop": 2
+   },
+   {
+    "src": "paper_1359",
+    "dst": "paper_1914",
+    "weight": 0.7647,
+    "hop": 2
+   },
+   {
+    "src": "paper_830",
+    "dst": "paper_1914",
+    "weight": 0.7626,
+    "hop": 2
+   },
+   {
+    "src": "paper_955",
+    "dst": "paper_1914",
+    "weight": 0.7611,
+    "hop": 2
+   },
+   {
+    "src": "paper_175",
+    "dst": "paper_1914",
+    "weight": 0.7604,
+    "hop": 2
+   },
+   {
+    "src": "paper_778",
+    "dst": "paper_1914",
+    "weight": 0.7602,
+    "hop": 2
+   },
+   {
+    "src": "paper_1917",
+    "dst": "paper_1914",
+    "weight": 0.7588,
+    "hop": 2
+   },
+   {
+    "src": "paper_41",
+    "dst": "paper_1914",
+    "weight": 0.7587,
+    "hop": 2
+   },
+   {
+    "src": "paper_1464",
+    "dst": "paper_1914",
+    "weight": 0.7566,
+    "hop": 2
+   },
+   {
+    "src": "paper_1674",
+    "dst": "paper_1914",
+    "weight": 0.7557,
+    "hop": 2
+   },
+   {
+    "src": "paper_1539",
+    "dst": "paper_1914",
+    "weight": 0.746,
+    "hop": 2
+   },
+   {
+    "src": "paper_1351",
+    "dst": "paper_1535",
+    "weight": 0.746,
+    "hop": 2
+   },
+   {
+    "src": "paper_921",
+    "dst": "paper_1914",
+    "weight": 0.7388,
+    "hop": 2
+   },
+   {
+    "src": "paper_1362",
+    "dst": "paper_1914",
+    "weight": 0.737,
+    "hop": 2
+   },
+   {
+    "src": "paper_1916",
+    "dst": "paper_1535",
+    "weight": 0.7235,
+    "hop": 1
+   },
+   {
+    "src": "paper_280",
+    "dst": "paper_1535",
+    "weight": 0.7184,
+    "hop": 2
+   },
+   {
+    "src": "paper_1351",
+    "dst": "paper_907",
+    "weight": 0.7166,
+    "hop": 2
+   },
+   {
+    "src": "paper_1916",
+    "dst": "paper_907",
+    "weight": 0.7133,
+    "hop": 1
+   },
+   {
+    "src": "paper_1535",
+    "dst": "paper_1916",
+    "weight": 0.7075,
+    "hop": 1
+   },
+   {
+    "src": "paper_1914",
+    "dst": "paper_1916",
+    "weight": 0.7045,
+    "hop": 1
+   },
+   {
+    "src": "paper_907",
+    "dst": "paper_1916",
+    "weight": 0.6949,
+    "hop": 1
+   },
+   {
+    "src": "paper_506",
+    "dst": "paper_1914",
+    "weight": 0.2272,
+    "hop": 2
+   },
+   {
+    "src": "paper_1525",
+    "dst": "paper_1914",
+    "weight": 0.2271,
+    "hop": 2
+   },
+   {
+    "src": "paper_1905",
+    "dst": "paper_1914",
+    "weight": 0.2266,
+    "hop": 2
+   },
+   {
+    "src": "paper_1079",
+    "dst": "paper_1914",
+    "weight": 0.226,
+    "hop": 2
+   },
+   {
+    "src": "paper_1918",
+    "dst": "paper_1914",
+    "weight": 0.2243,
+    "hop": 2
+   },
+   {
+    "src": "paper_95",
+    "dst": "paper_1535",
+    "weight": 0.2235,
+    "hop": 2
+   },
+   {
+    "src": "paper_1919",
+    "dst": "paper_1914",
+    "weight": 0.2206,
+    "hop": 2
+   },
+   {
+    "src": "paper_1485",
+    "dst": "paper_1914",
+    "weight": 0.2202,
+    "hop": 2
+   },
+   {
+    "src": "paper_1915",
+    "dst": "paper_1914",
+    "weight": 0.2188,
+    "hop": 2
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1592": [],
+   "paper_1914": [],
+   "paper_1675": [],
+   "paper_1920": [],
+   "paper_2155": [],
+   "paper_1535": [],
+   "paper_779": [],
+   "paper_69": [
+    "Theory"
+   ],
+   "paper_1676": [],
+   "paper_2388": [],
+   "paper_604": [],
+   "paper_596": [],
+   "paper_2293": [],
+   "paper_1849": [],
+   "paper_1359": [],
+   "paper_830": [],
+   "paper_955": [],
+   "paper_175": [],
+   "paper_778": [],
+   "paper_1917": [],
+   "paper_41": [
+    "Theory"
+   ],
+   "paper_1464": [],
+   "paper_1674": [],
+   "paper_1539": [],
+   "paper_1351": [],
+   "paper_921": [],
+   "paper_1362": [],
+   "paper_280": [],
+   "paper_907": [],
+   "paper_506": [],
+   "paper_1525": [],
+   "paper_1905": [],
+   "paper_1079": [],
+   "paper_1918": [],
+   "paper_95": [
+    "Case_Based"
+   ],
+   "paper_1919": [],
+   "paper_1485": [],
+   "paper_1915": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1695",
+    "shared": 4,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_2499",
+    "shared": 7,
+    "weight": 0.993
+   },
+   {
+    "paper": "paper_2183",
+    "shared": 4,
+    "weight": 0.9397
+   },
+   {
+    "paper": "paper_992",
+    "shared": 6,
+    "weight": 0.9183
+   },
+   {
+    "paper": "paper_1006",
+    "shared": 6,
+    "weight": 0.9183
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2612",
+  "topic": "Neural_Networks",
+  "score": 0.9634,
+  "rank": 2,
+  "true_topic": "Neural_Networks",
+  "split": "test",
+  "degree": 2,
+  "candidate_edges": 8,
+  "evidence": [
+   {
+    "src": "paper_1358",
+    "dst": "paper_1516",
+    "weight": 0.777,
+    "hop": 2
+   },
+   {
+    "src": "paper_2612",
+    "dst": "paper_1516",
+    "weight": 0.76,
+    "hop": 1
+   },
+   {
+    "src": "paper_449",
+    "dst": "paper_1280",
+    "weight": 0.756,
+    "hop": 2
+   },
+   {
+    "src": "paper_2612",
+    "dst": "paper_1280",
+    "weight": 0.7518,
+    "hop": 1
+   },
+   {
+    "src": "paper_1280",
+    "dst": "paper_2612",
+    "weight": 0.7283,
+    "hop": 1
+   },
+   {
+    "src": "paper_1516",
+    "dst": "paper_2612",
+    "weight": 0.7192,
+    "hop": 1
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1358": [],
+   "paper_1516": [],
+   "paper_449": [],
+   "paper_1280": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_36",
+    "shared": 3,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1516",
+    "shared": 10,
+    "weight": 0.8825
+   },
+   {
+    "paper": "paper_1825",
+    "shared": 3,
+    "weight": 0.6949
+   },
+   {
+    "paper": "paper_333",
+    "shared": 3,
+    "weight": 0.6523
+   },
+   {
+    "paper": "paper_2440",
+    "shared": 2,
+    "weight": 0.6375
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2238",
+  "topic": "Reinforcement_Learning",
+  "score": 0.9996,
+  "rank": 3,
+  "true_topic": "Reinforcement_Learning",
+  "split": "test",
+  "degree": 11,
+  "candidate_edges": 148,
+  "evidence": [
+   {
+    "src": "paper_1157",
+    "dst": "paper_2240",
+    "weight": 0.7817,
+    "hop": 2
+   },
+   {
+    "src": "paper_2122",
+    "dst": "paper_627",
+    "weight": 0.775,
+    "hop": 2
+   },
+   {
+    "src": "paper_1703",
+    "dst": "paper_22",
+    "weight": 0.7749,
+    "hop": 2
+   },
+   {
+    "src": "paper_963",
+    "dst": "paper_2240",
+    "weight": 0.7726,
+    "hop": 2
+   },
+   {
+    "src": "paper_22",
+    "dst": "paper_1702",
+    "weight": 0.7722,
+    "hop": 2
+   },
+   {
+    "src": "paper_2240",
+    "dst": "paper_152",
+    "weight": 0.7706,
+    "hop": 2
+   },
+   {
+    "src": "paper_1234",
+    "dst": "paper_1703",
+    "weight": 0.7685,
+    "hop": 2
+   },
+   {
+    "src": "paper_1240",
+    "dst": "paper_1702",
+    "weight": 0.7685,
+    "hop": 2
+   },
+   {
+    "src": "paper_2645",
+    "dst": "paper_706",
+    "weight": 0.7634,
+    "hop": 2
+   },
+   {
+    "src": "paper_789",
+    "dst": "paper_1703",
+    "weight": 0.7632,
+    "hop": 2
+   },
+   {
+    "src": "paper_2335",
+    "dst": "paper_151",
+    "weight": 0.7624,
+    "hop": 2
+   },
+   {
+    "src": "paper_1703",
+    "dst": "paper_1969",
+    "weight": 0.7596,
+    "hop": 2
+   },
+   {
+    "src": "paper_2335",
+    "dst": "paper_627",
+    "weight": 0.7566,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_2239",
+    "weight": 0.7559,
+    "hop": 1
+   },
+   {
+    "src": "paper_1240",
+    "dst": "paper_706",
+    "weight": 0.753,
+    "hop": 2
+   },
+   {
+    "src": "paper_963",
+    "dst": "paper_706",
+    "weight": 0.7482,
+    "hop": 2
+   },
+   {
+    "src": "paper_1443",
+    "dst": "paper_2240",
+    "weight": 0.7422,
+    "hop": 2
+   },
+   {
+    "src": "paper_442",
+    "dst": "paper_627",
+    "weight": 0.7401,
+    "hop": 2
+   },
+   {
+    "src": "paper_2236",
+    "dst": "paper_151",
+    "weight": 0.738,
+    "hop": 2
+   },
+   {
+    "src": "paper_39",
+    "dst": "paper_22",
+    "weight": 0.7373,
+    "hop": 2
+   },
+   {
+    "src": "paper_1234",
+    "dst": "paper_1702",
+    "weight": 0.7366,
+    "hop": 2
+   },
+   {
+    "src": "paper_884",
+    "dst": "paper_152",
+    "weight": 0.7317,
+    "hop": 2
+   },
+   {
+    "src": "paper_2236",
+    "dst": "paper_1969",
+    "weight": 0.7279,
+    "hop": 2
+   },
+   {
+    "src": "paper_2236",
+    "dst": "paper_2237",
+    "weight": 0.7261,
+    "hop": 2
+   },
+   {
+    "src": "paper_1240",
+    "dst": "paper_2237",
+    "weight": 0.7235,
+    "hop": 2
+   },
+   {
+    "src": "paper_1234",
+    "dst": "paper_22",
+    "weight": 0.7217,
+    "hop": 2
+   },
+   {
+    "src": "paper_43",
+    "dst": "paper_152",
+    "weight": 0.7151,
+    "hop": 2
+   },
+   {
+    "src": "paper_151",
+    "dst": "paper_2238",
+    "weight": 0.7008,
+    "hop": 1
+   },
+   {
+    "src": "paper_22",
+    "dst": "paper_2238",
+    "weight": 0.6945,
+    "hop": 1
+   },
+   {
+    "src": "paper_627",
+    "dst": "paper_2238",
+    "weight": 0.6924,
+    "hop": 1
+   },
+   {
+    "src": "paper_152",
+    "dst": "paper_2238",
+    "weight": 0.6909,
+    "hop": 1
+   },
+   {
+    "src": "paper_706",
+    "dst": "paper_2238",
+    "weight": 0.6878,
+    "hop": 1
+   },
+   {
+    "src": "paper_2237",
+    "dst": "paper_2238",
+    "weight": 0.6871,
+    "hop": 1
+   },
+   {
+    "src": "paper_1703",
+    "dst": "paper_2238",
+    "weight": 0.6847,
+    "hop": 1
+   },
+   {
+    "src": "paper_2239",
+    "dst": "paper_2238",
+    "weight": 0.6838,
+    "hop": 1
+   },
+   {
+    "src": "paper_2240",
+    "dst": "paper_2238",
+    "weight": 0.6832,
+    "hop": 1
+   },
+   {
+    "src": "paper_1969",
+    "dst": "paper_2238",
+    "weight": 0.683,
+    "hop": 1
+   },
+   {
+    "src": "paper_1702",
+    "dst": "paper_2238",
+    "weight": 0.6796,
+    "hop": 1
+   },
+   {
+    "src": "paper_2399",
+    "dst": "paper_2240",
+    "weight": 0.2611,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_2237",
+    "weight": 0.254,
+    "hop": 1
+   },
+   {
+    "src": "paper_805",
+    "dst": "paper_706",
+    "weight": 0.2494,
+    "hop": 2
+   },
+   {
+    "src": "paper_1702",
+    "dst": "paper_22",
+    "weight": 0.2431,
+    "hop": 2
+   },
+   {
+    "src": "paper_152",
+    "dst": "paper_2240",
+    "weight": 0.2431,
+    "hop": 2
+   },
+   {
+    "src": "paper_463",
+    "dst": "paper_1702",
+    "weight": 0.2414,
+    "hop": 2
+   },
+   {
+    "src": "paper_1986",
+    "dst": "paper_151",
+    "weight": 0.2411,
+    "hop": 2
+   },
+   {
+    "src": "paper_463",
+    "dst": "paper_1703",
+    "weight": 0.2399,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_1969",
+    "weight": 0.2386,
+    "hop": 1
+   },
+   {
+    "src": "paper_1971",
+    "dst": "paper_1702",
+    "weight": 0.2381,
+    "hop": 2
+   },
+   {
+    "src": "paper_1969",
+    "dst": "paper_1703",
+    "weight": 0.2379,
+    "hop": 2
+   },
+   {
+    "src": "paper_1530",
+    "dst": "paper_2240",
+    "weight": 0.2368,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_22",
+    "weight": 0.2367,
+    "hop": 1
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_1703",
+    "weight": 0.2366,
+    "hop": 1
+   },
+   {
+    "src": "paper_1967",
+    "dst": "paper_1703",
+    "weight": 0.2351,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_1702",
+    "weight": 0.234,
+    "hop": 1
+   },
+   {
+    "src": "paper_1417",
+    "dst": "paper_1703",
+    "weight": 0.2332,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_706",
+    "weight": 0.231,
+    "hop": 1
+   },
+   {
+    "src": "paper_1966",
+    "dst": "paper_1703",
+    "weight": 0.231,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_152",
+    "weight": 0.2303,
+    "hop": 1
+   },
+   {
+    "src": "paper_1365",
+    "dst": "paper_1702",
+    "weight": 0.2303,
+    "hop": 2
+   },
+   {
+    "src": "paper_1968",
+    "dst": "paper_1703",
+    "weight": 0.23,
+    "hop": 2
+   },
+   {
+    "src": "paper_1906",
+    "dst": "paper_1703",
+    "weight": 0.23,
+    "hop": 2
+   },
+   {
+    "src": "paper_759",
+    "dst": "paper_1703",
+    "weight": 0.2293,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_2240",
+    "weight": 0.2288,
+    "hop": 1
+   },
+   {
+    "src": "paper_1966",
+    "dst": "paper_1702",
+    "weight": 0.2285,
+    "hop": 2
+   },
+   {
+    "src": "paper_1702",
+    "dst": "paper_1703",
+    "weight": 0.2279,
+    "hop": 2
+   },
+   {
+    "src": "paper_1703",
+    "dst": "paper_1702",
+    "weight": 0.2276,
+    "hop": 2
+   },
+   {
+    "src": "paper_1970",
+    "dst": "paper_1703",
+    "weight": 0.2276,
+    "hop": 2
+   },
+   {
+    "src": "paper_1971",
+    "dst": "paper_1703",
+    "weight": 0.2274,
+    "hop": 2
+   },
+   {
+    "src": "paper_1365",
+    "dst": "paper_1703",
+    "weight": 0.227,
+    "hop": 2
+   },
+   {
+    "src": "paper_963",
+    "dst": "paper_1703",
+    "weight": 0.227,
+    "hop": 2
+   },
+   {
+    "src": "paper_1970",
+    "dst": "paper_1702",
+    "weight": 0.2268,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_151",
+    "weight": 0.2254,
+    "hop": 1
+   },
+   {
+    "src": "paper_22",
+    "dst": "paper_1703",
+    "weight": 0.224,
+    "hop": 2
+   },
+   {
+    "src": "paper_2238",
+    "dst": "paper_627",
+    "weight": 0.2239,
+    "hop": 1
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1157": [],
+   "paper_2240": [],
+   "paper_2122": [],
+   "paper_627": [],
+   "paper_1703": [],
+   "paper_22": [
+    "Reinforcement_Learning"
+   ],
+   "paper_963": [],
+   "paper_1702": [],
+   "paper_152": [],
+   "paper_1234": [],
+   "paper_1240": [],
+   "paper_2645": [],
+   "paper_706": [],
+   "paper_789": [],
+   "paper_2335": [],
+   "paper_151": [],
+   "paper_1969": [],
+   "paper_2239": [],
+   "paper_1443": [],
+   "paper_442": [],
+   "paper_2236": [],
+   "paper_39": [
+    "Reinforcement_Learning"
+   ],
+   "paper_884": [],
+   "paper_2237": [],
+   "paper_43": [
+    "Reinforcement_Learning"
+   ],
+   "paper_2399": [],
+   "paper_805": [],
+   "paper_463": [],
+   "paper_1986": [],
+   "paper_1971": [],
+   "paper_1530": [],
+   "paper_1967": [],
+   "paper_1417": [],
+   "paper_1966": [],
+   "paper_1365": [],
+   "paper_1968": [],
+   "paper_1906": [],
+   "paper_759": [],
+   "paper_1970": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_2236",
+    "shared": 3,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1969",
+    "shared": 3,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_2126",
+    "shared": 2,
+    "weight": 0.9821
+   },
+   {
+    "paper": "paper_89",
+    "shared": 3,
+    "weight": 0.7181
+   },
+   {
+    "paper": "paper_1443",
+    "shared": 3,
+    "weight": 0.7181
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2543",
+  "topic": "Probabilistic_Methods",
+  "score": 0.9924,
+  "rank": 4,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 3,
+  "candidate_edges": 34,
+  "evidence": [
+   {
+    "src": "paper_1325",
+    "dst": "paper_2247",
+    "weight": 0.757,
+    "hop": 2
+   },
+   {
+    "src": "paper_2551",
+    "dst": "paper_269",
+    "weight": 0.7526,
+    "hop": 2
+   },
+   {
+    "src": "paper_2509",
+    "dst": "paper_2247",
+    "weight": 0.7513,
+    "hop": 2
+   },
+   {
+    "src": "paper_281",
+    "dst": "paper_2247",
+    "weight": 0.7498,
+    "hop": 2
+   },
+   {
+    "src": "paper_2543",
+    "dst": "paper_2247",
+    "weight": 0.7496,
+    "hop": 1
+   },
+   {
+    "src": "paper_2246",
+    "dst": "paper_2247",
+    "weight": 0.7496,
+    "hop": 2
+   },
+   {
+    "src": "paper_1325",
+    "dst": "paper_1000",
+    "weight": 0.7481,
+    "hop": 2
+   },
+   {
+    "src": "paper_972",
+    "dst": "paper_2247",
+    "weight": 0.7478,
+    "hop": 2
+   },
+   {
+    "src": "paper_1086",
+    "dst": "paper_2247",
+    "weight": 0.7476,
+    "hop": 2
+   },
+   {
+    "src": "paper_8",
+    "dst": "paper_269",
+    "weight": 0.7468,
+    "hop": 2
+   },
+   {
+    "src": "paper_2543",
+    "dst": "paper_1000",
+    "weight": 0.7383,
+    "hop": 1
+   },
+   {
+    "src": "paper_418",
+    "dst": "paper_269",
+    "weight": 0.7378,
+    "hop": 2
+   },
+   {
+    "src": "paper_321",
+    "dst": "paper_269",
+    "weight": 0.7369,
+    "hop": 2
+   },
+   {
+    "src": "paper_281",
+    "dst": "paper_1000",
+    "weight": 0.7345,
+    "hop": 2
+   },
+   {
+    "src": "paper_2543",
+    "dst": "paper_269",
+    "weight": 0.7319,
+    "hop": 1
+   },
+   {
+    "src": "paper_972",
+    "dst": "paper_1000",
+    "weight": 0.73,
+    "hop": 2
+   },
+   {
+    "src": "paper_2247",
+    "dst": "paper_2543",
+    "weight": 0.7061,
+    "hop": 1
+   },
+   {
+    "src": "paper_269",
+    "dst": "paper_2543",
+    "weight": 0.6953,
+    "hop": 1
+   },
+   {
+    "src": "paper_1000",
+    "dst": "paper_2543",
+    "weight": 0.687,
+    "hop": 1
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1325": [],
+   "paper_2247": [],
+   "paper_2551": [],
+   "paper_269": [],
+   "paper_2509": [],
+   "paper_281": [],
+   "paper_2246": [],
+   "paper_1000": [],
+   "paper_972": [],
+   "paper_1086": [],
+   "paper_8": [
+    "Probabilistic_Methods"
+   ],
+   "paper_418": [],
+   "paper_321": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_679",
+    "shared": 7,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1820",
+    "shared": 3,
+    "weight": 0.9546
+   },
+   {
+    "paper": "paper_321",
+    "shared": 5,
+    "weight": 0.89
+   },
+   {
+    "paper": "paper_2094",
+    "shared": 3,
+    "weight": 0.7563
+   },
+   {
+    "paper": "paper_2588",
+    "shared": 3,
+    "weight": 0.7167
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2534",
+  "topic": "Probabilistic_Methods",
+  "score": 0.9384,
+  "rank": 5,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 5,
+  "candidate_edges": 30,
+  "evidence": [
+   {
+    "src": "paper_1701",
+    "dst": "paper_729",
+    "weight": 0.7844,
+    "hop": 2
+   },
+   {
+    "src": "paper_981",
+    "dst": "paper_1159",
+    "weight": 0.7806,
+    "hop": 2
+   },
+   {
+    "src": "paper_2534",
+    "dst": "paper_729",
+    "weight": 0.7719,
+    "hop": 1
+   },
+   {
+    "src": "paper_2534",
+    "dst": "paper_620",
+    "weight": 0.7672,
+    "hop": 1
+   },
+   {
+    "src": "paper_469",
+    "dst": "paper_620",
+    "weight": 0.7664,
+    "hop": 2
+   },
+   {
+    "src": "paper_2534",
+    "dst": "paper_1159",
+    "weight": 0.7646,
+    "hop": 1
+   },
+   {
+    "src": "paper_2534",
+    "dst": "paper_605",
+    "weight": 0.7581,
+    "hop": 1
+   },
+   {
+    "src": "paper_2534",
+    "dst": "paper_2535",
+    "weight": 0.754,
+    "hop": 1
+   },
+   {
+    "src": "paper_729",
+    "dst": "paper_1159",
+    "weight": 0.744,
+    "hop": 2
+   },
+   {
+    "src": "paper_1107",
+    "dst": "paper_605",
+    "weight": 0.7427,
+    "hop": 2
+   },
+   {
+    "src": "paper_923",
+    "dst": "paper_620",
+    "weight": 0.7409,
+    "hop": 2
+   },
+   {
+    "src": "paper_1221",
+    "dst": "paper_729",
+    "weight": 0.7367,
+    "hop": 2
+   },
+   {
+    "src": "paper_1159",
+    "dst": "paper_729",
+    "weight": 0.7347,
+    "hop": 2
+   },
+   {
+    "src": "paper_1186",
+    "dst": "paper_2535",
+    "weight": 0.7296,
+    "hop": 2
+   },
+   {
+    "src": "paper_605",
+    "dst": "paper_2534",
+    "weight": 0.7119,
+    "hop": 1
+   },
+   {
+    "src": "paper_620",
+    "dst": "paper_2534",
+    "weight": 0.7098,
+    "hop": 1
+   },
+   {
+    "src": "paper_2535",
+    "dst": "paper_2534",
+    "weight": 0.7085,
+    "hop": 1
+   },
+   {
+    "src": "paper_729",
+    "dst": "paper_2534",
+    "weight": 0.7034,
+    "hop": 1
+   },
+   {
+    "src": "paper_1159",
+    "dst": "paper_2534",
+    "weight": 0.6934,
+    "hop": 1
+   },
+   {
+    "src": "paper_669",
+    "dst": "paper_729",
+    "weight": 0.2126,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1701": [],
+   "paper_729": [],
+   "paper_981": [],
+   "paper_1159": [],
+   "paper_620": [],
+   "paper_469": [],
+   "paper_605": [],
+   "paper_2535": [],
+   "paper_1107": [],
+   "paper_923": [],
+   "paper_1221": [],
+   "paper_1186": [],
+   "paper_669": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_2535",
+    "shared": 3,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_729",
+    "shared": 3,
+    "weight": 0.5561
+   },
+   {
+    "paper": "paper_2212",
+    "shared": 2,
+    "weight": 0.5509
+   },
+   {
+    "paper": "paper_1320",
+    "shared": 2,
+    "weight": 0.5204
+   },
+   {
+    "paper": "paper_1052",
+    "shared": 2,
+    "weight": 0.5204
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2078",
+  "topic": "Genetic_Algorithms",
+  "score": 0.9465,
+  "rank": 6,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 4,
+  "candidate_edges": 450,
+  "evidence": [
+   {
+    "src": "paper_1779",
+    "dst": "paper_306",
+    "weight": 0.7746,
+    "hop": 2
+   },
+   {
+    "src": "paper_1782",
+    "dst": "paper_306",
+    "weight": 0.7701,
+    "hop": 2
+   },
+   {
+    "src": "paper_452",
+    "dst": "paper_306",
+    "weight": 0.7695,
+    "hop": 2
+   },
+   {
+    "src": "paper_1490",
+    "dst": "paper_306",
+    "weight": 0.7695,
+    "hop": 2
+   },
+   {
+    "src": "paper_1651",
+    "dst": "paper_306",
+    "weight": 0.764,
+    "hop": 2
+   },
+   {
+    "src": "paper_306",
+    "dst": "paper_236",
+    "weight": 0.763,
+    "hop": 2
+   },
+   {
+    "src": "paper_112",
+    "dst": "paper_306",
+    "weight": 0.7627,
+    "hop": 2
+   },
+   {
+    "src": "paper_103",
+    "dst": "paper_306",
+    "weight": 0.7624,
+    "hop": 2
+   },
+   {
+    "src": "paper_1772",
+    "dst": "paper_306",
+    "weight": 0.7623,
+    "hop": 2
+   },
+   {
+    "src": "paper_2046",
+    "dst": "paper_306",
+    "weight": 0.7622,
+    "hop": 2
+   },
+   {
+    "src": "paper_1640",
+    "dst": "paper_306",
+    "weight": 0.7614,
+    "hop": 2
+   },
+   {
+    "src": "paper_1245",
+    "dst": "paper_306",
+    "weight": 0.7596,
+    "hop": 2
+   },
+   {
+    "src": "paper_1551",
+    "dst": "paper_306",
+    "weight": 0.7581,
+    "hop": 2
+   },
+   {
+    "src": "paper_2084",
+    "dst": "paper_306",
+    "weight": 0.7578,
+    "hop": 2
+   },
+   {
+    "src": "paper_1623",
+    "dst": "paper_1776",
+    "weight": 0.7575,
+    "hop": 2
+   },
+   {
+    "src": "paper_1193",
+    "dst": "paper_306",
+    "weight": 0.7565,
+    "hop": 2
+   },
+   {
+    "src": "paper_2078",
+    "dst": "paper_306",
+    "weight": 0.7562,
+    "hop": 1
+   },
+   {
+    "src": "paper_426",
+    "dst": "paper_306",
+    "weight": 0.7546,
+    "hop": 2
+   },
+   {
+    "src": "paper_2087",
+    "dst": "paper_306",
+    "weight": 0.7537,
+    "hop": 2
+   },
+   {
+    "src": "paper_2085",
+    "dst": "paper_306",
+    "weight": 0.7532,
+    "hop": 2
+   },
+   {
+    "src": "paper_1771",
+    "dst": "paper_306",
+    "weight": 0.7507,
+    "hop": 2
+   },
+   {
+    "src": "paper_302",
+    "dst": "paper_306",
+    "weight": 0.7507,
+    "hop": 2
+   },
+   {
+    "src": "paper_139",
+    "dst": "paper_306",
+    "weight": 0.7496,
+    "hop": 2
+   },
+   {
+    "src": "paper_1251",
+    "dst": "paper_306",
+    "weight": 0.749,
+    "hop": 2
+   },
+   {
+    "src": "paper_124",
+    "dst": "paper_306",
+    "weight": 0.7469,
+    "hop": 2
+   },
+   {
+    "src": "paper_1775",
+    "dst": "paper_306",
+    "weight": 0.7462,
+    "hop": 2
+   },
+   {
+    "src": "paper_2080",
+    "dst": "paper_306",
+    "weight": 0.7455,
+    "hop": 2
+   },
+   {
+    "src": "paper_887",
+    "dst": "paper_306",
+    "weight": 0.7453,
+    "hop": 2
+   },
+   {
+    "src": "paper_1283",
+    "dst": "paper_1776",
+    "weight": 0.7447,
+    "hop": 2
+   },
+   {
+    "src": "paper_910",
+    "dst": "paper_306",
+    "weight": 0.7446,
+    "hop": 2
+   },
+   {
+    "src": "paper_1799",
+    "dst": "paper_306",
+    "weight": 0.7443,
+    "hop": 2
+   },
+   {
+    "src": "paper_138",
+    "dst": "paper_306",
+    "weight": 0.7441,
+    "hop": 2
+   },
+   {
+    "src": "paper_1282",
+    "dst": "paper_1776",
+    "weight": 0.744,
+    "hop": 2
+   },
+   {
+    "src": "paper_2045",
+    "dst": "paper_1776",
+    "weight": 0.7427,
+    "hop": 2
+   },
+   {
+    "src": "paper_109",
+    "dst": "paper_236",
+    "weight": 0.7427,
+    "hop": 2
+   },
+   {
+    "src": "paper_960",
+    "dst": "paper_1776",
+    "weight": 0.737,
+    "hop": 2
+   },
+   {
+    "src": "paper_153",
+    "dst": "paper_306",
+    "weight": 0.7368,
+    "hop": 2
+   },
+   {
+    "src": "paper_2045",
+    "dst": "paper_236",
+    "weight": 0.7302,
+    "hop": 2
+   },
+   {
+    "src": "paper_2324",
+    "dst": "paper_1776",
+    "weight": 0.7287,
+    "hop": 2
+   },
+   {
+    "src": "paper_126",
+    "dst": "paper_236",
+    "weight": 0.7268,
+    "hop": 2
+   },
+   {
+    "src": "paper_1572",
+    "dst": "paper_236",
+    "weight": 0.7255,
+    "hop": 2
+   },
+   {
+    "src": "paper_1572",
+    "dst": "paper_1776",
+    "weight": 0.7235,
+    "hop": 2
+   },
+   {
+    "src": "paper_138",
+    "dst": "paper_236",
+    "weight": 0.7229,
+    "hop": 2
+   },
+   {
+    "src": "paper_153",
+    "dst": "paper_236",
+    "weight": 0.7215,
+    "hop": 2
+   },
+   {
+    "src": "paper_2078",
+    "dst": "paper_236",
+    "weight": 0.721,
+    "hop": 1
+   },
+   {
+    "src": "paper_138",
+    "dst": "paper_1776",
+    "weight": 0.7203,
+    "hop": 2
+   },
+   {
+    "src": "paper_1499",
+    "dst": "paper_1776",
+    "weight": 0.7182,
+    "hop": 2
+   },
+   {
+    "src": "paper_2079",
+    "dst": "paper_236",
+    "weight": 0.718,
+    "hop": 2
+   },
+   {
+    "src": "paper_1776",
+    "dst": "paper_2078",
+    "weight": 0.7179,
+    "hop": 1
+   },
+   {
+    "src": "paper_236",
+    "dst": "paper_2078",
+    "weight": 0.7159,
+    "hop": 1
+   },
+   {
+    "src": "paper_519",
+    "dst": "paper_836",
+    "weight": 0.7123,
+    "hop": 2
+   },
+   {
+    "src": "paper_2046",
+    "dst": "paper_236",
+    "weight": 0.7106,
+    "hop": 2
+   },
+   {
+    "src": "paper_2078",
+    "dst": "paper_1776",
+    "weight": 0.706,
+    "hop": 1
+   },
+   {
+    "src": "paper_306",
+    "dst": "paper_2078",
+    "weight": 0.706,
+    "hop": 1
+   },
+   {
+    "src": "paper_1572",
+    "dst": "paper_836",
+    "weight": 0.6979,
+    "hop": 2
+   },
+   {
+    "src": "paper_2078",
+    "dst": "paper_836",
+    "weight": 0.6908,
+    "hop": 1
+   },
+   {
+    "src": "paper_2088",
+    "dst": "paper_306",
+    "weight": 0.4903,
+    "hop": 2
+   },
+   {
+    "src": "paper_836",
+    "dst": "paper_2078",
+    "weight": 0.3476,
+    "hop": 1
+   },
+   {
+    "src": "paper_1572",
+    "dst": "paper_306",
+    "weight": 0.2897,
+    "hop": 2
+   },
+   {
+    "src": "paper_1343",
+    "dst": "paper_836",
+    "weight": 0.2879,
+    "hop": 2
+   },
+   {
+    "src": "paper_1013",
+    "dst": "paper_836",
+    "weight": 0.2749,
+    "hop": 2
+   },
+   {
+    "src": "paper_2403",
+    "dst": "paper_836",
+    "weight": 0.2724,
+    "hop": 2
+   },
+   {
+    "src": "paper_708",
+    "dst": "paper_836",
+    "weight": 0.2714,
+    "hop": 2
+   },
+   {
+    "src": "paper_487",
+    "dst": "paper_306",
+    "weight": 0.2695,
+    "hop": 2
+   },
+   {
+    "src": "paper_1009",
+    "dst": "paper_306",
+    "weight": 0.2603,
+    "hop": 2
+   },
+   {
+    "src": "paper_655",
+    "dst": "paper_306",
+    "weight": 0.2538,
+    "hop": 2
+   },
+   {
+    "src": "paper_294",
+    "dst": "paper_306",
+    "weight": 0.2533,
+    "hop": 2
+   },
+   {
+    "src": "paper_1797",
+    "dst": "paper_306",
+    "weight": 0.2518,
+    "hop": 2
+   },
+   {
+    "src": "paper_1735",
+    "dst": "paper_1776",
+    "weight": 0.2508,
+    "hop": 2
+   },
+   {
+    "src": "paper_973",
+    "dst": "paper_306",
+    "weight": 0.2503,
+    "hop": 2
+   },
+   {
+    "src": "paper_1158",
+    "dst": "paper_306",
+    "weight": 0.2485,
+    "hop": 2
+   },
+   {
+    "src": "paper_581",
+    "dst": "paper_306",
+    "weight": 0.2482,
+    "hop": 2
+   },
+   {
+    "src": "paper_2086",
+    "dst": "paper_306",
+    "weight": 0.248,
+    "hop": 2
+   },
+   {
+    "src": "paper_2048",
+    "dst": "paper_306",
+    "weight": 0.2477,
+    "hop": 2
+   },
+   {
+    "src": "paper_1072",
+    "dst": "paper_306",
+    "weight": 0.246,
+    "hop": 2
+   },
+   {
+    "src": "paper_1367",
+    "dst": "paper_306",
+    "weight": 0.2451,
+    "hop": 2
+   },
+   {
+    "src": "paper_1856",
+    "dst": "paper_306",
+    "weight": 0.2443,
+    "hop": 2
+   },
+   {
+    "src": "paper_236",
+    "dst": "paper_306",
+    "weight": 0.243,
+    "hop": 2
+   },
+   {
+    "src": "paper_656",
+    "dst": "paper_306",
+    "weight": 0.2427,
+    "hop": 2
+   },
+   {
+    "src": "paper_476",
+    "dst": "paper_306",
+    "weight": 0.2427,
+    "hop": 2
+   },
+   {
+    "src": "paper_519",
+    "dst": "paper_306",
+    "weight": 0.2426,
+    "hop": 2
+   },
+   {
+    "src": "paper_1770",
+    "dst": "paper_306",
+    "weight": 0.2425,
+    "hop": 2
+   },
+   {
+    "src": "paper_1781",
+    "dst": "paper_306",
+    "weight": 0.2424,
+    "hop": 2
+   },
+   {
+    "src": "paper_1584",
+    "dst": "paper_306",
+    "weight": 0.2412,
+    "hop": 2
+   },
+   {
+    "src": "paper_1131",
+    "dst": "paper_836",
+    "weight": 0.2411,
+    "hop": 2
+   },
+   {
+    "src": "paper_1705",
+    "dst": "paper_306",
+    "weight": 0.2408,
+    "hop": 2
+   },
+   {
+    "src": "paper_542",
+    "dst": "paper_306",
+    "weight": 0.2401,
+    "hop": 2
+   },
+   {
+    "src": "paper_329",
+    "dst": "paper_306",
+    "weight": 0.2392,
+    "hop": 2
+   },
+   {
+    "src": "paper_109",
+    "dst": "paper_306",
+    "weight": 0.239,
+    "hop": 2
+   },
+   {
+    "src": "paper_1346",
+    "dst": "paper_306",
+    "weight": 0.239,
+    "hop": 2
+   },
+   {
+    "src": "paper_1787",
+    "dst": "paper_306",
+    "weight": 0.2387,
+    "hop": 2
+   },
+   {
+    "src": "paper_1656",
+    "dst": "paper_306",
+    "weight": 0.2382,
+    "hop": 2
+   },
+   {
+    "src": "paper_350",
+    "dst": "paper_306",
+    "weight": 0.2382,
+    "hop": 2
+   },
+   {
+    "src": "paper_337",
+    "dst": "paper_1776",
+    "weight": 0.2379,
+    "hop": 2
+   },
+   {
+    "src": "paper_2090",
+    "dst": "paper_306",
+    "weight": 0.2378,
+    "hop": 2
+   },
+   {
+    "src": "paper_554",
+    "dst": "paper_306",
+    "weight": 0.2372,
+    "hop": 2
+   },
+   {
+    "src": "paper_2089",
+    "dst": "paper_306",
+    "weight": 0.2367,
+    "hop": 2
+   },
+   {
+    "src": "paper_1798",
+    "dst": "paper_306",
+    "weight": 0.2365,
+    "hop": 2
+   },
+   {
+    "src": "paper_308",
+    "dst": "paper_306",
+    "weight": 0.2358,
+    "hop": 2
+   },
+   {
+    "src": "paper_2045",
+    "dst": "paper_306",
+    "weight": 0.2357,
+    "hop": 2
+   },
+   {
+    "src": "paper_417",
+    "dst": "paper_306",
+    "weight": 0.2357,
+    "hop": 2
+   },
+   {
+    "src": "paper_1483",
+    "dst": "paper_306",
+    "weight": 0.2351,
+    "hop": 2
+   },
+   {
+    "src": "paper_126",
+    "dst": "paper_306",
+    "weight": 0.2349,
+    "hop": 2
+   },
+   {
+    "src": "paper_1804",
+    "dst": "paper_306",
+    "weight": 0.2347,
+    "hop": 2
+   },
+   {
+    "src": "paper_573",
+    "dst": "paper_306",
+    "weight": 0.2343,
+    "hop": 2
+   },
+   {
+    "src": "paper_958",
+    "dst": "paper_306",
+    "weight": 0.234,
+    "hop": 2
+   },
+   {
+    "src": "paper_1802",
+    "dst": "paper_306",
+    "weight": 0.2333,
+    "hop": 2
+   },
+   {
+    "src": "paper_1805",
+    "dst": "paper_306",
+    "weight": 0.232,
+    "hop": 2
+   },
+   {
+    "src": "paper_2091",
+    "dst": "paper_306",
+    "weight": 0.232,
+    "hop": 2
+   },
+   {
+    "src": "paper_608",
+    "dst": "paper_306",
+    "weight": 0.232,
+    "hop": 2
+   },
+   {
+    "src": "paper_1045",
+    "dst": "paper_306",
+    "weight": 0.2294,
+    "hop": 2
+   },
+   {
+    "src": "paper_1072",
+    "dst": "paper_236",
+    "weight": 0.2293,
+    "hop": 2
+   },
+   {
+    "src": "paper_719",
+    "dst": "paper_306",
+    "weight": 0.2254,
+    "hop": 2
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1779": [],
+   "paper_306": [],
+   "paper_1782": [],
+   "paper_452": [],
+   "paper_1490": [],
+   "paper_1651": [],
+   "paper_236": [],
+   "paper_112": [
+    "Genetic_Algorithms"
+   ],
+   "paper_103": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1772": [],
+   "paper_2046": [],
+   "paper_1640": [],
+   "paper_1245": [],
+   "paper_1551": [],
+   "paper_2084": [],
+   "paper_1623": [],
+   "paper_1776": [],
+   "paper_1193": [],
+   "paper_426": [],
+   "paper_2087": [],
+   "paper_2085": [],
+   "paper_1771": [],
+   "paper_302": [],
+   "paper_139": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1251": [],
+   "paper_124": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1775": [],
+   "paper_2080": [],
+   "paper_887": [],
+   "paper_1283": [],
+   "paper_910": [],
+   "paper_1799": [],
+   "paper_138": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1282": [],
+   "paper_2045": [],
+   "paper_109": [
+    "Genetic_Algorithms"
+   ],
+   "paper_960": [],
+   "paper_153": [],
+   "paper_2324": [],
+   "paper_126": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1572": [],
+   "paper_1499": [],
+   "paper_2079": [],
+   "paper_519": [],
+   "paper_836": [],
+   "paper_2088": [],
+   "paper_1343": [],
+   "paper_1013": [],
+   "paper_2403": [],
+   "paper_708": [],
+   "paper_487": [],
+   "paper_1009": [],
+   "paper_655": [],
+   "paper_294": [],
+   "paper_1797": [],
+   "paper_1735": [],
+   "paper_973": [],
+   "paper_1158": [],
+   "paper_581": [],
+   "paper_2086": [],
+   "paper_2048": [],
+   "paper_1072": [],
+   "paper_1367": [],
+   "paper_1856": [],
+   "paper_656": [],
+   "paper_476": [],
+   "paper_1770": [],
+   "paper_1781": [],
+   "paper_1584": [],
+   "paper_1131": [],
+   "paper_1705": [],
+   "paper_542": [],
+   "paper_329": [],
+   "paper_1346": [],
+   "paper_1787": [],
+   "paper_1656": [],
+   "paper_350": [],
+   "paper_337": [],
+   "paper_2090": [],
+   "paper_554": [],
+   "paper_2089": [],
+   "paper_1798": [],
+   "paper_308": [],
+   "paper_417": [],
+   "paper_1483": [],
+   "paper_1804": [],
+   "paper_573": [],
+   "paper_958": [],
+   "paper_1802": [],
+   "paper_1805": [],
+   "paper_2091": [],
+   "paper_608": [],
+   "paper_1045": [],
+   "paper_719": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1572",
+    "shared": 10,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_138",
+    "shared": 7,
+    "weight": 0.8104
+   },
+   {
+    "paper": "paper_1609",
+    "shared": 2,
+    "weight": 0.5676
+   },
+   {
+    "paper": "paper_22",
+    "shared": 2,
+    "weight": 0.5659
+   },
+   {
+    "paper": "paper_1407",
+    "shared": 4,
+    "weight": 0.4331
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2105",
+  "topic": "Case_Based",
+  "score": 0.6497,
+  "rank": 7,
+  "true_topic": "Rule_Learning",
+  "split": "test",
+  "degree": 2,
+  "candidate_edges": 22,
+  "evidence": [
+   {
+    "src": "paper_1973",
+    "dst": "paper_490",
+    "weight": 0.7817,
+    "hop": 2
+   },
+   {
+    "src": "paper_1131",
+    "dst": "paper_490",
+    "weight": 0.7769,
+    "hop": 2
+   },
+   {
+    "src": "paper_1309",
+    "dst": "paper_490",
+    "weight": 0.7715,
+    "hop": 2
+   },
+   {
+    "src": "paper_2099",
+    "dst": "paper_490",
+    "weight": 0.7617,
+    "hop": 2
+   },
+   {
+    "src": "paper_952",
+    "dst": "paper_517",
+    "weight": 0.7545,
+    "hop": 2
+   },
+   {
+    "src": "paper_2105",
+    "dst": "paper_490",
+    "weight": 0.7515,
+    "hop": 1
+   },
+   {
+    "src": "paper_1981",
+    "dst": "paper_490",
+    "weight": 0.7494,
+    "hop": 2
+   },
+   {
+    "src": "paper_2105",
+    "dst": "paper_517",
+    "weight": 0.7399,
+    "hop": 1
+   },
+   {
+    "src": "paper_517",
+    "dst": "paper_2105",
+    "weight": 0.7315,
+    "hop": 1
+   },
+   {
+    "src": "paper_490",
+    "dst": "paper_2105",
+    "weight": 0.7284,
+    "hop": 1
+   },
+   {
+    "src": "paper_1879",
+    "dst": "paper_490",
+    "weight": 0.2197,
+    "hop": 2
+   },
+   {
+    "src": "paper_826",
+    "dst": "paper_490",
+    "weight": 0.2193,
+    "hop": 2
+   },
+   {
+    "src": "paper_1463",
+    "dst": "paper_490",
+    "weight": 0.2173,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1973": [],
+   "paper_490": [],
+   "paper_1131": [],
+   "paper_1309": [],
+   "paper_2099": [],
+   "paper_952": [],
+   "paper_517": [],
+   "paper_1981": [],
+   "paper_1879": [],
+   "paper_826": [],
+   "paper_1463": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_2333",
+    "shared": 5,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_962",
+    "shared": 4,
+    "weight": 0.9581
+   },
+   {
+    "paper": "paper_549",
+    "shared": 4,
+    "weight": 0.9581
+   },
+   {
+    "paper": "paper_2126",
+    "shared": 3,
+    "weight": 0.9533
+   },
+   {
+    "paper": "paper_2378",
+    "shared": 3,
+    "weight": 0.9287
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2472",
+  "topic": "Reinforcement_Learning",
+  "score": 0.6896,
+  "rank": 8,
+  "true_topic": "Case_Based",
+  "split": "test",
+  "degree": 6,
+  "candidate_edges": 60,
+  "evidence": [
+   {
+    "src": "paper_525",
+    "dst": "paper_456",
+    "weight": 0.793,
+    "hop": 2
+   },
+   {
+    "src": "paper_591",
+    "dst": "paper_642",
+    "weight": 0.7866,
+    "hop": 2
+   },
+   {
+    "src": "paper_95",
+    "dst": "paper_456",
+    "weight": 0.7778,
+    "hop": 2
+   },
+   {
+    "src": "paper_544",
+    "dst": "paper_456",
+    "weight": 0.7761,
+    "hop": 2
+   },
+   {
+    "src": "paper_456",
+    "dst": "paper_667",
+    "weight": 0.7746,
+    "hop": 2
+   },
+   {
+    "src": "paper_2364",
+    "dst": "paper_667",
+    "weight": 0.7735,
+    "hop": 2
+   },
+   {
+    "src": "paper_667",
+    "dst": "paper_456",
+    "weight": 0.7716,
+    "hop": 2
+   },
+   {
+    "src": "paper_642",
+    "dst": "paper_591",
+    "weight": 0.7683,
+    "hop": 2
+   },
+   {
+    "src": "paper_2472",
+    "dst": "paper_456",
+    "weight": 0.7669,
+    "hop": 1
+   },
+   {
+    "src": "paper_1580",
+    "dst": "paper_456",
+    "weight": 0.7613,
+    "hop": 2
+   },
+   {
+    "src": "paper_2347",
+    "dst": "paper_456",
+    "weight": 0.7566,
+    "hop": 2
+   },
+   {
+    "src": "paper_2472",
+    "dst": "paper_1017",
+    "weight": 0.7464,
+    "hop": 1
+   },
+   {
+    "src": "paper_1078",
+    "dst": "paper_591",
+    "weight": 0.7452,
+    "hop": 2
+   },
+   {
+    "src": "paper_2472",
+    "dst": "paper_642",
+    "weight": 0.7439,
+    "hop": 1
+   },
+   {
+    "src": "paper_2472",
+    "dst": "paper_591",
+    "weight": 0.7435,
+    "hop": 1
+   },
+   {
+    "src": "paper_2472",
+    "dst": "paper_667",
+    "weight": 0.743,
+    "hop": 1
+   },
+   {
+    "src": "paper_2472",
+    "dst": "paper_192",
+    "weight": 0.7412,
+    "hop": 1
+   },
+   {
+    "src": "paper_1017",
+    "dst": "paper_591",
+    "weight": 0.7371,
+    "hop": 2
+   },
+   {
+    "src": "paper_456",
+    "dst": "paper_2472",
+    "weight": 0.7353,
+    "hop": 1
+   },
+   {
+    "src": "paper_591",
+    "dst": "paper_2472",
+    "weight": 0.723,
+    "hop": 1
+   },
+   {
+    "src": "paper_1017",
+    "dst": "paper_2472",
+    "weight": 0.7227,
+    "hop": 1
+   },
+   {
+    "src": "paper_667",
+    "dst": "paper_2472",
+    "weight": 0.7133,
+    "hop": 1
+   },
+   {
+    "src": "paper_642",
+    "dst": "paper_2472",
+    "weight": 0.7085,
+    "hop": 1
+   },
+   {
+    "src": "paper_192",
+    "dst": "paper_2472",
+    "weight": 0.6724,
+    "hop": 1
+   },
+   {
+    "src": "paper_2199",
+    "dst": "paper_456",
+    "weight": 0.2402,
+    "hop": 2
+   },
+   {
+    "src": "paper_1475",
+    "dst": "paper_1017",
+    "weight": 0.2317,
+    "hop": 2
+   },
+   {
+    "src": "paper_1423",
+    "dst": "paper_591",
+    "weight": 0.2316,
+    "hop": 2
+   },
+   {
+    "src": "paper_591",
+    "dst": "paper_1017",
+    "weight": 0.2238,
+    "hop": 2
+   },
+   {
+    "src": "paper_2054",
+    "dst": "paper_456",
+    "weight": 0.2232,
+    "hop": 2
+   },
+   {
+    "src": "paper_142",
+    "dst": "paper_456",
+    "weight": 0.2193,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_525": [],
+   "paper_456": [],
+   "paper_591": [],
+   "paper_642": [],
+   "paper_95": [
+    "Case_Based"
+   ],
+   "paper_544": [],
+   "paper_667": [],
+   "paper_2364": [],
+   "paper_1580": [],
+   "paper_2347": [],
+   "paper_1017": [],
+   "paper_1078": [],
+   "paper_192": [],
+   "paper_2199": [],
+   "paper_1475": [],
+   "paper_1423": [],
+   "paper_2054": [],
+   "paper_142": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1501",
+    "shared": 3,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_579",
+    "shared": 1,
+    "weight": 0.9409
+   },
+   {
+    "paper": "paper_1708",
+    "shared": 1,
+    "weight": 0.9409
+   },
+   {
+    "paper": "paper_1852",
+    "shared": 2,
+    "weight": 0.5781
+   },
+   {
+    "paper": "paper_1372",
+    "shared": 4,
+    "weight": 0.5682
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2593",
+  "topic": "Probabilistic_Methods",
+  "score": 0.6154,
+  "rank": 9,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 1,
+  "candidate_edges": 10,
+  "evidence": [
+   {
+    "src": "paper_1358",
+    "dst": "paper_1741",
+    "weight": 0.7904,
+    "hop": 2
+   },
+   {
+    "src": "paper_2593",
+    "dst": "paper_1741",
+    "weight": 0.7343,
+    "hop": 1
+   },
+   {
+    "src": "paper_1741",
+    "dst": "paper_2593",
+    "weight": 0.2654,
+    "hop": 1
+   },
+   {
+    "src": "paper_1309",
+    "dst": "paper_1741",
+    "weight": 0.2243,
+    "hop": 2
+   },
+   {
+    "src": "paper_88",
+    "dst": "paper_1741",
+    "weight": 0.2171,
+    "hop": 2
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1358": [],
+   "paper_1741": [],
+   "paper_1309": [],
+   "paper_88": [
+    "Case_Based"
+   ]
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_411",
+    "shared": 5,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_535",
+    "shared": 2,
+    "weight": 0.9753
+   },
+   {
+    "paper": "paper_2498",
+    "shared": 3,
+    "weight": 0.8016
+   },
+   {
+    "paper": "paper_1378",
+    "shared": 3,
+    "weight": 0.787
+   },
+   {
+    "paper": "paper_1967",
+    "shared": 3,
+    "weight": 0.7253
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2012",
+  "topic": "Case_Based",
+  "score": 0.6652,
+  "rank": 10,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 2,
+  "candidate_edges": 128,
+  "evidence": [
+   {
+    "src": "paper_1732",
+    "dst": "paper_88",
+    "weight": 0.7922,
+    "hop": 2
+   },
+   {
+    "src": "paper_1713",
+    "dst": "paper_88",
+    "weight": 0.7854,
+    "hop": 2
+   },
+   {
+    "src": "paper_1658",
+    "dst": "paper_88",
+    "weight": 0.7846,
+    "hop": 2
+   },
+   {
+    "src": "paper_2014",
+    "dst": "paper_88",
+    "weight": 0.7825,
+    "hop": 2
+   },
+   {
+    "src": "paper_815",
+    "dst": "paper_88",
+    "weight": 0.7817,
+    "hop": 2
+   },
+   {
+    "src": "paper_1741",
+    "dst": "paper_88",
+    "weight": 0.7816,
+    "hop": 2
+   },
+   {
+    "src": "paper_162",
+    "dst": "paper_88",
+    "weight": 0.7812,
+    "hop": 2
+   },
+   {
+    "src": "paper_1527",
+    "dst": "paper_88",
+    "weight": 0.7804,
+    "hop": 2
+   },
+   {
+    "src": "paper_1309",
+    "dst": "paper_88",
+    "weight": 0.7781,
+    "hop": 2
+   },
+   {
+    "src": "paper_2012",
+    "dst": "paper_88",
+    "weight": 0.7765,
+    "hop": 1
+   },
+   {
+    "src": "paper_1288",
+    "dst": "paper_88",
+    "weight": 0.774,
+    "hop": 2
+   },
+   {
+    "src": "paper_743",
+    "dst": "paper_88",
+    "weight": 0.7735,
+    "hop": 2
+   },
+   {
+    "src": "paper_415",
+    "dst": "paper_88",
+    "weight": 0.7708,
+    "hop": 2
+   },
+   {
+    "src": "paper_2013",
+    "dst": "paper_88",
+    "weight": 0.7644,
+    "hop": 2
+   },
+   {
+    "src": "paper_1174",
+    "dst": "paper_88",
+    "weight": 0.7597,
+    "hop": 2
+   },
+   {
+    "src": "paper_1847",
+    "dst": "paper_88",
+    "weight": 0.7579,
+    "hop": 2
+   },
+   {
+    "src": "paper_300",
+    "dst": "paper_88",
+    "weight": 0.7573,
+    "hop": 2
+   },
+   {
+    "src": "paper_851",
+    "dst": "paper_88",
+    "weight": 0.754,
+    "hop": 2
+   },
+   {
+    "src": "paper_88",
+    "dst": "paper_2012",
+    "weight": 0.738,
+    "hop": 1
+   },
+   {
+    "src": "paper_2012",
+    "dst": "paper_272",
+    "weight": 0.7345,
+    "hop": 1
+   },
+   {
+    "src": "paper_272",
+    "dst": "paper_2012",
+    "weight": 0.7218,
+    "hop": 1
+   },
+   {
+    "src": "paper_130",
+    "dst": "paper_88",
+    "weight": 0.2482,
+    "hop": 2
+   },
+   {
+    "src": "paper_76",
+    "dst": "paper_88",
+    "weight": 0.2461,
+    "hop": 2
+   },
+   {
+    "src": "paper_1394",
+    "dst": "paper_88",
+    "weight": 0.2427,
+    "hop": 2
+   },
+   {
+    "src": "paper_841",
+    "dst": "paper_88",
+    "weight": 0.2401,
+    "hop": 2
+   },
+   {
+    "src": "paper_1494",
+    "dst": "paper_88",
+    "weight": 0.239,
+    "hop": 2
+   },
+   {
+    "src": "paper_2016",
+    "dst": "paper_88",
+    "weight": 0.2386,
+    "hop": 2
+   },
+   {
+    "src": "paper_2015",
+    "dst": "paper_88",
+    "weight": 0.2366,
+    "hop": 2
+   },
+   {
+    "src": "paper_2011",
+    "dst": "paper_88",
+    "weight": 0.2359,
+    "hop": 2
+   },
+   {
+    "src": "paper_1882",
+    "dst": "paper_88",
+    "weight": 0.2358,
+    "hop": 2
+   },
+   {
+    "src": "paper_2178",
+    "dst": "paper_88",
+    "weight": 0.2308,
+    "hop": 2
+   },
+   {
+    "src": "paper_2010",
+    "dst": "paper_88",
+    "weight": 0.2291,
+    "hop": 2
+   },
+   {
+    "src": "paper_2017",
+    "dst": "paper_88",
+    "weight": 0.2277,
+    "hop": 2
+   },
+   {
+    "src": "paper_498",
+    "dst": "paper_88",
+    "weight": 0.2251,
+    "hop": 2
+   },
+   {
+    "src": "paper_696",
+    "dst": "paper_88",
+    "weight": 0.2229,
+    "hop": 2
+   },
+   {
+    "src": "paper_1677",
+    "dst": "paper_88",
+    "weight": 0.2212,
+    "hop": 2
+   },
+   {
+    "src": "paper_1908",
+    "dst": "paper_88",
+    "weight": 0.221,
+    "hop": 2
+   },
+   {
+    "src": "paper_737",
+    "dst": "paper_88",
+    "weight": 0.2204,
+    "hop": 2
+   },
+   {
+    "src": "paper_2394",
+    "dst": "paper_88",
+    "weight": 0.2144,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1732": [],
+   "paper_88": [
+    "Case_Based"
+   ],
+   "paper_1713": [],
+   "paper_1658": [],
+   "paper_2014": [],
+   "paper_815": [],
+   "paper_1741": [],
+   "paper_162": [],
+   "paper_1527": [],
+   "paper_1309": [],
+   "paper_1288": [],
+   "paper_743": [],
+   "paper_415": [],
+   "paper_2013": [],
+   "paper_1174": [],
+   "paper_1847": [],
+   "paper_300": [],
+   "paper_851": [],
+   "paper_272": [],
+   "paper_130": [
+    "Rule_Learning"
+   ],
+   "paper_76": [
+    "Rule_Learning"
+   ],
+   "paper_1394": [],
+   "paper_841": [],
+   "paper_1494": [],
+   "paper_2016": [],
+   "paper_2015": [],
+   "paper_2011": [],
+   "paper_1882": [],
+   "paper_2178": [],
+   "paper_2010": [],
+   "paper_2017": [],
+   "paper_498": [],
+   "paper_696": [],
+   "paper_1677": [],
+   "paper_1908": [],
+   "paper_737": [],
+   "paper_2394": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_793",
+    "shared": 6,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1822",
+    "shared": 4,
+    "weight": 0.9886
+   },
+   {
+    "paper": "paper_625",
+    "shared": 4,
+    "weight": 0.8594
+   },
+   {
+    "paper": "paper_1809",
+    "shared": 4,
+    "weight": 0.8038
+   },
+   {
+    "paper": "paper_1083",
+    "shared": 2,
+    "weight": 0.7509
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2459",
+  "topic": "Probabilistic_Methods",
+  "score": 0.7333,
+  "rank": 11,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 2,
+  "candidate_edges": 18,
+  "evidence": [
+   {
+    "src": "paper_2554",
+    "dst": "paper_2689",
+    "weight": 0.7835,
+    "hop": 2
+   },
+   {
+    "src": "paper_985",
+    "dst": "paper_760",
+    "weight": 0.7671,
+    "hop": 2
+   },
+   {
+    "src": "paper_1513",
+    "dst": "paper_760",
+    "weight": 0.7623,
+    "hop": 2
+   },
+   {
+    "src": "paper_1426",
+    "dst": "paper_760",
+    "weight": 0.7616,
+    "hop": 2
+   },
+   {
+    "src": "paper_2459",
+    "dst": "paper_760",
+    "weight": 0.7544,
+    "hop": 1
+   },
+   {
+    "src": "paper_760",
+    "dst": "paper_2459",
+    "weight": 0.741,
+    "hop": 1
+   },
+   {
+    "src": "paper_2459",
+    "dst": "paper_2689",
+    "weight": 0.7338,
+    "hop": 1
+   },
+   {
+    "src": "paper_2689",
+    "dst": "paper_2459",
+    "weight": 0.724,
+    "hop": 1
+   },
+   {
+    "src": "paper_2460",
+    "dst": "paper_760",
+    "weight": 0.2212,
+    "hop": 2
+   },
+   {
+    "src": "paper_567",
+    "dst": "paper_760",
+    "weight": 0.2207,
+    "hop": 2
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_2554": [],
+   "paper_2689": [],
+   "paper_985": [],
+   "paper_760": [],
+   "paper_1513": [],
+   "paper_1426": [],
+   "paper_2460": [],
+   "paper_567": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1185",
+    "shared": 3,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_51",
+    "shared": 2,
+    "weight": 0.9854
+   },
+   {
+    "paper": "paper_793",
+    "shared": 2,
+    "weight": 0.985
+   },
+   {
+    "paper": "paper_2479",
+    "shared": 1,
+    "weight": 0.975
+   },
+   {
+    "paper": "paper_1282",
+    "shared": 1,
+    "weight": 0.975
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2035",
+  "topic": "Reinforcement_Learning",
+  "score": 0.609,
+  "rank": 12,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 3,
+  "candidate_edges": 188,
+  "evidence": [
+   {
+    "src": "paper_2301",
+    "dst": "paper_733",
+    "weight": 0.7854,
+    "hop": 2
+   },
+   {
+    "src": "paper_862",
+    "dst": "paper_733",
+    "weight": 0.7792,
+    "hop": 2
+   },
+   {
+    "src": "paper_2291",
+    "dst": "paper_733",
+    "weight": 0.7778,
+    "hop": 2
+   },
+   {
+    "src": "paper_1968",
+    "dst": "paper_2034",
+    "weight": 0.7757,
+    "hop": 2
+   },
+   {
+    "src": "paper_1192",
+    "dst": "paper_733",
+    "weight": 0.7747,
+    "hop": 2
+   },
+   {
+    "src": "paper_2039",
+    "dst": "paper_2034",
+    "weight": 0.7729,
+    "hop": 2
+   },
+   {
+    "src": "paper_382",
+    "dst": "paper_2034",
+    "weight": 0.7726,
+    "hop": 2
+   },
+   {
+    "src": "paper_2130",
+    "dst": "paper_2034",
+    "weight": 0.7704,
+    "hop": 2
+   },
+   {
+    "src": "paper_2041",
+    "dst": "paper_2034",
+    "weight": 0.7702,
+    "hop": 2
+   },
+   {
+    "src": "paper_1983",
+    "dst": "paper_2034",
+    "weight": 0.77,
+    "hop": 2
+   },
+   {
+    "src": "paper_1002",
+    "dst": "paper_2034",
+    "weight": 0.7698,
+    "hop": 2
+   },
+   {
+    "src": "paper_1614",
+    "dst": "paper_2034",
+    "weight": 0.7697,
+    "hop": 2
+   },
+   {
+    "src": "paper_1319",
+    "dst": "paper_2034",
+    "weight": 0.7695,
+    "hop": 2
+   },
+   {
+    "src": "paper_1889",
+    "dst": "paper_2034",
+    "weight": 0.7678,
+    "hop": 2
+   },
+   {
+    "src": "paper_383",
+    "dst": "paper_733",
+    "weight": 0.767,
+    "hop": 2
+   },
+   {
+    "src": "paper_2008",
+    "dst": "paper_733",
+    "weight": 0.7643,
+    "hop": 2
+   },
+   {
+    "src": "paper_2035",
+    "dst": "paper_2034",
+    "weight": 0.7636,
+    "hop": 1
+   },
+   {
+    "src": "paper_141",
+    "dst": "paper_2034",
+    "weight": 0.7607,
+    "hop": 2
+   },
+   {
+    "src": "paper_678",
+    "dst": "paper_733",
+    "weight": 0.7595,
+    "hop": 2
+   },
+   {
+    "src": "paper_2036",
+    "dst": "paper_2034",
+    "weight": 0.7578,
+    "hop": 2
+   },
+   {
+    "src": "paper_1891",
+    "dst": "paper_2034",
+    "weight": 0.7577,
+    "hop": 2
+   },
+   {
+    "src": "paper_1929",
+    "dst": "paper_2034",
+    "weight": 0.7533,
+    "hop": 2
+   },
+   {
+    "src": "paper_791",
+    "dst": "paper_2034",
+    "weight": 0.7529,
+    "hop": 2
+   },
+   {
+    "src": "paper_1329",
+    "dst": "paper_733",
+    "weight": 0.752,
+    "hop": 2
+   },
+   {
+    "src": "paper_2038",
+    "dst": "paper_2034",
+    "weight": 0.7482,
+    "hop": 2
+   },
+   {
+    "src": "paper_1336",
+    "dst": "paper_2034",
+    "weight": 0.7466,
+    "hop": 2
+   },
+   {
+    "src": "paper_2302",
+    "dst": "paper_733",
+    "weight": 0.7459,
+    "hop": 2
+   },
+   {
+    "src": "paper_2040",
+    "dst": "paper_2034",
+    "weight": 0.7451,
+    "hop": 2
+   },
+   {
+    "src": "paper_86",
+    "dst": "paper_2034",
+    "weight": 0.7448,
+    "hop": 2
+   },
+   {
+    "src": "paper_1265",
+    "dst": "paper_733",
+    "weight": 0.7448,
+    "hop": 2
+   },
+   {
+    "src": "paper_2268",
+    "dst": "paper_733",
+    "weight": 0.7446,
+    "hop": 2
+   },
+   {
+    "src": "paper_2035",
+    "dst": "paper_733",
+    "weight": 0.7419,
+    "hop": 1
+   },
+   {
+    "src": "paper_794",
+    "dst": "paper_733",
+    "weight": 0.7408,
+    "hop": 2
+   },
+   {
+    "src": "paper_49",
+    "dst": "paper_2034",
+    "weight": 0.7375,
+    "hop": 2
+   },
+   {
+    "src": "paper_617",
+    "dst": "paper_2034",
+    "weight": 0.7369,
+    "hop": 2
+   },
+   {
+    "src": "paper_2042",
+    "dst": "paper_2034",
+    "weight": 0.7368,
+    "hop": 2
+   },
+   {
+    "src": "paper_691",
+    "dst": "paper_2034",
+    "weight": 0.7333,
+    "hop": 2
+   },
+   {
+    "src": "paper_759",
+    "dst": "paper_733",
+    "weight": 0.7324,
+    "hop": 2
+   },
+   {
+    "src": "paper_733",
+    "dst": "paper_2035",
+    "weight": 0.7273,
+    "hop": 1
+   },
+   {
+    "src": "paper_2034",
+    "dst": "paper_2035",
+    "weight": 0.7185,
+    "hop": 1
+   },
+   {
+    "src": "paper_2035",
+    "dst": "paper_1324",
+    "weight": 0.7015,
+    "hop": 1
+   },
+   {
+    "src": "paper_2265",
+    "dst": "paper_1324",
+    "weight": 0.6964,
+    "hop": 2
+   },
+   {
+    "src": "paper_1324",
+    "dst": "paper_2035",
+    "weight": 0.3121,
+    "hop": 1
+   },
+   {
+    "src": "paper_2304",
+    "dst": "paper_733",
+    "weight": 0.2616,
+    "hop": 2
+   },
+   {
+    "src": "paper_14",
+    "dst": "paper_2034",
+    "weight": 0.2601,
+    "hop": 2
+   },
+   {
+    "src": "paper_1817",
+    "dst": "paper_733",
+    "weight": 0.2569,
+    "hop": 2
+   },
+   {
+    "src": "paper_1026",
+    "dst": "paper_2034",
+    "weight": 0.2568,
+    "hop": 2
+   },
+   {
+    "src": "paper_1062",
+    "dst": "paper_733",
+    "weight": 0.2521,
+    "hop": 2
+   },
+   {
+    "src": "paper_45",
+    "dst": "paper_733",
+    "weight": 0.2491,
+    "hop": 2
+   },
+   {
+    "src": "paper_2011",
+    "dst": "paper_733",
+    "weight": 0.2484,
+    "hop": 2
+   },
+   {
+    "src": "paper_417",
+    "dst": "paper_2034",
+    "weight": 0.2482,
+    "hop": 2
+   },
+   {
+    "src": "paper_1273",
+    "dst": "paper_2034",
+    "weight": 0.2482,
+    "hop": 2
+   },
+   {
+    "src": "paper_1807",
+    "dst": "paper_2034",
+    "weight": 0.2478,
+    "hop": 2
+   },
+   {
+    "src": "paper_401",
+    "dst": "paper_733",
+    "weight": 0.2473,
+    "hop": 2
+   },
+   {
+    "src": "paper_841",
+    "dst": "paper_2034",
+    "weight": 0.2457,
+    "hop": 2
+   },
+   {
+    "src": "paper_1654",
+    "dst": "paper_2034",
+    "weight": 0.2442,
+    "hop": 2
+   },
+   {
+    "src": "paper_1665",
+    "dst": "paper_2034",
+    "weight": 0.2439,
+    "hop": 2
+   },
+   {
+    "src": "paper_1894",
+    "dst": "paper_2034",
+    "weight": 0.2413,
+    "hop": 2
+   },
+   {
+    "src": "paper_1682",
+    "dst": "paper_733",
+    "weight": 0.2412,
+    "hop": 2
+   },
+   {
+    "src": "paper_1818",
+    "dst": "paper_733",
+    "weight": 0.241,
+    "hop": 2
+   },
+   {
+    "src": "paper_218",
+    "dst": "paper_733",
+    "weight": 0.2409,
+    "hop": 2
+   },
+   {
+    "src": "paper_158",
+    "dst": "paper_2034",
+    "weight": 0.2403,
+    "hop": 2
+   },
+   {
+    "src": "paper_2303",
+    "dst": "paper_733",
+    "weight": 0.2383,
+    "hop": 2
+   },
+   {
+    "src": "paper_94",
+    "dst": "paper_733",
+    "weight": 0.2362,
+    "hop": 2
+   },
+   {
+    "src": "paper_435",
+    "dst": "paper_733",
+    "weight": 0.2359,
+    "hop": 2
+   },
+   {
+    "src": "paper_1812",
+    "dst": "paper_2034",
+    "weight": 0.2334,
+    "hop": 2
+   },
+   {
+    "src": "paper_224",
+    "dst": "paper_2034",
+    "weight": 0.2334,
+    "hop": 2
+   },
+   {
+    "src": "paper_2037",
+    "dst": "paper_2034",
+    "weight": 0.2333,
+    "hop": 2
+   },
+   {
+    "src": "paper_1448",
+    "dst": "paper_2034",
+    "weight": 0.2315,
+    "hop": 2
+   },
+   {
+    "src": "paper_1497",
+    "dst": "paper_2034",
+    "weight": 0.2296,
+    "hop": 2
+   },
+   {
+    "src": "paper_1160",
+    "dst": "paper_733",
+    "weight": 0.228,
+    "hop": 2
+   },
+   {
+    "src": "paper_377",
+    "dst": "paper_733",
+    "weight": 0.2256,
+    "hop": 2
+   },
+   {
+    "src": "paper_1294",
+    "dst": "paper_733",
+    "weight": 0.2236,
+    "hop": 2
+   },
+   {
+    "src": "paper_1270",
+    "dst": "paper_2034",
+    "weight": 0.223,
+    "hop": 2
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_2301": [],
+   "paper_733": [],
+   "paper_862": [],
+   "paper_2291": [],
+   "paper_1968": [],
+   "paper_2034": [],
+   "paper_1192": [],
+   "paper_2039": [],
+   "paper_382": [],
+   "paper_2130": [],
+   "paper_2041": [],
+   "paper_1983": [],
+   "paper_1002": [],
+   "paper_1614": [],
+   "paper_1319": [],
+   "paper_1889": [],
+   "paper_383": [],
+   "paper_2008": [],
+   "paper_141": [],
+   "paper_678": [],
+   "paper_2036": [],
+   "paper_1891": [],
+   "paper_1929": [],
+   "paper_791": [],
+   "paper_1329": [],
+   "paper_2038": [],
+   "paper_1336": [],
+   "paper_2302": [],
+   "paper_2040": [],
+   "paper_86": [
+    "Reinforcement_Learning"
+   ],
+   "paper_1265": [],
+   "paper_2268": [],
+   "paper_794": [],
+   "paper_49": [
+    "Reinforcement_Learning"
+   ],
+   "paper_617": [],
+   "paper_2042": [],
+   "paper_691": [],
+   "paper_759": [],
+   "paper_1324": [],
+   "paper_2265": [],
+   "paper_2304": [],
+   "paper_14": [
+    "Probabilistic_Methods"
+   ],
+   "paper_1817": [],
+   "paper_1026": [],
+   "paper_1062": [],
+   "paper_45": [
+    "Probabilistic_Methods"
+   ],
+   "paper_2011": [],
+   "paper_417": [],
+   "paper_1273": [],
+   "paper_1807": [],
+   "paper_401": [],
+   "paper_841": [],
+   "paper_1654": [],
+   "paper_1665": [],
+   "paper_1894": [],
+   "paper_1682": [],
+   "paper_1818": [],
+   "paper_218": [],
+   "paper_158": [],
+   "paper_2303": [],
+   "paper_94": [
+    "Case_Based"
+   ],
+   "paper_435": [],
+   "paper_1812": [],
+   "paper_224": [],
+   "paper_2037": [],
+   "paper_1448": [],
+   "paper_1497": [],
+   "paper_1160": [],
+   "paper_377": [],
+   "paper_1294": [],
+   "paper_1270": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1068",
+    "shared": 7,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_2491",
+    "shared": 2,
+    "weight": 0.852
+   },
+   {
+    "paper": "paper_2190",
+    "shared": 2,
+    "weight": 0.7666
+   },
+   {
+    "paper": "paper_1222",
+    "shared": 2,
+    "weight": 0.7666
+   },
+   {
+    "paper": "paper_561",
+    "shared": 1,
+    "weight": 0.7617
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_1909",
+  "topic": "Probabilistic_Methods",
+  "score": 0.5722,
+  "rank": 13,
+  "true_topic": "Case_Based",
+  "split": "test",
+  "degree": 6,
+  "candidate_edges": 172,
+  "evidence": [
+   {
+    "src": "paper_1909",
+    "dst": "paper_1171",
+    "weight": 0.7783,
+    "hop": 1
+   },
+   {
+    "src": "paper_1909",
+    "dst": "paper_2305",
+    "weight": 0.7741,
+    "hop": 1
+   },
+   {
+    "src": "paper_1909",
+    "dst": "paper_239",
+    "weight": 0.7654,
+    "hop": 1
+   },
+   {
+    "src": "paper_356",
+    "dst": "paper_211",
+    "weight": 0.7653,
+    "hop": 2
+   },
+   {
+    "src": "paper_1855",
+    "dst": "paper_1171",
+    "weight": 0.7638,
+    "hop": 2
+   },
+   {
+    "src": "paper_2185",
+    "dst": "paper_1131",
+    "weight": 0.7638,
+    "hop": 2
+   },
+   {
+    "src": "paper_2281",
+    "dst": "paper_1131",
+    "weight": 0.7637,
+    "hop": 2
+   },
+   {
+    "src": "paper_1909",
+    "dst": "paper_1848",
+    "weight": 0.7625,
+    "hop": 1
+   },
+   {
+    "src": "paper_1909",
+    "dst": "paper_211",
+    "weight": 0.7608,
+    "hop": 1
+   },
+   {
+    "src": "paper_1376",
+    "dst": "paper_239",
+    "weight": 0.7603,
+    "hop": 2
+   },
+   {
+    "src": "paper_309",
+    "dst": "paper_2305",
+    "weight": 0.7591,
+    "hop": 2
+   },
+   {
+    "src": "paper_2021",
+    "dst": "paper_239",
+    "weight": 0.7582,
+    "hop": 2
+   },
+   {
+    "src": "paper_1848",
+    "dst": "paper_1909",
+    "weight": 0.7576,
+    "hop": 1
+   },
+   {
+    "src": "paper_510",
+    "dst": "paper_1131",
+    "weight": 0.7552,
+    "hop": 2
+   },
+   {
+    "src": "paper_2155",
+    "dst": "paper_1131",
+    "weight": 0.75,
+    "hop": 2
+   },
+   {
+    "src": "paper_1131",
+    "dst": "paper_1909",
+    "weight": 0.7497,
+    "hop": 1
+   },
+   {
+    "src": "paper_1121",
+    "dst": "paper_1131",
+    "weight": 0.7495,
+    "hop": 2
+   },
+   {
+    "src": "paper_239",
+    "dst": "paper_1909",
+    "weight": 0.7488,
+    "hop": 1
+   },
+   {
+    "src": "paper_1376",
+    "dst": "paper_1848",
+    "weight": 0.7464,
+    "hop": 2
+   },
+   {
+    "src": "paper_2283",
+    "dst": "paper_1131",
+    "weight": 0.7446,
+    "hop": 2
+   },
+   {
+    "src": "paper_510",
+    "dst": "paper_1171",
+    "weight": 0.7445,
+    "hop": 2
+   },
+   {
+    "src": "paper_2306",
+    "dst": "paper_2305",
+    "weight": 0.7419,
+    "hop": 2
+   },
+   {
+    "src": "paper_836",
+    "dst": "paper_1131",
+    "weight": 0.7398,
+    "hop": 2
+   },
+   {
+    "src": "paper_2418",
+    "dst": "paper_239",
+    "weight": 0.7368,
+    "hop": 2
+   },
+   {
+    "src": "paper_453",
+    "dst": "paper_2305",
+    "weight": 0.7349,
+    "hop": 2
+   },
+   {
+    "src": "paper_1818",
+    "dst": "paper_2305",
+    "weight": 0.7348,
+    "hop": 2
+   },
+   {
+    "src": "paper_1394",
+    "dst": "paper_211",
+    "weight": 0.7342,
+    "hop": 2
+   },
+   {
+    "src": "paper_1171",
+    "dst": "paper_1909",
+    "weight": 0.7341,
+    "hop": 1
+   },
+   {
+    "src": "paper_649",
+    "dst": "paper_1171",
+    "weight": 0.733,
+    "hop": 2
+   },
+   {
+    "src": "paper_2359",
+    "dst": "paper_1171",
+    "weight": 0.7329,
+    "hop": 2
+   },
+   {
+    "src": "paper_1355",
+    "dst": "paper_1171",
+    "weight": 0.7311,
+    "hop": 2
+   },
+   {
+    "src": "paper_211",
+    "dst": "paper_1909",
+    "weight": 0.7302,
+    "hop": 1
+   },
+   {
+    "src": "paper_1278",
+    "dst": "paper_2305",
+    "weight": 0.7284,
+    "hop": 2
+   },
+   {
+    "src": "paper_1092",
+    "dst": "paper_1171",
+    "weight": 0.7281,
+    "hop": 2
+   },
+   {
+    "src": "paper_681",
+    "dst": "paper_1171",
+    "weight": 0.7197,
+    "hop": 2
+   },
+   {
+    "src": "paper_2305",
+    "dst": "paper_1909",
+    "weight": 0.7186,
+    "hop": 1
+   },
+   {
+    "src": "paper_1295",
+    "dst": "paper_1171",
+    "weight": 0.7143,
+    "hop": 2
+   },
+   {
+    "src": "paper_619",
+    "dst": "paper_239",
+    "weight": 0.6905,
+    "hop": 2
+   },
+   {
+    "src": "paper_838",
+    "dst": "paper_1131",
+    "weight": 0.2637,
+    "hop": 2
+   },
+   {
+    "src": "paper_1069",
+    "dst": "paper_239",
+    "weight": 0.2632,
+    "hop": 2
+   },
+   {
+    "src": "paper_1220",
+    "dst": "paper_239",
+    "weight": 0.2614,
+    "hop": 2
+   },
+   {
+    "src": "paper_242",
+    "dst": "paper_1131",
+    "weight": 0.2588,
+    "hop": 2
+   },
+   {
+    "src": "paper_2280",
+    "dst": "paper_1131",
+    "weight": 0.2568,
+    "hop": 2
+   },
+   {
+    "src": "paper_1274",
+    "dst": "paper_239",
+    "weight": 0.2567,
+    "hop": 2
+   },
+   {
+    "src": "paper_65",
+    "dst": "paper_239",
+    "weight": 0.2546,
+    "hop": 2
+   },
+   {
+    "src": "paper_1538",
+    "dst": "paper_1131",
+    "weight": 0.253,
+    "hop": 2
+   },
+   {
+    "src": "paper_490",
+    "dst": "paper_1131",
+    "weight": 0.253,
+    "hop": 2
+   },
+   {
+    "src": "paper_436",
+    "dst": "paper_1131",
+    "weight": 0.2524,
+    "hop": 2
+   },
+   {
+    "src": "paper_1759",
+    "dst": "paper_239",
+    "weight": 0.251,
+    "hop": 2
+   },
+   {
+    "src": "paper_1908",
+    "dst": "paper_211",
+    "weight": 0.2503,
+    "hop": 2
+   },
+   {
+    "src": "paper_2182",
+    "dst": "paper_239",
+    "weight": 0.2501,
+    "hop": 2
+   },
+   {
+    "src": "paper_164",
+    "dst": "paper_211",
+    "weight": 0.25,
+    "hop": 2
+   },
+   {
+    "src": "paper_1500",
+    "dst": "paper_1131",
+    "weight": 0.2495,
+    "hop": 2
+   },
+   {
+    "src": "paper_1013",
+    "dst": "paper_1848",
+    "weight": 0.2478,
+    "hop": 2
+   },
+   {
+    "src": "paper_2419",
+    "dst": "paper_1848",
+    "weight": 0.2466,
+    "hop": 2
+   },
+   {
+    "src": "paper_1224",
+    "dst": "paper_1848",
+    "weight": 0.2464,
+    "hop": 2
+   },
+   {
+    "src": "paper_887",
+    "dst": "paper_239",
+    "weight": 0.2456,
+    "hop": 2
+   },
+   {
+    "src": "paper_1655",
+    "dst": "paper_1131",
+    "weight": 0.2449,
+    "hop": 2
+   },
+   {
+    "src": "paper_910",
+    "dst": "paper_239",
+    "weight": 0.2428,
+    "hop": 2
+   },
+   {
+    "src": "paper_325",
+    "dst": "paper_1848",
+    "weight": 0.2421,
+    "hop": 2
+   },
+   {
+    "src": "paper_1652",
+    "dst": "paper_1848",
+    "weight": 0.2399,
+    "hop": 2
+   },
+   {
+    "src": "paper_1224",
+    "dst": "paper_1131",
+    "weight": 0.2377,
+    "hop": 2
+   },
+   {
+    "src": "paper_1215",
+    "dst": "paper_1131",
+    "weight": 0.2369,
+    "hop": 2
+   },
+   {
+    "src": "paper_1930",
+    "dst": "paper_1131",
+    "weight": 0.2367,
+    "hop": 2
+   },
+   {
+    "src": "paper_1133",
+    "dst": "paper_1131",
+    "weight": 0.2358,
+    "hop": 2
+   },
+   {
+    "src": "paper_2282",
+    "dst": "paper_1131",
+    "weight": 0.2336,
+    "hop": 2
+   },
+   {
+    "src": "paper_1909",
+    "dst": "paper_1131",
+    "weight": 0.2273,
+    "hop": 1
+   },
+   {
+    "src": "paper_687",
+    "dst": "paper_1171",
+    "weight": 0.2232,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1171": [],
+   "paper_2305": [],
+   "paper_239": [],
+   "paper_356": [],
+   "paper_211": [],
+   "paper_1855": [],
+   "paper_2185": [],
+   "paper_1131": [],
+   "paper_2281": [],
+   "paper_1848": [],
+   "paper_1376": [],
+   "paper_309": [],
+   "paper_2021": [],
+   "paper_510": [],
+   "paper_2155": [],
+   "paper_1121": [],
+   "paper_2283": [],
+   "paper_2306": [],
+   "paper_836": [],
+   "paper_2418": [],
+   "paper_453": [],
+   "paper_1818": [],
+   "paper_1394": [],
+   "paper_649": [],
+   "paper_2359": [],
+   "paper_1355": [],
+   "paper_1278": [],
+   "paper_1092": [],
+   "paper_681": [],
+   "paper_1295": [],
+   "paper_619": [],
+   "paper_838": [],
+   "paper_1069": [],
+   "paper_1220": [],
+   "paper_242": [],
+   "paper_2280": [],
+   "paper_1274": [],
+   "paper_65": [
+    "Case_Based"
+   ],
+   "paper_1538": [],
+   "paper_490": [],
+   "paper_436": [],
+   "paper_1759": [],
+   "paper_1908": [],
+   "paper_2182": [],
+   "paper_164": [],
+   "paper_1500": [],
+   "paper_1013": [],
+   "paper_2419": [],
+   "paper_1224": [],
+   "paper_887": [],
+   "paper_1655": [],
+   "paper_910": [],
+   "paper_325": [],
+   "paper_1652": [],
+   "paper_1215": [],
+   "paper_1930": [],
+   "paper_1133": [],
+   "paper_2282": [],
+   "paper_687": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_2559",
+    "shared": 4,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1876",
+    "shared": 6,
+    "weight": 0.8586
+   },
+   {
+    "paper": "paper_1656",
+    "shared": 6,
+    "weight": 0.7863
+   },
+   {
+    "paper": "paper_1360",
+    "shared": 4,
+    "weight": 0.7406
+   },
+   {
+    "paper": "paper_1977",
+    "shared": 4,
+    "weight": 0.6448
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_1957",
+  "topic": "Probabilistic_Methods",
+  "score": 0.5514,
+  "rank": 14,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 6,
+  "candidate_edges": 100,
+  "evidence": [
+   {
+    "src": "paper_1619",
+    "dst": "paper_1441",
+    "weight": 0.785,
+    "hop": 2
+   },
+   {
+    "src": "paper_1700",
+    "dst": "paper_1441",
+    "weight": 0.7774,
+    "hop": 2
+   },
+   {
+    "src": "paper_1191",
+    "dst": "paper_2241",
+    "weight": 0.7613,
+    "hop": 2
+   },
+   {
+    "src": "paper_1060",
+    "dst": "paper_1441",
+    "weight": 0.7566,
+    "hop": 2
+   },
+   {
+    "src": "paper_1303",
+    "dst": "paper_979",
+    "weight": 0.745,
+    "hop": 2
+   },
+   {
+    "src": "paper_2207",
+    "dst": "paper_979",
+    "weight": 0.7347,
+    "hop": 2
+   },
+   {
+    "src": "paper_1171",
+    "dst": "paper_1355",
+    "weight": 0.7313,
+    "hop": 2
+   },
+   {
+    "src": "paper_1503",
+    "dst": "paper_2241",
+    "weight": 0.731,
+    "hop": 2
+   },
+   {
+    "src": "paper_979",
+    "dst": "paper_1957",
+    "weight": 0.7304,
+    "hop": 1
+   },
+   {
+    "src": "paper_2207",
+    "dst": "paper_2241",
+    "weight": 0.7298,
+    "hop": 2
+   },
+   {
+    "src": "paper_2699",
+    "dst": "paper_2630",
+    "weight": 0.7284,
+    "hop": 2
+   },
+   {
+    "src": "paper_1503",
+    "dst": "paper_979",
+    "weight": 0.7284,
+    "hop": 2
+   },
+   {
+    "src": "paper_2242",
+    "dst": "paper_2241",
+    "weight": 0.7251,
+    "hop": 2
+   },
+   {
+    "src": "paper_500",
+    "dst": "paper_2241",
+    "weight": 0.7213,
+    "hop": 2
+   },
+   {
+    "src": "paper_2241",
+    "dst": "paper_1957",
+    "weight": 0.7209,
+    "hop": 1
+   },
+   {
+    "src": "paper_1355",
+    "dst": "paper_1957",
+    "weight": 0.7155,
+    "hop": 1
+   },
+   {
+    "src": "paper_2630",
+    "dst": "paper_1957",
+    "weight": 0.7059,
+    "hop": 1
+   },
+   {
+    "src": "paper_1441",
+    "dst": "paper_1957",
+    "weight": 0.3169,
+    "hop": 1
+   },
+   {
+    "src": "paper_1954",
+    "dst": "paper_1957",
+    "weight": 0.3105,
+    "hop": 1
+   },
+   {
+    "src": "paper_50",
+    "dst": "paper_1441",
+    "weight": 0.2888,
+    "hop": 2
+   },
+   {
+    "src": "paper_1955",
+    "dst": "paper_1954",
+    "weight": 0.2812,
+    "hop": 2
+   },
+   {
+    "src": "paper_1707",
+    "dst": "paper_1441",
+    "weight": 0.2765,
+    "hop": 2
+   },
+   {
+    "src": "paper_2271",
+    "dst": "paper_1441",
+    "weight": 0.2724,
+    "hop": 2
+   },
+   {
+    "src": "paper_241",
+    "dst": "paper_1441",
+    "weight": 0.2709,
+    "hop": 2
+   },
+   {
+    "src": "paper_1441",
+    "dst": "paper_1954",
+    "weight": 0.2698,
+    "hop": 2
+   },
+   {
+    "src": "paper_540",
+    "dst": "paper_1441",
+    "weight": 0.2692,
+    "hop": 2
+   },
+   {
+    "src": "paper_1901",
+    "dst": "paper_1954",
+    "weight": 0.2682,
+    "hop": 2
+   },
+   {
+    "src": "paper_648",
+    "dst": "paper_1441",
+    "weight": 0.266,
+    "hop": 2
+   },
+   {
+    "src": "paper_1839",
+    "dst": "paper_979",
+    "weight": 0.2633,
+    "hop": 2
+   },
+   {
+    "src": "paper_2273",
+    "dst": "paper_1441",
+    "weight": 0.262,
+    "hop": 2
+   },
+   {
+    "src": "paper_1957",
+    "dst": "paper_2630",
+    "weight": 0.2615,
+    "hop": 1
+   },
+   {
+    "src": "paper_524",
+    "dst": "paper_979",
+    "weight": 0.2608,
+    "hop": 2
+   },
+   {
+    "src": "paper_1957",
+    "dst": "paper_1355",
+    "weight": 0.2599,
+    "hop": 1
+   },
+   {
+    "src": "paper_1956",
+    "dst": "paper_1954",
+    "weight": 0.2562,
+    "hop": 2
+   },
+   {
+    "src": "paper_1957",
+    "dst": "paper_2241",
+    "weight": 0.2531,
+    "hop": 1
+   },
+   {
+    "src": "paper_2274",
+    "dst": "paper_1441",
+    "weight": 0.2514,
+    "hop": 2
+   },
+   {
+    "src": "paper_2275",
+    "dst": "paper_1954",
+    "weight": 0.2489,
+    "hop": 2
+   },
+   {
+    "src": "paper_371",
+    "dst": "paper_1441",
+    "weight": 0.2474,
+    "hop": 2
+   },
+   {
+    "src": "paper_265",
+    "dst": "paper_1441",
+    "weight": 0.247,
+    "hop": 2
+   },
+   {
+    "src": "paper_2272",
+    "dst": "paper_1441",
+    "weight": 0.2466,
+    "hop": 2
+   },
+   {
+    "src": "paper_1954",
+    "dst": "paper_1441",
+    "weight": 0.2455,
+    "hop": 2
+   },
+   {
+    "src": "paper_590",
+    "dst": "paper_1954",
+    "weight": 0.2455,
+    "hop": 2
+   },
+   {
+    "src": "paper_1958",
+    "dst": "paper_1954",
+    "weight": 0.2434,
+    "hop": 2
+   },
+   {
+    "src": "paper_1957",
+    "dst": "paper_1954",
+    "weight": 0.2423,
+    "hop": 1
+   },
+   {
+    "src": "paper_1957",
+    "dst": "paper_979",
+    "weight": 0.2408,
+    "hop": 1
+   },
+   {
+    "src": "paper_720",
+    "dst": "paper_1441",
+    "weight": 0.2398,
+    "hop": 2
+   },
+   {
+    "src": "paper_2275",
+    "dst": "paper_1441",
+    "weight": 0.239,
+    "hop": 2
+   },
+   {
+    "src": "paper_590",
+    "dst": "paper_1441",
+    "weight": 0.2358,
+    "hop": 2
+   },
+   {
+    "src": "paper_454",
+    "dst": "paper_1441",
+    "weight": 0.2348,
+    "hop": 2
+   },
+   {
+    "src": "paper_1957",
+    "dst": "paper_1441",
+    "weight": 0.2341,
+    "hop": 1
+   },
+   {
+    "src": "paper_750",
+    "dst": "paper_1441",
+    "weight": 0.2338,
+    "hop": 2
+   },
+   {
+    "src": "paper_1958",
+    "dst": "paper_1441",
+    "weight": 0.2327,
+    "hop": 2
+   },
+   {
+    "src": "paper_1128",
+    "dst": "paper_1441",
+    "weight": 0.2294,
+    "hop": 2
+   },
+   {
+    "src": "paper_1128",
+    "dst": "paper_1954",
+    "weight": 0.2261,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1619": [],
+   "paper_1441": [],
+   "paper_1700": [],
+   "paper_1191": [],
+   "paper_2241": [],
+   "paper_1060": [],
+   "paper_1303": [],
+   "paper_979": [],
+   "paper_2207": [],
+   "paper_1171": [],
+   "paper_1355": [],
+   "paper_1503": [],
+   "paper_2699": [],
+   "paper_2630": [],
+   "paper_2242": [],
+   "paper_500": [],
+   "paper_1954": [],
+   "paper_50": [
+    "Rule_Learning"
+   ],
+   "paper_1955": [],
+   "paper_1707": [],
+   "paper_2271": [],
+   "paper_241": [],
+   "paper_540": [],
+   "paper_1901": [],
+   "paper_648": [],
+   "paper_1839": [],
+   "paper_2273": [],
+   "paper_524": [],
+   "paper_1956": [],
+   "paper_2274": [],
+   "paper_2275": [],
+   "paper_371": [],
+   "paper_265": [],
+   "paper_2272": [],
+   "paper_590": [],
+   "paper_1958": [],
+   "paper_720": [],
+   "paper_454": [],
+   "paper_750": [],
+   "paper_1128": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1130",
+    "shared": 2,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_961",
+    "shared": 2,
+    "weight": 0.9992
+   },
+   {
+    "paper": "paper_1964",
+    "shared": 1,
+    "weight": 0.9543
+   },
+   {
+    "paper": "paper_896",
+    "shared": 1,
+    "weight": 0.9543
+   },
+   {
+    "paper": "paper_465",
+    "shared": 1,
+    "weight": 0.9543
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_1791",
+  "topic": "Genetic_Algorithms",
+  "score": 0.4636,
+  "rank": 15,
+  "true_topic": "Genetic_Algorithms",
+  "split": "test",
+  "degree": 4,
+  "candidate_edges": 154,
+  "evidence": [
+   {
+    "src": "paper_306",
+    "dst": "paper_2045",
+    "weight": 0.7893,
+    "hop": 2
+   },
+   {
+    "src": "paper_1791",
+    "dst": "paper_191",
+    "weight": 0.7841,
+    "hop": 1
+   },
+   {
+    "src": "paper_308",
+    "dst": "paper_2045",
+    "weight": 0.7835,
+    "hop": 2
+   },
+   {
+    "src": "paper_519",
+    "dst": "paper_2045",
+    "weight": 0.7815,
+    "hop": 2
+   },
+   {
+    "src": "paper_318",
+    "dst": "paper_2045",
+    "weight": 0.7767,
+    "hop": 2
+   },
+   {
+    "src": "paper_109",
+    "dst": "paper_2045",
+    "weight": 0.7745,
+    "hop": 2
+   },
+   {
+    "src": "paper_1852",
+    "dst": "paper_2045",
+    "weight": 0.7706,
+    "hop": 2
+   },
+   {
+    "src": "paper_1791",
+    "dst": "paper_1609",
+    "weight": 0.7664,
+    "hop": 1
+   },
+   {
+    "src": "paper_1776",
+    "dst": "paper_2045",
+    "weight": 0.7662,
+    "hop": 2
+   },
+   {
+    "src": "paper_153",
+    "dst": "paper_2045",
+    "weight": 0.7636,
+    "hop": 2
+   },
+   {
+    "src": "paper_1791",
+    "dst": "paper_1197",
+    "weight": 0.7607,
+    "hop": 1
+   },
+   {
+    "src": "paper_126",
+    "dst": "paper_2045",
+    "weight": 0.758,
+    "hop": 2
+   },
+   {
+    "src": "paper_133",
+    "dst": "paper_2045",
+    "weight": 0.7556,
+    "hop": 2
+   },
+   {
+    "src": "paper_563",
+    "dst": "paper_2045",
+    "weight": 0.7531,
+    "hop": 2
+   },
+   {
+    "src": "paper_2046",
+    "dst": "paper_2045",
+    "weight": 0.7528,
+    "hop": 2
+   },
+   {
+    "src": "paper_699",
+    "dst": "paper_2045",
+    "weight": 0.7525,
+    "hop": 2
+   },
+   {
+    "src": "paper_1337",
+    "dst": "paper_2045",
+    "weight": 0.7517,
+    "hop": 2
+   },
+   {
+    "src": "paper_1998",
+    "dst": "paper_1197",
+    "weight": 0.7507,
+    "hop": 2
+   },
+   {
+    "src": "paper_1787",
+    "dst": "paper_2045",
+    "weight": 0.7505,
+    "hop": 2
+   },
+   {
+    "src": "paper_2047",
+    "dst": "paper_2045",
+    "weight": 0.7498,
+    "hop": 2
+   },
+   {
+    "src": "paper_1784",
+    "dst": "paper_2045",
+    "weight": 0.7487,
+    "hop": 2
+   },
+   {
+    "src": "paper_1651",
+    "dst": "paper_2045",
+    "weight": 0.7478,
+    "hop": 2
+   },
+   {
+    "src": "paper_1998",
+    "dst": "paper_191",
+    "weight": 0.7464,
+    "hop": 2
+   },
+   {
+    "src": "paper_1772",
+    "dst": "paper_2045",
+    "weight": 0.7457,
+    "hop": 2
+   },
+   {
+    "src": "paper_1856",
+    "dst": "paper_2045",
+    "weight": 0.7456,
+    "hop": 2
+   },
+   {
+    "src": "paper_1448",
+    "dst": "paper_2045",
+    "weight": 0.7439,
+    "hop": 2
+   },
+   {
+    "src": "paper_139",
+    "dst": "paper_2045",
+    "weight": 0.7411,
+    "hop": 2
+   },
+   {
+    "src": "paper_2026",
+    "dst": "paper_2045",
+    "weight": 0.7392,
+    "hop": 2
+   },
+   {
+    "src": "paper_608",
+    "dst": "paper_191",
+    "weight": 0.7371,
+    "hop": 2
+   },
+   {
+    "src": "paper_2045",
+    "dst": "paper_1791",
+    "weight": 0.7252,
+    "hop": 1
+   },
+   {
+    "src": "paper_1790",
+    "dst": "paper_1609",
+    "weight": 0.7185,
+    "hop": 2
+   },
+   {
+    "src": "paper_1197",
+    "dst": "paper_1791",
+    "weight": 0.7136,
+    "hop": 1
+   },
+   {
+    "src": "paper_1609",
+    "dst": "paper_1791",
+    "weight": 0.3849,
+    "hop": 1
+   },
+   {
+    "src": "paper_191",
+    "dst": "paper_1791",
+    "weight": 0.2734,
+    "hop": 1
+   },
+   {
+    "src": "paper_382",
+    "dst": "paper_191",
+    "weight": 0.2624,
+    "hop": 2
+   },
+   {
+    "src": "paper_1677",
+    "dst": "paper_191",
+    "weight": 0.2618,
+    "hop": 2
+   },
+   {
+    "src": "paper_2385",
+    "dst": "paper_191",
+    "weight": 0.2485,
+    "hop": 2
+   },
+   {
+    "src": "paper_215",
+    "dst": "paper_2045",
+    "weight": 0.248,
+    "hop": 2
+   },
+   {
+    "src": "paper_2048",
+    "dst": "paper_2045",
+    "weight": 0.2477,
+    "hop": 2
+   },
+   {
+    "src": "paper_341",
+    "dst": "paper_2045",
+    "weight": 0.2382,
+    "hop": 2
+   },
+   {
+    "src": "paper_1791",
+    "dst": "paper_2045",
+    "weight": 0.2364,
+    "hop": 1
+   },
+   {
+    "src": "paper_1013",
+    "dst": "paper_2045",
+    "weight": 0.236,
+    "hop": 2
+   },
+   {
+    "src": "paper_1248",
+    "dst": "paper_2045",
+    "weight": 0.2346,
+    "hop": 2
+   },
+   {
+    "src": "paper_1830",
+    "dst": "paper_2045",
+    "weight": 0.2307,
+    "hop": 2
+   },
+   {
+    "src": "paper_1912",
+    "dst": "paper_1609",
+    "weight": 0.2287,
+    "hop": 2
+   },
+   {
+    "src": "paper_236",
+    "dst": "paper_2045",
+    "weight": 0.2255,
+    "hop": 2
+   },
+   {
+    "src": "paper_603",
+    "dst": "paper_2045",
+    "weight": 0.2219,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_306": [],
+   "paper_2045": [],
+   "paper_191": [],
+   "paper_308": [],
+   "paper_519": [],
+   "paper_318": [],
+   "paper_109": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1852": [],
+   "paper_1609": [],
+   "paper_1776": [],
+   "paper_153": [],
+   "paper_1197": [],
+   "paper_126": [
+    "Genetic_Algorithms"
+   ],
+   "paper_133": [
+    "Genetic_Algorithms"
+   ],
+   "paper_563": [],
+   "paper_2046": [],
+   "paper_699": [],
+   "paper_1337": [],
+   "paper_1998": [],
+   "paper_1787": [],
+   "paper_2047": [],
+   "paper_1784": [],
+   "paper_1651": [],
+   "paper_1772": [],
+   "paper_1856": [],
+   "paper_1448": [],
+   "paper_139": [
+    "Genetic_Algorithms"
+   ],
+   "paper_2026": [],
+   "paper_608": [],
+   "paper_1790": [],
+   "paper_382": [],
+   "paper_1677": [],
+   "paper_2385": [],
+   "paper_215": [],
+   "paper_2048": [],
+   "paper_341": [],
+   "paper_1013": [],
+   "paper_1248": [],
+   "paper_1830": [],
+   "paper_1912": [],
+   "paper_236": [],
+   "paper_603": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1769",
+    "shared": 7,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_2521",
+    "shared": 5,
+    "weight": 0.7164
+   },
+   {
+    "paper": "paper_2477",
+    "shared": 3,
+    "weight": 0.6713
+   },
+   {
+    "paper": "paper_790",
+    "shared": 5,
+    "weight": 0.4918
+   },
+   {
+    "paper": "paper_564",
+    "shared": 3,
+    "weight": 0.446
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_1878",
+  "topic": "Genetic_Algorithms",
+  "score": 0.5779,
+  "rank": 16,
+  "true_topic": "Rule_Learning",
+  "split": "test",
+  "degree": 3,
+  "candidate_edges": 62,
+  "evidence": [
+   {
+    "src": "paper_1623",
+    "dst": "paper_102",
+    "weight": 0.7583,
+    "hop": 2
+   },
+   {
+    "src": "paper_1045",
+    "dst": "paper_661",
+    "weight": 0.7574,
+    "hop": 2
+   },
+   {
+    "src": "paper_109",
+    "dst": "paper_102",
+    "weight": 0.7539,
+    "hop": 2
+   },
+   {
+    "src": "paper_1878",
+    "dst": "paper_661",
+    "weight": 0.7484,
+    "hop": 1
+   },
+   {
+    "src": "paper_2256",
+    "dst": "paper_102",
+    "weight": 0.7418,
+    "hop": 2
+   },
+   {
+    "src": "paper_1878",
+    "dst": "paper_102",
+    "weight": 0.7407,
+    "hop": 1
+   },
+   {
+    "src": "paper_1448",
+    "dst": "paper_102",
+    "weight": 0.7358,
+    "hop": 2
+   },
+   {
+    "src": "paper_1878",
+    "dst": "paper_2256",
+    "weight": 0.7343,
+    "hop": 1
+   },
+   {
+    "src": "paper_1251",
+    "dst": "paper_102",
+    "weight": 0.7314,
+    "hop": 2
+   },
+   {
+    "src": "paper_2256",
+    "dst": "paper_1878",
+    "weight": 0.7247,
+    "hop": 1
+   },
+   {
+    "src": "paper_102",
+    "dst": "paper_2256",
+    "weight": 0.7236,
+    "hop": 2
+   },
+   {
+    "src": "paper_102",
+    "dst": "paper_1878",
+    "weight": 0.7193,
+    "hop": 1
+   },
+   {
+    "src": "paper_661",
+    "dst": "paper_1878",
+    "weight": 0.3204,
+    "hop": 1
+   },
+   {
+    "src": "paper_1028",
+    "dst": "paper_661",
+    "weight": 0.2829,
+    "hop": 2
+   },
+   {
+    "src": "paper_1353",
+    "dst": "paper_661",
+    "weight": 0.2751,
+    "hop": 2
+   },
+   {
+    "src": "paper_97",
+    "dst": "paper_661",
+    "weight": 0.2681,
+    "hop": 2
+   },
+   {
+    "src": "paper_807",
+    "dst": "paper_661",
+    "weight": 0.2681,
+    "hop": 2
+   },
+   {
+    "src": "paper_830",
+    "dst": "paper_661",
+    "weight": 0.2629,
+    "hop": 2
+   },
+   {
+    "src": "paper_1885",
+    "dst": "paper_661",
+    "weight": 0.261,
+    "hop": 2
+   },
+   {
+    "src": "paper_1882",
+    "dst": "paper_661",
+    "weight": 0.2606,
+    "hop": 2
+   },
+   {
+    "src": "paper_1884",
+    "dst": "paper_661",
+    "weight": 0.2558,
+    "hop": 2
+   },
+   {
+    "src": "paper_344",
+    "dst": "paper_661",
+    "weight": 0.2526,
+    "hop": 2
+   },
+   {
+    "src": "paper_1879",
+    "dst": "paper_661",
+    "weight": 0.2524,
+    "hop": 2
+   },
+   {
+    "src": "paper_935",
+    "dst": "paper_661",
+    "weight": 0.252,
+    "hop": 2
+   },
+   {
+    "src": "paper_1871",
+    "dst": "paper_102",
+    "weight": 0.2511,
+    "hop": 2
+   },
+   {
+    "src": "paper_1883",
+    "dst": "paper_661",
+    "weight": 0.2498,
+    "hop": 2
+   },
+   {
+    "src": "paper_1881",
+    "dst": "paper_661",
+    "weight": 0.2494,
+    "hop": 2
+   },
+   {
+    "src": "paper_1561",
+    "dst": "paper_102",
+    "weight": 0.2204,
+    "hop": 2
+   },
+   {
+    "src": "paper_1880",
+    "dst": "paper_661",
+    "weight": 0.2153,
+    "hop": 2
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1623": [],
+   "paper_102": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1045": [],
+   "paper_661": [],
+   "paper_109": [
+    "Genetic_Algorithms"
+   ],
+   "paper_2256": [],
+   "paper_1448": [],
+   "paper_1251": [],
+   "paper_1028": [],
+   "paper_1353": [],
+   "paper_97": [
+    "Rule_Learning"
+   ],
+   "paper_807": [],
+   "paper_830": [],
+   "paper_1885": [],
+   "paper_1882": [],
+   "paper_1884": [],
+   "paper_344": [],
+   "paper_1879": [],
+   "paper_935": [],
+   "paper_1871": [],
+   "paper_1883": [],
+   "paper_1881": [],
+   "paper_1561": [],
+   "paper_1880": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_2256",
+    "shared": 21,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1309",
+    "shared": 4,
+    "weight": 0.3939
+   },
+   {
+    "paper": "paper_436",
+    "shared": 3,
+    "weight": 0.3761
+   },
+   {
+    "paper": "paper_2024",
+    "shared": 3,
+    "weight": 0.3759
+   },
+   {
+    "paper": "paper_956",
+    "shared": 3,
+    "weight": 0.3759
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_1992",
+  "topic": "Probabilistic_Methods",
+  "score": 0.4808,
+  "rank": 17,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 2,
+  "candidate_edges": 184,
+  "evidence": [
+   {
+    "src": "paper_335",
+    "dst": "paper_1986",
+    "weight": 0.783,
+    "hop": 2
+   },
+   {
+    "src": "paper_1873",
+    "dst": "paper_1986",
+    "weight": 0.7804,
+    "hop": 2
+   },
+   {
+    "src": "paper_1434",
+    "dst": "paper_1986",
+    "weight": 0.7797,
+    "hop": 2
+   },
+   {
+    "src": "paper_2005",
+    "dst": "paper_1986",
+    "weight": 0.7759,
+    "hop": 2
+   },
+   {
+    "src": "paper_673",
+    "dst": "paper_1986",
+    "weight": 0.774,
+    "hop": 2
+   },
+   {
+    "src": "paper_160",
+    "dst": "paper_1986",
+    "weight": 0.7729,
+    "hop": 2
+   },
+   {
+    "src": "paper_2000",
+    "dst": "paper_1986",
+    "weight": 0.7708,
+    "hop": 2
+   },
+   {
+    "src": "paper_792",
+    "dst": "paper_1986",
+    "weight": 0.7693,
+    "hop": 2
+   },
+   {
+    "src": "paper_2002",
+    "dst": "paper_1986",
+    "weight": 0.7687,
+    "hop": 2
+   },
+   {
+    "src": "paper_1997",
+    "dst": "paper_1986",
+    "weight": 0.7655,
+    "hop": 2
+   },
+   {
+    "src": "paper_1999",
+    "dst": "paper_1986",
+    "weight": 0.7643,
+    "hop": 2
+   },
+   {
+    "src": "paper_1859",
+    "dst": "paper_1986",
+    "weight": 0.7633,
+    "hop": 2
+   },
+   {
+    "src": "paper_1875",
+    "dst": "paper_1986",
+    "weight": 0.7626,
+    "hop": 2
+   },
+   {
+    "src": "paper_232",
+    "dst": "paper_1986",
+    "weight": 0.7609,
+    "hop": 2
+   },
+   {
+    "src": "paper_1023",
+    "dst": "paper_1986",
+    "weight": 0.7605,
+    "hop": 2
+   },
+   {
+    "src": "paper_460",
+    "dst": "paper_1986",
+    "weight": 0.7589,
+    "hop": 2
+   },
+   {
+    "src": "paper_899",
+    "dst": "paper_1986",
+    "weight": 0.7585,
+    "hop": 2
+   },
+   {
+    "src": "paper_2008",
+    "dst": "paper_1986",
+    "weight": 0.7583,
+    "hop": 2
+   },
+   {
+    "src": "paper_1993",
+    "dst": "paper_1986",
+    "weight": 0.7576,
+    "hop": 2
+   },
+   {
+    "src": "paper_1987",
+    "dst": "paper_1986",
+    "weight": 0.7576,
+    "hop": 2
+   },
+   {
+    "src": "paper_215",
+    "dst": "paper_1986",
+    "weight": 0.7574,
+    "hop": 2
+   },
+   {
+    "src": "paper_1166",
+    "dst": "paper_1986",
+    "weight": 0.7555,
+    "hop": 2
+   },
+   {
+    "src": "paper_45",
+    "dst": "paper_1986",
+    "weight": 0.7546,
+    "hop": 2
+   },
+   {
+    "src": "paper_1095",
+    "dst": "paper_1986",
+    "weight": 0.7546,
+    "hop": 2
+   },
+   {
+    "src": "paper_2006",
+    "dst": "paper_1986",
+    "weight": 0.752,
+    "hop": 2
+   },
+   {
+    "src": "paper_1988",
+    "dst": "paper_1986",
+    "weight": 0.7499,
+    "hop": 2
+   },
+   {
+    "src": "paper_1994",
+    "dst": "paper_1986",
+    "weight": 0.7498,
+    "hop": 2
+   },
+   {
+    "src": "paper_1996",
+    "dst": "paper_1986",
+    "weight": 0.7491,
+    "hop": 2
+   },
+   {
+    "src": "paper_1990",
+    "dst": "paper_1986",
+    "weight": 0.7489,
+    "hop": 2
+   },
+   {
+    "src": "paper_2358",
+    "dst": "paper_1185",
+    "weight": 0.7482,
+    "hop": 2
+   },
+   {
+    "src": "paper_2349",
+    "dst": "paper_1185",
+    "weight": 0.7465,
+    "hop": 2
+   },
+   {
+    "src": "paper_2004",
+    "dst": "paper_1986",
+    "weight": 0.7465,
+    "hop": 2
+   },
+   {
+    "src": "paper_681",
+    "dst": "paper_1986",
+    "weight": 0.7439,
+    "hop": 2
+   },
+   {
+    "src": "paper_2007",
+    "dst": "paper_1986",
+    "weight": 0.7432,
+    "hop": 2
+   },
+   {
+    "src": "paper_1876",
+    "dst": "paper_1986",
+    "weight": 0.7378,
+    "hop": 2
+   },
+   {
+    "src": "paper_1460",
+    "dst": "paper_1185",
+    "weight": 0.7323,
+    "hop": 2
+   },
+   {
+    "src": "paper_1986",
+    "dst": "paper_1992",
+    "weight": 0.7318,
+    "hop": 1
+   },
+   {
+    "src": "paper_1185",
+    "dst": "paper_1992",
+    "weight": 0.7283,
+    "hop": 1
+   },
+   {
+    "src": "paper_278",
+    "dst": "paper_1185",
+    "weight": 0.2643,
+    "hop": 2
+   },
+   {
+    "src": "paper_2",
+    "dst": "paper_1986",
+    "weight": 0.258,
+    "hop": 2
+   },
+   {
+    "src": "paper_2590",
+    "dst": "paper_1185",
+    "weight": 0.2579,
+    "hop": 2
+   },
+   {
+    "src": "paper_201",
+    "dst": "paper_1986",
+    "weight": 0.2549,
+    "hop": 2
+   },
+   {
+    "src": "paper_1992",
+    "dst": "paper_1185",
+    "weight": 0.2506,
+    "hop": 1
+   },
+   {
+    "src": "paper_151",
+    "dst": "paper_1986",
+    "weight": 0.2494,
+    "hop": 2
+   },
+   {
+    "src": "paper_366",
+    "dst": "paper_1986",
+    "weight": 0.2484,
+    "hop": 2
+   },
+   {
+    "src": "paper_68",
+    "dst": "paper_1986",
+    "weight": 0.2464,
+    "hop": 2
+   },
+   {
+    "src": "paper_391",
+    "dst": "paper_1986",
+    "weight": 0.2459,
+    "hop": 2
+   },
+   {
+    "src": "paper_2003",
+    "dst": "paper_1986",
+    "weight": 0.2459,
+    "hop": 2
+   },
+   {
+    "src": "paper_1127",
+    "dst": "paper_1986",
+    "weight": 0.2444,
+    "hop": 2
+   },
+   {
+    "src": "paper_1989",
+    "dst": "paper_1986",
+    "weight": 0.2443,
+    "hop": 2
+   },
+   {
+    "src": "paper_1995",
+    "dst": "paper_1986",
+    "weight": 0.2427,
+    "hop": 2
+   },
+   {
+    "src": "paper_476",
+    "dst": "paper_1986",
+    "weight": 0.2418,
+    "hop": 2
+   },
+   {
+    "src": "paper_519",
+    "dst": "paper_1986",
+    "weight": 0.2407,
+    "hop": 2
+   },
+   {
+    "src": "paper_566",
+    "dst": "paper_1986",
+    "weight": 0.2402,
+    "hop": 2
+   },
+   {
+    "src": "paper_743",
+    "dst": "paper_1986",
+    "weight": 0.2396,
+    "hop": 2
+   },
+   {
+    "src": "paper_745",
+    "dst": "paper_1986",
+    "weight": 0.2393,
+    "hop": 2
+   },
+   {
+    "src": "paper_2009",
+    "dst": "paper_1986",
+    "weight": 0.2392,
+    "hop": 2
+   },
+   {
+    "src": "paper_71",
+    "dst": "paper_1986",
+    "weight": 0.2383,
+    "hop": 2
+   },
+   {
+    "src": "paper_1709",
+    "dst": "paper_1986",
+    "weight": 0.2378,
+    "hop": 2
+   },
+   {
+    "src": "paper_1574",
+    "dst": "paper_1986",
+    "weight": 0.2376,
+    "hop": 2
+   },
+   {
+    "src": "paper_1991",
+    "dst": "paper_1986",
+    "weight": 0.2371,
+    "hop": 2
+   },
+   {
+    "src": "paper_968",
+    "dst": "paper_1986",
+    "weight": 0.2346,
+    "hop": 2
+   },
+   {
+    "src": "paper_1992",
+    "dst": "paper_1986",
+    "weight": 0.2332,
+    "hop": 1
+   },
+   {
+    "src": "paper_1453",
+    "dst": "paper_1986",
+    "weight": 0.2327,
+    "hop": 2
+   },
+   {
+    "src": "paper_2001",
+    "dst": "paper_1986",
+    "weight": 0.2323,
+    "hop": 2
+   },
+   {
+    "src": "paper_1558",
+    "dst": "paper_1986",
+    "weight": 0.232,
+    "hop": 2
+   },
+   {
+    "src": "paper_1998",
+    "dst": "paper_1986",
+    "weight": 0.2319,
+    "hop": 2
+   },
+   {
+    "src": "paper_1812",
+    "dst": "paper_1986",
+    "weight": 0.2318,
+    "hop": 2
+   },
+   {
+    "src": "paper_2589",
+    "dst": "paper_1185",
+    "weight": 0.2314,
+    "hop": 2
+   },
+   {
+    "src": "paper_179",
+    "dst": "paper_1986",
+    "weight": 0.2308,
+    "hop": 2
+   },
+   {
+    "src": "paper_1870",
+    "dst": "paper_1986",
+    "weight": 0.2302,
+    "hop": 2
+   },
+   {
+    "src": "paper_1697",
+    "dst": "paper_1986",
+    "weight": 0.2275,
+    "hop": 2
+   },
+   {
+    "src": "paper_1704",
+    "dst": "paper_1986",
+    "weight": 0.2262,
+    "hop": 2
+   },
+   {
+    "src": "paper_1149",
+    "dst": "paper_1986",
+    "weight": 0.2225,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_335": [],
+   "paper_1986": [],
+   "paper_1873": [],
+   "paper_1434": [],
+   "paper_2005": [],
+   "paper_673": [],
+   "paper_160": [],
+   "paper_2000": [],
+   "paper_792": [],
+   "paper_2002": [],
+   "paper_1997": [],
+   "paper_1999": [],
+   "paper_1859": [],
+   "paper_1875": [],
+   "paper_232": [],
+   "paper_1023": [],
+   "paper_460": [],
+   "paper_899": [],
+   "paper_2008": [],
+   "paper_1993": [],
+   "paper_1987": [],
+   "paper_215": [],
+   "paper_1166": [],
+   "paper_45": [
+    "Probabilistic_Methods"
+   ],
+   "paper_1095": [],
+   "paper_2006": [],
+   "paper_1988": [],
+   "paper_1994": [],
+   "paper_1996": [],
+   "paper_1990": [],
+   "paper_2358": [],
+   "paper_1185": [],
+   "paper_2349": [],
+   "paper_2004": [],
+   "paper_681": [],
+   "paper_2007": [],
+   "paper_1876": [],
+   "paper_1460": [],
+   "paper_278": [],
+   "paper_2": [
+    "Reinforcement_Learning"
+   ],
+   "paper_2590": [],
+   "paper_201": [],
+   "paper_151": [],
+   "paper_366": [],
+   "paper_68": [
+    "Neural_Networks"
+   ],
+   "paper_391": [],
+   "paper_2003": [],
+   "paper_1127": [],
+   "paper_1989": [],
+   "paper_1995": [],
+   "paper_476": [],
+   "paper_519": [],
+   "paper_566": [],
+   "paper_743": [],
+   "paper_745": [],
+   "paper_2009": [],
+   "paper_71": [
+    "Neural_Networks"
+   ],
+   "paper_1709": [],
+   "paper_1574": [],
+   "paper_1991": [],
+   "paper_968": [],
+   "paper_1453": [],
+   "paper_2001": [],
+   "paper_1558": [],
+   "paper_1998": [],
+   "paper_1812": [],
+   "paper_2589": [],
+   "paper_179": [],
+   "paper_1870": [],
+   "paper_1697": [],
+   "paper_1704": [],
+   "paper_1149": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_433",
+    "shared": 3,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1469",
+    "shared": 4,
+    "weight": 0.7882
+   },
+   {
+    "paper": "paper_1482",
+    "shared": 1,
+    "weight": 0.6188
+   },
+   {
+    "paper": "paper_1692",
+    "shared": 3,
+    "weight": 0.55
+   },
+   {
+    "paper": "paper_535",
+    "shared": 1,
+    "weight": 0.4641
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_1797",
+  "topic": "Reinforcement_Learning",
+  "score": 0.4511,
+  "rank": 18,
+  "true_topic": "Genetic_Algorithms",
+  "split": "test",
+  "degree": 5,
+  "candidate_edges": 444,
+  "evidence": [
+   {
+    "src": "paper_1797",
+    "dst": "paper_1336",
+    "weight": 0.7445,
+    "hop": 1
+   },
+   {
+    "src": "paper_695",
+    "dst": "paper_1336",
+    "weight": 0.732,
+    "hop": 2
+   },
+   {
+    "src": "paper_695",
+    "dst": "paper_1012",
+    "weight": 0.7289,
+    "hop": 2
+   },
+   {
+    "src": "paper_2088",
+    "dst": "paper_1797",
+    "weight": 0.7281,
+    "hop": 1
+   },
+   {
+    "src": "paper_1452",
+    "dst": "paper_1336",
+    "weight": 0.7247,
+    "hop": 2
+   },
+   {
+    "src": "paper_2032",
+    "dst": "paper_1336",
+    "weight": 0.7242,
+    "hop": 2
+   },
+   {
+    "src": "paper_2034",
+    "dst": "paper_1336",
+    "weight": 0.7239,
+    "hop": 2
+   },
+   {
+    "src": "paper_2033",
+    "dst": "paper_1336",
+    "weight": 0.7237,
+    "hop": 2
+   },
+   {
+    "src": "paper_86",
+    "dst": "paper_1336",
+    "weight": 0.7223,
+    "hop": 2
+   },
+   {
+    "src": "paper_1336",
+    "dst": "paper_1012",
+    "weight": 0.7204,
+    "hop": 2
+   },
+   {
+    "src": "paper_1012",
+    "dst": "paper_1336",
+    "weight": 0.7157,
+    "hop": 2
+   },
+   {
+    "src": "paper_1012",
+    "dst": "paper_1797",
+    "weight": 0.7056,
+    "hop": 1
+   },
+   {
+    "src": "paper_1336",
+    "dst": "paper_1797",
+    "weight": 0.7036,
+    "hop": 1
+   },
+   {
+    "src": "paper_306",
+    "dst": "paper_1797",
+    "weight": 0.3172,
+    "hop": 1
+   },
+   {
+    "src": "paper_1072",
+    "dst": "paper_1797",
+    "weight": 0.311,
+    "hop": 1
+   },
+   {
+    "src": "paper_1784",
+    "dst": "paper_1072",
+    "weight": 0.2944,
+    "hop": 2
+   },
+   {
+    "src": "paper_1797",
+    "dst": "paper_2088",
+    "weight": 0.2831,
+    "hop": 1
+   },
+   {
+    "src": "paper_189",
+    "dst": "paper_1072",
+    "weight": 0.2817,
+    "hop": 2
+   },
+   {
+    "src": "paper_1681",
+    "dst": "paper_1012",
+    "weight": 0.2805,
+    "hop": 2
+   },
+   {
+    "src": "paper_1799",
+    "dst": "paper_1072",
+    "weight": 0.2778,
+    "hop": 2
+   },
+   {
+    "src": "paper_236",
+    "dst": "paper_1072",
+    "weight": 0.2774,
+    "hop": 2
+   },
+   {
+    "src": "paper_1801",
+    "dst": "paper_1072",
+    "weight": 0.2754,
+    "hop": 2
+   },
+   {
+    "src": "paper_1798",
+    "dst": "paper_1072",
+    "weight": 0.2732,
+    "hop": 2
+   },
+   {
+    "src": "paper_1802",
+    "dst": "paper_1072",
+    "weight": 0.2728,
+    "hop": 2
+   },
+   {
+    "src": "paper_958",
+    "dst": "paper_1072",
+    "weight": 0.2722,
+    "hop": 2
+   },
+   {
+    "src": "paper_1262",
+    "dst": "paper_1072",
+    "weight": 0.272,
+    "hop": 2
+   },
+   {
+    "src": "paper_306",
+    "dst": "paper_2088",
+    "weight": 0.2708,
+    "hop": 2
+   },
+   {
+    "src": "paper_1478",
+    "dst": "paper_1072",
+    "weight": 0.2706,
+    "hop": 2
+   },
+   {
+    "src": "paper_1804",
+    "dst": "paper_1072",
+    "weight": 0.2703,
+    "hop": 2
+   },
+   {
+    "src": "paper_1505",
+    "dst": "paper_1072",
+    "weight": 0.2699,
+    "hop": 2
+   },
+   {
+    "src": "paper_1775",
+    "dst": "paper_306",
+    "weight": 0.2692,
+    "hop": 2
+   },
+   {
+    "src": "paper_773",
+    "dst": "paper_1072",
+    "weight": 0.2682,
+    "hop": 2
+   },
+   {
+    "src": "paper_1797",
+    "dst": "paper_1012",
+    "weight": 0.2681,
+    "hop": 1
+   },
+   {
+    "src": "paper_417",
+    "dst": "paper_1072",
+    "weight": 0.2677,
+    "hop": 2
+   },
+   {
+    "src": "paper_2046",
+    "dst": "paper_306",
+    "weight": 0.2673,
+    "hop": 2
+   },
+   {
+    "src": "paper_1779",
+    "dst": "paper_306",
+    "weight": 0.2672,
+    "hop": 2
+   },
+   {
+    "src": "paper_2091",
+    "dst": "paper_306",
+    "weight": 0.2672,
+    "hop": 2
+   },
+   {
+    "src": "paper_1782",
+    "dst": "paper_306",
+    "weight": 0.2655,
+    "hop": 2
+   },
+   {
+    "src": "paper_1651",
+    "dst": "paper_306",
+    "weight": 0.2654,
+    "hop": 2
+   },
+   {
+    "src": "paper_1551",
+    "dst": "paper_306",
+    "weight": 0.2651,
+    "hop": 2
+   },
+   {
+    "src": "paper_487",
+    "dst": "paper_306",
+    "weight": 0.2645,
+    "hop": 2
+   },
+   {
+    "src": "paper_1251",
+    "dst": "paper_306",
+    "weight": 0.2643,
+    "hop": 2
+   },
+   {
+    "src": "paper_1009",
+    "dst": "paper_306",
+    "weight": 0.264,
+    "hop": 2
+   },
+   {
+    "src": "paper_294",
+    "dst": "paper_306",
+    "weight": 0.264,
+    "hop": 2
+   },
+   {
+    "src": "paper_1802",
+    "dst": "paper_306",
+    "weight": 0.2635,
+    "hop": 2
+   },
+   {
+    "src": "paper_1856",
+    "dst": "paper_306",
+    "weight": 0.2634,
+    "hop": 2
+   },
+   {
+    "src": "paper_1800",
+    "dst": "paper_1072",
+    "weight": 0.2634,
+    "hop": 2
+   },
+   {
+    "src": "paper_1740",
+    "dst": "paper_1072",
+    "weight": 0.2633,
+    "hop": 2
+   },
+   {
+    "src": "paper_103",
+    "dst": "paper_306",
+    "weight": 0.2633,
+    "hop": 2
+   },
+   {
+    "src": "paper_124",
+    "dst": "paper_306",
+    "weight": 0.2632,
+    "hop": 2
+   },
+   {
+    "src": "paper_1656",
+    "dst": "paper_306",
+    "weight": 0.2631,
+    "hop": 2
+   },
+   {
+    "src": "paper_306",
+    "dst": "paper_1072",
+    "weight": 0.2627,
+    "hop": 2
+   },
+   {
+    "src": "paper_302",
+    "dst": "paper_306",
+    "weight": 0.2621,
+    "hop": 2
+   },
+   {
+    "src": "paper_2087",
+    "dst": "paper_306",
+    "weight": 0.2618,
+    "hop": 2
+   },
+   {
+    "src": "paper_138",
+    "dst": "paper_306",
+    "weight": 0.2616,
+    "hop": 2
+   },
+   {
+    "src": "paper_2090",
+    "dst": "paper_306",
+    "weight": 0.2616,
+    "hop": 2
+   },
+   {
+    "src": "paper_417",
+    "dst": "paper_306",
+    "weight": 0.2615,
+    "hop": 2
+   },
+   {
+    "src": "paper_1799",
+    "dst": "paper_306",
+    "weight": 0.2612,
+    "hop": 2
+   },
+   {
+    "src": "paper_2078",
+    "dst": "paper_306",
+    "weight": 0.2612,
+    "hop": 2
+   },
+   {
+    "src": "paper_573",
+    "dst": "paper_306",
+    "weight": 0.26,
+    "hop": 2
+   },
+   {
+    "src": "paper_109",
+    "dst": "paper_306",
+    "weight": 0.26,
+    "hop": 2
+   },
+   {
+    "src": "paper_1483",
+    "dst": "paper_1072",
+    "weight": 0.26,
+    "hop": 2
+   },
+   {
+    "src": "paper_1770",
+    "dst": "paper_306",
+    "weight": 0.2599,
+    "hop": 2
+   },
+   {
+    "src": "paper_139",
+    "dst": "paper_306",
+    "weight": 0.2592,
+    "hop": 2
+   },
+   {
+    "src": "paper_2089",
+    "dst": "paper_306",
+    "weight": 0.2592,
+    "hop": 2
+   },
+   {
+    "src": "paper_1584",
+    "dst": "paper_306",
+    "weight": 0.2589,
+    "hop": 2
+   },
+   {
+    "src": "paper_426",
+    "dst": "paper_306",
+    "weight": 0.2586,
+    "hop": 2
+   },
+   {
+    "src": "paper_1070",
+    "dst": "paper_1072",
+    "weight": 0.2584,
+    "hop": 2
+   },
+   {
+    "src": "paper_476",
+    "dst": "paper_306",
+    "weight": 0.258,
+    "hop": 2
+   },
+   {
+    "src": "paper_973",
+    "dst": "paper_1072",
+    "weight": 0.2577,
+    "hop": 2
+   },
+   {
+    "src": "paper_542",
+    "dst": "paper_306",
+    "weight": 0.2577,
+    "hop": 2
+   },
+   {
+    "src": "paper_1803",
+    "dst": "paper_1072",
+    "weight": 0.2576,
+    "hop": 2
+   },
+   {
+    "src": "paper_244",
+    "dst": "paper_1072",
+    "weight": 0.2574,
+    "hop": 2
+   },
+   {
+    "src": "paper_1193",
+    "dst": "paper_306",
+    "weight": 0.2572,
+    "hop": 2
+   },
+   {
+    "src": "paper_910",
+    "dst": "paper_306",
+    "weight": 0.257,
+    "hop": 2
+   },
+   {
+    "src": "paper_1798",
+    "dst": "paper_306",
+    "weight": 0.2569,
+    "hop": 2
+   },
+   {
+    "src": "paper_1804",
+    "dst": "paper_306",
+    "weight": 0.2568,
+    "hop": 2
+   },
+   {
+    "src": "paper_2080",
+    "dst": "paper_306",
+    "weight": 0.2566,
+    "hop": 2
+   },
+   {
+    "src": "paper_342",
+    "dst": "paper_1072",
+    "weight": 0.2558,
+    "hop": 2
+   },
+   {
+    "src": "paper_1705",
+    "dst": "paper_306",
+    "weight": 0.2557,
+    "hop": 2
+   },
+   {
+    "src": "paper_1787",
+    "dst": "paper_306",
+    "weight": 0.2557,
+    "hop": 2
+   },
+   {
+    "src": "paper_554",
+    "dst": "paper_306",
+    "weight": 0.2557,
+    "hop": 2
+   },
+   {
+    "src": "paper_153",
+    "dst": "paper_306",
+    "weight": 0.2556,
+    "hop": 2
+   },
+   {
+    "src": "paper_1640",
+    "dst": "paper_306",
+    "weight": 0.2555,
+    "hop": 2
+   },
+   {
+    "src": "paper_236",
+    "dst": "paper_306",
+    "weight": 0.2554,
+    "hop": 2
+   },
+   {
+    "src": "paper_656",
+    "dst": "paper_306",
+    "weight": 0.2553,
+    "hop": 2
+   },
+   {
+    "src": "paper_655",
+    "dst": "paper_306",
+    "weight": 0.255,
+    "hop": 2
+   },
+   {
+    "src": "paper_1781",
+    "dst": "paper_306",
+    "weight": 0.2549,
+    "hop": 2
+   },
+   {
+    "src": "paper_20",
+    "dst": "paper_1072",
+    "weight": 0.2548,
+    "hop": 2
+   },
+   {
+    "src": "paper_519",
+    "dst": "paper_306",
+    "weight": 0.2548,
+    "hop": 2
+   },
+   {
+    "src": "paper_2085",
+    "dst": "paper_306",
+    "weight": 0.2547,
+    "hop": 2
+   },
+   {
+    "src": "paper_945",
+    "dst": "paper_1072",
+    "weight": 0.2547,
+    "hop": 2
+   },
+   {
+    "src": "paper_329",
+    "dst": "paper_306",
+    "weight": 0.2546,
+    "hop": 2
+   },
+   {
+    "src": "paper_1772",
+    "dst": "paper_306",
+    "weight": 0.2543,
+    "hop": 2
+   },
+   {
+    "src": "paper_112",
+    "dst": "paper_306",
+    "weight": 0.2541,
+    "hop": 2
+   },
+   {
+    "src": "paper_2045",
+    "dst": "paper_306",
+    "weight": 0.2541,
+    "hop": 2
+   },
+   {
+    "src": "paper_973",
+    "dst": "paper_306",
+    "weight": 0.2541,
+    "hop": 2
+   },
+   {
+    "src": "paper_608",
+    "dst": "paper_306",
+    "weight": 0.2534,
+    "hop": 2
+   },
+   {
+    "src": "paper_452",
+    "dst": "paper_306",
+    "weight": 0.2532,
+    "hop": 2
+   },
+   {
+    "src": "paper_308",
+    "dst": "paper_306",
+    "weight": 0.2532,
+    "hop": 2
+   },
+   {
+    "src": "paper_1771",
+    "dst": "paper_306",
+    "weight": 0.2524,
+    "hop": 2
+   },
+   {
+    "src": "paper_2084",
+    "dst": "paper_306",
+    "weight": 0.252,
+    "hop": 2
+   },
+   {
+    "src": "paper_958",
+    "dst": "paper_306",
+    "weight": 0.2516,
+    "hop": 2
+   },
+   {
+    "src": "paper_1805",
+    "dst": "paper_306",
+    "weight": 0.2515,
+    "hop": 2
+   },
+   {
+    "src": "paper_126",
+    "dst": "paper_306",
+    "weight": 0.2513,
+    "hop": 2
+   },
+   {
+    "src": "paper_1733",
+    "dst": "paper_1072",
+    "weight": 0.2511,
+    "hop": 2
+   },
+   {
+    "src": "paper_719",
+    "dst": "paper_306",
+    "weight": 0.251,
+    "hop": 2
+   },
+   {
+    "src": "paper_1045",
+    "dst": "paper_306",
+    "weight": 0.251,
+    "hop": 2
+   },
+   {
+    "src": "paper_2086",
+    "dst": "paper_306",
+    "weight": 0.2507,
+    "hop": 2
+   },
+   {
+    "src": "paper_1483",
+    "dst": "paper_306",
+    "weight": 0.2504,
+    "hop": 2
+   },
+   {
+    "src": "paper_1367",
+    "dst": "paper_306",
+    "weight": 0.25,
+    "hop": 2
+   },
+   {
+    "src": "paper_887",
+    "dst": "paper_306",
+    "weight": 0.2488,
+    "hop": 2
+   },
+   {
+    "src": "paper_1072",
+    "dst": "paper_306",
+    "weight": 0.2483,
+    "hop": 2
+   },
+   {
+    "src": "paper_1346",
+    "dst": "paper_306",
+    "weight": 0.248,
+    "hop": 2
+   },
+   {
+    "src": "paper_1725",
+    "dst": "paper_1072",
+    "weight": 0.2479,
+    "hop": 2
+   },
+   {
+    "src": "paper_350",
+    "dst": "paper_306",
+    "weight": 0.2477,
+    "hop": 2
+   },
+   {
+    "src": "paper_1358",
+    "dst": "paper_1072",
+    "weight": 0.2477,
+    "hop": 2
+   },
+   {
+    "src": "paper_1682",
+    "dst": "paper_1012",
+    "weight": 0.2474,
+    "hop": 2
+   },
+   {
+    "src": "paper_581",
+    "dst": "paper_306",
+    "weight": 0.2474,
+    "hop": 2
+   },
+   {
+    "src": "paper_1572",
+    "dst": "paper_306",
+    "weight": 0.2473,
+    "hop": 2
+   },
+   {
+    "src": "paper_1245",
+    "dst": "paper_306",
+    "weight": 0.2473,
+    "hop": 2
+   },
+   {
+    "src": "paper_1805",
+    "dst": "paper_1072",
+    "weight": 0.2472,
+    "hop": 2
+   },
+   {
+    "src": "paper_1158",
+    "dst": "paper_306",
+    "weight": 0.2456,
+    "hop": 2
+   },
+   {
+    "src": "paper_2048",
+    "dst": "paper_306",
+    "weight": 0.2453,
+    "hop": 2
+   },
+   {
+    "src": "paper_1797",
+    "dst": "paper_306",
+    "weight": 0.2431,
+    "hop": 1
+   },
+   {
+    "src": "paper_1797",
+    "dst": "paper_1072",
+    "weight": 0.2412,
+    "hop": 1
+   },
+   {
+    "src": "paper_1490",
+    "dst": "paper_306",
+    "weight": 0.2402,
+    "hop": 2
+   },
+   {
+    "src": "paper_2088",
+    "dst": "paper_306",
+    "weight": 0.2305,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1336": [],
+   "paper_695": [],
+   "paper_1012": [],
+   "paper_2088": [],
+   "paper_1452": [],
+   "paper_2032": [],
+   "paper_2034": [],
+   "paper_2033": [],
+   "paper_86": [
+    "Reinforcement_Learning"
+   ],
+   "paper_306": [],
+   "paper_1072": [],
+   "paper_1784": [],
+   "paper_189": [],
+   "paper_1681": [],
+   "paper_1799": [],
+   "paper_236": [],
+   "paper_1801": [],
+   "paper_1798": [],
+   "paper_1802": [],
+   "paper_958": [],
+   "paper_1262": [],
+   "paper_1478": [],
+   "paper_1804": [],
+   "paper_1505": [],
+   "paper_1775": [],
+   "paper_773": [],
+   "paper_417": [],
+   "paper_2046": [],
+   "paper_1779": [],
+   "paper_2091": [],
+   "paper_1782": [],
+   "paper_1651": [],
+   "paper_1551": [],
+   "paper_487": [],
+   "paper_1251": [],
+   "paper_1009": [],
+   "paper_294": [],
+   "paper_1856": [],
+   "paper_1800": [],
+   "paper_1740": [],
+   "paper_103": [
+    "Genetic_Algorithms"
+   ],
+   "paper_124": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1656": [],
+   "paper_302": [],
+   "paper_2087": [],
+   "paper_138": [
+    "Genetic_Algorithms"
+   ],
+   "paper_2090": [],
+   "paper_2078": [],
+   "paper_573": [],
+   "paper_109": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1483": [],
+   "paper_1770": [],
+   "paper_139": [
+    "Genetic_Algorithms"
+   ],
+   "paper_2089": [],
+   "paper_1584": [],
+   "paper_426": [],
+   "paper_1070": [],
+   "paper_476": [],
+   "paper_973": [],
+   "paper_542": [],
+   "paper_1803": [],
+   "paper_244": [],
+   "paper_1193": [],
+   "paper_910": [],
+   "paper_2080": [],
+   "paper_342": [],
+   "paper_1705": [],
+   "paper_1787": [],
+   "paper_554": [],
+   "paper_153": [],
+   "paper_1640": [],
+   "paper_656": [],
+   "paper_655": [],
+   "paper_1781": [],
+   "paper_20": [
+    "Rule_Learning"
+   ],
+   "paper_519": [],
+   "paper_2085": [],
+   "paper_945": [],
+   "paper_329": [],
+   "paper_1772": [],
+   "paper_112": [
+    "Genetic_Algorithms"
+   ],
+   "paper_2045": [],
+   "paper_608": [],
+   "paper_452": [],
+   "paper_308": [],
+   "paper_1771": [],
+   "paper_2084": [],
+   "paper_1805": [],
+   "paper_126": [
+    "Genetic_Algorithms"
+   ],
+   "paper_1733": [],
+   "paper_719": [],
+   "paper_1045": [],
+   "paper_2086": [],
+   "paper_1367": [],
+   "paper_887": [],
+   "paper_1346": [],
+   "paper_1725": [],
+   "paper_350": [],
+   "paper_1358": [],
+   "paper_1682": [],
+   "paper_581": [],
+   "paper_1572": [],
+   "paper_1245": [],
+   "paper_1158": [],
+   "paper_2048": [],
+   "paper_1490": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1774",
+    "shared": 4,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_798",
+    "shared": 5,
+    "weight": 0.985
+   },
+   {
+    "paper": "paper_2592",
+    "shared": 3,
+    "weight": 0.9847
+   },
+   {
+    "paper": "paper_1794",
+    "shared": 4,
+    "weight": 0.9809
+   },
+   {
+    "paper": "paper_1834",
+    "shared": 3,
+    "weight": 0.9442
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2462",
+  "topic": "Reinforcement_Learning",
+  "score": 0.3647,
+  "rank": 19,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 1,
+  "candidate_edges": 4,
+  "evidence": [
+   {
+    "src": "paper_432",
+    "dst": "paper_1442",
+    "weight": 0.787,
+    "hop": 2
+   },
+   {
+    "src": "paper_2462",
+    "dst": "paper_1442",
+    "weight": 0.7561,
+    "hop": 1
+   },
+   {
+    "src": "paper_1442",
+    "dst": "paper_2462",
+    "weight": 0.242,
+    "hop": 1
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_432": [],
+   "paper_1442": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_583",
+    "shared": 2,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1965",
+    "shared": 2,
+    "weight": 0.9254
+   },
+   {
+    "paper": "paper_590",
+    "shared": 2,
+    "weight": 0.9055
+   },
+   {
+    "paper": "paper_1640",
+    "shared": 1,
+    "weight": 0.871
+   },
+   {
+    "paper": "paper_804",
+    "shared": 1,
+    "weight": 0.871
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_1713",
+  "topic": "Case_Based",
+  "score": 0.2957,
+  "rank": 20,
+  "true_topic": "Case_Based",
+  "split": "test",
+  "degree": 4,
+  "candidate_edges": 792,
+  "evidence": [
+   {
+    "src": "paper_1732",
+    "dst": "paper_88",
+    "weight": 0.7658,
+    "hop": 2
+   },
+   {
+    "src": "paper_1527",
+    "dst": "paper_88",
+    "weight": 0.7618,
+    "hop": 2
+   },
+   {
+    "src": "paper_743",
+    "dst": "paper_88",
+    "weight": 0.7582,
+    "hop": 2
+   },
+   {
+    "src": "paper_815",
+    "dst": "paper_88",
+    "weight": 0.7543,
+    "hop": 2
+   },
+   {
+    "src": "paper_1741",
+    "dst": "paper_88",
+    "weight": 0.7507,
+    "hop": 2
+   },
+   {
+    "src": "paper_1677",
+    "dst": "paper_88",
+    "weight": 0.7499,
+    "hop": 2
+   },
+   {
+    "src": "paper_2014",
+    "dst": "paper_88",
+    "weight": 0.7492,
+    "hop": 2
+   },
+   {
+    "src": "paper_2013",
+    "dst": "paper_88",
+    "weight": 0.7462,
+    "hop": 2
+   },
+   {
+    "src": "paper_1309",
+    "dst": "paper_88",
+    "weight": 0.7444,
+    "hop": 2
+   },
+   {
+    "src": "paper_737",
+    "dst": "paper_88",
+    "weight": 0.7431,
+    "hop": 2
+   },
+   {
+    "src": "paper_1658",
+    "dst": "paper_88",
+    "weight": 0.7388,
+    "hop": 2
+   },
+   {
+    "src": "paper_2012",
+    "dst": "paper_88",
+    "weight": 0.7386,
+    "hop": 2
+   },
+   {
+    "src": "paper_415",
+    "dst": "paper_88",
+    "weight": 0.7372,
+    "hop": 2
+   },
+   {
+    "src": "paper_1898",
+    "dst": "paper_1713",
+    "weight": 0.7352,
+    "hop": 1
+   },
+   {
+    "src": "paper_1847",
+    "dst": "paper_88",
+    "weight": 0.734,
+    "hop": 2
+   },
+   {
+    "src": "paper_1713",
+    "dst": "paper_88",
+    "weight": 0.734,
+    "hop": 1
+   },
+   {
+    "src": "paper_1288",
+    "dst": "paper_88",
+    "weight": 0.7327,
+    "hop": 2
+   },
+   {
+    "src": "paper_851",
+    "dst": "paper_88",
+    "weight": 0.732,
+    "hop": 2
+   },
+   {
+    "src": "paper_1174",
+    "dst": "paper_88",
+    "weight": 0.7319,
+    "hop": 2
+   },
+   {
+    "src": "paper_1713",
+    "dst": "paper_1898",
+    "weight": 0.73,
+    "hop": 1
+   },
+   {
+    "src": "paper_755",
+    "dst": "paper_1898",
+    "weight": 0.7297,
+    "hop": 2
+   },
+   {
+    "src": "paper_88",
+    "dst": "paper_1713",
+    "weight": 0.7292,
+    "hop": 1
+   },
+   {
+    "src": "paper_300",
+    "dst": "paper_88",
+    "weight": 0.717,
+    "hop": 2
+   },
+   {
+    "src": "paper_1713",
+    "dst": "paper_1696",
+    "weight": 0.7128,
+    "hop": 1
+   },
+   {
+    "src": "paper_1696",
+    "dst": "paper_1713",
+    "weight": 0.7091,
+    "hop": 1
+   },
+   {
+    "src": "paper_696",
+    "dst": "paper_88",
+    "weight": 0.5738,
+    "hop": 2
+   },
+   {
+    "src": "paper_2178",
+    "dst": "paper_88",
+    "weight": 0.5734,
+    "hop": 2
+   },
+   {
+    "src": "paper_1358",
+    "dst": "paper_1713",
+    "weight": 0.3,
+    "hop": 1
+   },
+   {
+    "src": "paper_2394",
+    "dst": "paper_88",
+    "weight": 0.2819,
+    "hop": 2
+   },
+   {
+    "src": "paper_130",
+    "dst": "paper_88",
+    "weight": 0.278,
+    "hop": 2
+   },
+   {
+    "src": "paper_2011",
+    "dst": "paper_88",
+    "weight": 0.2751,
+    "hop": 2
+   },
+   {
+    "src": "paper_379",
+    "dst": "paper_1898",
+    "weight": 0.2718,
+    "hop": 2
+   },
+   {
+    "src": "paper_1516",
+    "dst": "paper_1358",
+    "weight": 0.2709,
+    "hop": 2
+   },
+   {
+    "src": "paper_613",
+    "dst": "paper_1358",
+    "weight": 0.2709,
+    "hop": 2
+   },
+   {
+    "src": "paper_1726",
+    "dst": "paper_1358",
+    "weight": 0.2707,
+    "hop": 2
+   },
+   {
+    "src": "paper_1753",
+    "dst": "paper_1358",
+    "weight": 0.2707,
+    "hop": 2
+   },
+   {
+    "src": "paper_2010",
+    "dst": "paper_88",
+    "weight": 0.2701,
+    "hop": 2
+   },
+   {
+    "src": "paper_1471",
+    "dst": "paper_1358",
+    "weight": 0.2699,
+    "hop": 2
+   },
+   {
+    "src": "paper_1568",
+    "dst": "paper_1358",
+    "weight": 0.2699,
+    "hop": 2
+   },
+   {
+    "src": "paper_902",
+    "dst": "paper_1358",
+    "weight": 0.2698,
+    "hop": 2
+   },
+   {
+    "src": "paper_1562",
+    "dst": "paper_1358",
+    "weight": 0.2697,
+    "hop": 2
+   },
+   {
+    "src": "paper_1384",
+    "dst": "paper_1358",
+    "weight": 0.2696,
+    "hop": 2
+   },
+   {
+    "src": "paper_1763",
+    "dst": "paper_1358",
+    "weight": 0.2686,
+    "hop": 2
+   },
+   {
+    "src": "paper_1209",
+    "dst": "paper_1358",
+    "weight": 0.2684,
+    "hop": 2
+   },
+   {
+    "src": "paper_1149",
+    "dst": "paper_1358",
+    "weight": 0.2682,
+    "hop": 2
+   },
+   {
+    "src": "paper_59",
+    "dst": "paper_1358",
+    "weight": 0.268,
+    "hop": 2
+   },
+   {
+    "src": "paper_1604",
+    "dst": "paper_1358",
+    "weight": 0.268,
+    "hop": 2
+   },
+   {
+    "src": "paper_53",
+    "dst": "paper_1358",
+    "weight": 0.268,
+    "hop": 2
+   },
+   {
+    "src": "paper_1727",
+    "dst": "paper_1358",
+    "weight": 0.2679,
+    "hop": 2
+   },
+   {
+    "src": "paper_645",
+    "dst": "paper_1898",
+    "weight": 0.2677,
+    "hop": 2
+   },
+   {
+    "src": "paper_1757",
+    "dst": "paper_1358",
+    "weight": 0.2674,
+    "hop": 2
+   },
+   {
+    "src": "paper_626",
+    "dst": "paper_1358",
+    "weight": 0.2669,
+    "hop": 2
+   },
+   {
+    "src": "paper_228",
+    "dst": "paper_1358",
+    "weight": 0.2668,
+    "hop": 2
+   },
+   {
+    "src": "paper_1339",
+    "dst": "paper_1358",
+    "weight": 0.2666,
+    "hop": 2
+   },
+   {
+    "src": "paper_341",
+    "dst": "paper_1358",
+    "weight": 0.2662,
+    "hop": 2
+   },
+   {
+    "src": "paper_1749",
+    "dst": "paper_1358",
+    "weight": 0.266,
+    "hop": 2
+   },
+   {
+    "src": "paper_764",
+    "dst": "paper_1358",
+    "weight": 0.2657,
+    "hop": 2
+   },
+   {
+    "src": "paper_1748",
+    "dst": "paper_1358",
+    "weight": 0.2655,
+    "hop": 2
+   },
+   {
+    "src": "paper_1730",
+    "dst": "paper_1358",
+    "weight": 0.2654,
+    "hop": 2
+   },
+   {
+    "src": "paper_162",
+    "dst": "paper_88",
+    "weight": 0.2654,
+    "hop": 2
+   },
+   {
+    "src": "paper_30",
+    "dst": "paper_1358",
+    "weight": 0.2653,
+    "hop": 2
+   },
+   {
+    "src": "paper_1762",
+    "dst": "paper_1358",
+    "weight": 0.2652,
+    "hop": 2
+   },
+   {
+    "src": "paper_684",
+    "dst": "paper_1358",
+    "weight": 0.265,
+    "hop": 2
+   },
+   {
+    "src": "paper_337",
+    "dst": "paper_1358",
+    "weight": 0.2649,
+    "hop": 2
+   },
+   {
+    "src": "paper_1723",
+    "dst": "paper_1358",
+    "weight": 0.2649,
+    "hop": 2
+   },
+   {
+    "src": "paper_689",
+    "dst": "paper_1358",
+    "weight": 0.2649,
+    "hop": 2
+   },
+   {
+    "src": "paper_1729",
+    "dst": "paper_1358",
+    "weight": 0.2647,
+    "hop": 2
+   },
+   {
+    "src": "paper_170",
+    "dst": "paper_1358",
+    "weight": 0.2646,
+    "hop": 2
+   },
+   {
+    "src": "paper_754",
+    "dst": "paper_1358",
+    "weight": 0.2646,
+    "hop": 2
+   },
+   {
+    "src": "paper_1123",
+    "dst": "paper_1358",
+    "weight": 0.2645,
+    "hop": 2
+   },
+   {
+    "src": "paper_1755",
+    "dst": "paper_1358",
+    "weight": 0.2645,
+    "hop": 2
+   },
+   {
+    "src": "paper_686",
+    "dst": "paper_1358",
+    "weight": 0.2644,
+    "hop": 2
+   },
+   {
+    "src": "paper_616",
+    "dst": "paper_1358",
+    "weight": 0.2642,
+    "hop": 2
+   },
+   {
+    "src": "paper_173",
+    "dst": "paper_1358",
+    "weight": 0.2642,
+    "hop": 2
+   },
+   {
+    "src": "paper_1734",
+    "dst": "paper_1358",
+    "weight": 0.2641,
+    "hop": 2
+   },
+   {
+    "src": "paper_1709",
+    "dst": "paper_1358",
+    "weight": 0.2636,
+    "hop": 2
+   },
+   {
+    "src": "paper_466",
+    "dst": "paper_1358",
+    "weight": 0.2634,
+    "hop": 2
+   },
+   {
+    "src": "paper_1747",
+    "dst": "paper_1358",
+    "weight": 0.2634,
+    "hop": 2
+   },
+   {
+    "src": "paper_1646",
+    "dst": "paper_1358",
+    "weight": 0.2634,
+    "hop": 2
+   },
+   {
+    "src": "paper_501",
+    "dst": "paper_1358",
+    "weight": 0.2632,
+    "hop": 2
+   },
+   {
+    "src": "paper_1758",
+    "dst": "paper_1358",
+    "weight": 0.2632,
+    "hop": 2
+   },
+   {
+    "src": "paper_645",
+    "dst": "paper_1358",
+    "weight": 0.2632,
+    "hop": 2
+   },
+   {
+    "src": "paper_1494",
+    "dst": "paper_88",
+    "weight": 0.263,
+    "hop": 2
+   },
+   {
+    "src": "paper_1712",
+    "dst": "paper_1358",
+    "weight": 0.2629,
+    "hop": 2
+   },
+   {
+    "src": "paper_1711",
+    "dst": "paper_1358",
+    "weight": 0.2626,
+    "hop": 2
+   },
+   {
+    "src": "paper_853",
+    "dst": "paper_1358",
+    "weight": 0.2626,
+    "hop": 2
+   },
+   {
+    "src": "paper_1722",
+    "dst": "paper_1358",
+    "weight": 0.2623,
+    "hop": 2
+   },
+   {
+    "src": "paper_1745",
+    "dst": "paper_1358",
+    "weight": 0.2622,
+    "hop": 2
+   },
+   {
+    "src": "paper_1720",
+    "dst": "paper_1358",
+    "weight": 0.2619,
+    "hop": 2
+   },
+   {
+    "src": "paper_1724",
+    "dst": "paper_1358",
+    "weight": 0.2619,
+    "hop": 2
+   },
+   {
+    "src": "paper_841",
+    "dst": "paper_88",
+    "weight": 0.2619,
+    "hop": 2
+   },
+   {
+    "src": "paper_1752",
+    "dst": "paper_1358",
+    "weight": 0.2618,
+    "hop": 2
+   },
+   {
+    "src": "paper_1738",
+    "dst": "paper_1358",
+    "weight": 0.2616,
+    "hop": 2
+   },
+   {
+    "src": "paper_1717",
+    "dst": "paper_1358",
+    "weight": 0.2613,
+    "hop": 2
+   },
+   {
+    "src": "paper_1480",
+    "dst": "paper_1358",
+    "weight": 0.2613,
+    "hop": 2
+   },
+   {
+    "src": "paper_1281",
+    "dst": "paper_1358",
+    "weight": 0.2613,
+    "hop": 2
+   },
+   {
+    "src": "paper_1599",
+    "dst": "paper_1358",
+    "weight": 0.2613,
+    "hop": 2
+   },
+   {
+    "src": "paper_609",
+    "dst": "paper_1358",
+    "weight": 0.2612,
+    "hop": 2
+   },
+   {
+    "src": "paper_796",
+    "dst": "paper_1358",
+    "weight": 0.2612,
+    "hop": 2
+   },
+   {
+    "src": "paper_1546",
+    "dst": "paper_1358",
+    "weight": 0.2611,
+    "hop": 2
+   },
+   {
+    "src": "paper_580",
+    "dst": "paper_1358",
+    "weight": 0.261,
+    "hop": 2
+   },
+   {
+    "src": "paper_346",
+    "dst": "paper_1358",
+    "weight": 0.2607,
+    "hop": 2
+   },
+   {
+    "src": "paper_831",
+    "dst": "paper_1358",
+    "weight": 0.2606,
+    "hop": 2
+   },
+   {
+    "src": "paper_929",
+    "dst": "paper_1358",
+    "weight": 0.2606,
+    "hop": 2
+   },
+   {
+    "src": "paper_1760",
+    "dst": "paper_1358",
+    "weight": 0.2606,
+    "hop": 2
+   },
+   {
+    "src": "paper_73",
+    "dst": "paper_1358",
+    "weight": 0.2604,
+    "hop": 2
+   },
+   {
+    "src": "paper_244",
+    "dst": "paper_1358",
+    "weight": 0.2604,
+    "hop": 2
+   },
+   {
+    "src": "paper_1716",
+    "dst": "paper_1358",
+    "weight": 0.2603,
+    "hop": 2
+   },
+   {
+    "src": "paper_524",
+    "dst": "paper_1358",
+    "weight": 0.2603,
+    "hop": 2
+   },
+   {
+    "src": "paper_823",
+    "dst": "paper_1358",
+    "weight": 0.2602,
+    "hop": 2
+   },
+   {
+    "src": "paper_90",
+    "dst": "paper_1358",
+    "weight": 0.2602,
+    "hop": 2
+   },
+   {
+    "src": "paper_1714",
+    "dst": "paper_1358",
+    "weight": 0.2601,
+    "hop": 2
+   },
+   {
+    "src": "paper_1746",
+    "dst": "paper_1358",
+    "weight": 0.2601,
+    "hop": 2
+   },
+   {
+    "src": "paper_155",
+    "dst": "paper_1358",
+    "weight": 0.26,
+    "hop": 2
+   },
+   {
+    "src": "paper_1394",
+    "dst": "paper_88",
+    "weight": 0.2599,
+    "hop": 2
+   },
+   {
+    "src": "paper_552",
+    "dst": "paper_1358",
+    "weight": 0.2599,
+    "hop": 2
+   },
+   {
+    "src": "paper_1708",
+    "dst": "paper_1358",
+    "weight": 0.2599,
+    "hop": 2
+   },
+   {
+    "src": "paper_76",
+    "dst": "paper_88",
+    "weight": 0.2598,
+    "hop": 2
+   },
+   {
+    "src": "paper_1492",
+    "dst": "paper_1358",
+    "weight": 0.2597,
+    "hop": 2
+   },
+   {
+    "src": "paper_1733",
+    "dst": "paper_1358",
+    "weight": 0.2596,
+    "hop": 2
+   },
+   {
+    "src": "paper_797",
+    "dst": "paper_1358",
+    "weight": 0.2594,
+    "hop": 2
+   },
+   {
+    "src": "paper_498",
+    "dst": "paper_88",
+    "weight": 0.2593,
+    "hop": 2
+   },
+   {
+    "src": "paper_951",
+    "dst": "paper_1358",
+    "weight": 0.2592,
+    "hop": 2
+   },
+   {
+    "src": "paper_708",
+    "dst": "paper_1358",
+    "weight": 0.259,
+    "hop": 2
+   },
+   {
+    "src": "paper_156",
+    "dst": "paper_1358",
+    "weight": 0.2589,
+    "hop": 2
+   },
+   {
+    "src": "paper_1040",
+    "dst": "paper_1358",
+    "weight": 0.2589,
+    "hop": 2
+   },
+   {
+    "src": "paper_1205",
+    "dst": "paper_1358",
+    "weight": 0.2588,
+    "hop": 2
+   },
+   {
+    "src": "paper_333",
+    "dst": "paper_1358",
+    "weight": 0.2588,
+    "hop": 2
+   },
+   {
+    "src": "paper_1041",
+    "dst": "paper_1358",
+    "weight": 0.2587,
+    "hop": 2
+   },
+   {
+    "src": "paper_1765",
+    "dst": "paper_1358",
+    "weight": 0.2587,
+    "hop": 2
+   },
+   {
+    "src": "paper_2597",
+    "dst": "paper_1358",
+    "weight": 0.2586,
+    "hop": 2
+   },
+   {
+    "src": "paper_1103",
+    "dst": "paper_1358",
+    "weight": 0.2585,
+    "hop": 2
+   },
+   {
+    "src": "paper_1229",
+    "dst": "paper_1358",
+    "weight": 0.2585,
+    "hop": 2
+   },
+   {
+    "src": "paper_1740",
+    "dst": "paper_1358",
+    "weight": 0.2585,
+    "hop": 2
+   },
+   {
+    "src": "paper_1715",
+    "dst": "paper_1358",
+    "weight": 0.2584,
+    "hop": 2
+   },
+   {
+    "src": "paper_1189",
+    "dst": "paper_1358",
+    "weight": 0.2584,
+    "hop": 2
+   },
+   {
+    "src": "paper_1744",
+    "dst": "paper_1358",
+    "weight": 0.2584,
+    "hop": 2
+   },
+   {
+    "src": "paper_326",
+    "dst": "paper_1358",
+    "weight": 0.2583,
+    "hop": 2
+   },
+   {
+    "src": "paper_999",
+    "dst": "paper_1358",
+    "weight": 0.2582,
+    "hop": 2
+   },
+   {
+    "src": "paper_876",
+    "dst": "paper_1358",
+    "weight": 0.2581,
+    "hop": 2
+   },
+   {
+    "src": "paper_1499",
+    "dst": "paper_1358",
+    "weight": 0.2581,
+    "hop": 2
+   },
+   {
+    "src": "paper_1737",
+    "dst": "paper_1358",
+    "weight": 0.2581,
+    "hop": 2
+   },
+   {
+    "src": "paper_68",
+    "dst": "paper_1358",
+    "weight": 0.258,
+    "hop": 2
+   },
+   {
+    "src": "paper_289",
+    "dst": "paper_1358",
+    "weight": 0.258,
+    "hop": 2
+   },
+   {
+    "src": "paper_1072",
+    "dst": "paper_1358",
+    "weight": 0.2579,
+    "hop": 2
+   },
+   {
+    "src": "paper_1756",
+    "dst": "paper_1358",
+    "weight": 0.2579,
+    "hop": 2
+   },
+   {
+    "src": "paper_819",
+    "dst": "paper_1358",
+    "weight": 0.2579,
+    "hop": 2
+   },
+   {
+    "src": "paper_1719",
+    "dst": "paper_1358",
+    "weight": 0.2576,
+    "hop": 2
+   },
+   {
+    "src": "paper_2016",
+    "dst": "paper_88",
+    "weight": 0.2574,
+    "hop": 2
+   },
+   {
+    "src": "paper_246",
+    "dst": "paper_1358",
+    "weight": 0.2572,
+    "hop": 2
+   },
+   {
+    "src": "paper_1483",
+    "dst": "paper_1358",
+    "weight": 0.257,
+    "hop": 2
+   },
+   {
+    "src": "paper_1721",
+    "dst": "paper_1358",
+    "weight": 0.257,
+    "hop": 2
+   },
+   {
+    "src": "paper_1154",
+    "dst": "paper_1358",
+    "weight": 0.257,
+    "hop": 2
+   },
+   {
+    "src": "paper_1742",
+    "dst": "paper_1358",
+    "weight": 0.2569,
+    "hop": 2
+   },
+   {
+    "src": "paper_1710",
+    "dst": "paper_1358",
+    "weight": 0.2569,
+    "hop": 2
+   },
+   {
+    "src": "paper_34",
+    "dst": "paper_1358",
+    "weight": 0.2569,
+    "hop": 2
+   },
+   {
+    "src": "paper_1444",
+    "dst": "paper_1358",
+    "weight": 0.2569,
+    "hop": 2
+   },
+   {
+    "src": "paper_154",
+    "dst": "paper_1358",
+    "weight": 0.2564,
+    "hop": 2
+   },
+   {
+    "src": "paper_978",
+    "dst": "paper_1358",
+    "weight": 0.2563,
+    "hop": 2
+   },
+   {
+    "src": "paper_744",
+    "dst": "paper_1358",
+    "weight": 0.2563,
+    "hop": 2
+   },
+   {
+    "src": "paper_1754",
+    "dst": "paper_1358",
+    "weight": 0.2563,
+    "hop": 2
+   },
+   {
+    "src": "paper_1766",
+    "dst": "paper_1358",
+    "weight": 0.2562,
+    "hop": 2
+   },
+   {
+    "src": "paper_1750",
+    "dst": "paper_1358",
+    "weight": 0.2562,
+    "hop": 2
+   },
+   {
+    "src": "paper_1292",
+    "dst": "paper_1358",
+    "weight": 0.256,
+    "hop": 2
+   },
+   {
+    "src": "paper_1728",
+    "dst": "paper_1358",
+    "weight": 0.2559,
+    "hop": 2
+   },
+   {
+    "src": "paper_758",
+    "dst": "paper_1358",
+    "weight": 0.2559,
+    "hop": 2
+   },
+   {
+    "src": "paper_985",
+    "dst": "paper_1358",
+    "weight": 0.2557,
+    "hop": 2
+   },
+   {
+    "src": "paper_101",
+    "dst": "paper_1358",
+    "weight": 0.2557,
+    "hop": 2
+   },
+   {
+    "src": "paper_1284",
+    "dst": "paper_1358",
+    "weight": 0.2556,
+    "hop": 2
+   },
+   {
+    "src": "paper_1736",
+    "dst": "paper_1358",
+    "weight": 0.2556,
+    "hop": 2
+   },
+   {
+    "src": "paper_1764",
+    "dst": "paper_1358",
+    "weight": 0.2553,
+    "hop": 2
+   },
+   {
+    "src": "paper_364",
+    "dst": "paper_1358",
+    "weight": 0.2552,
+    "hop": 2
+   },
+   {
+    "src": "paper_1243",
+    "dst": "paper_1358",
+    "weight": 0.2548,
+    "hop": 2
+   },
+   {
+    "src": "paper_1882",
+    "dst": "paper_88",
+    "weight": 0.2546,
+    "hop": 2
+   },
+   {
+    "src": "paper_1238",
+    "dst": "paper_1358",
+    "weight": 0.2544,
+    "hop": 2
+   },
+   {
+    "src": "paper_1038",
+    "dst": "paper_1358",
+    "weight": 0.2543,
+    "hop": 2
+   },
+   {
+    "src": "paper_1287",
+    "dst": "paper_1358",
+    "weight": 0.2543,
+    "hop": 2
+   },
+   {
+    "src": "paper_1743",
+    "dst": "paper_1358",
+    "weight": 0.2542,
+    "hop": 2
+   },
+   {
+    "src": "paper_1550",
+    "dst": "paper_1358",
+    "weight": 0.2539,
+    "hop": 2
+   },
+   {
+    "src": "paper_1731",
+    "dst": "paper_1358",
+    "weight": 0.2538,
+    "hop": 2
+   },
+   {
+    "src": "paper_1389",
+    "dst": "paper_1358",
+    "weight": 0.2538,
+    "hop": 2
+   },
+   {
+    "src": "paper_1759",
+    "dst": "paper_1358",
+    "weight": 0.2537,
+    "hop": 2
+   },
+   {
+    "src": "paper_1169",
+    "dst": "paper_1358",
+    "weight": 0.2537,
+    "hop": 2
+   },
+   {
+    "src": "paper_1751",
+    "dst": "paper_1358",
+    "weight": 0.2534,
+    "hop": 2
+   },
+   {
+    "src": "paper_1725",
+    "dst": "paper_1358",
+    "weight": 0.2531,
+    "hop": 2
+   },
+   {
+    "src": "paper_1718",
+    "dst": "paper_1358",
+    "weight": 0.253,
+    "hop": 2
+   },
+   {
+    "src": "paper_1908",
+    "dst": "paper_88",
+    "weight": 0.2527,
+    "hop": 2
+   },
+   {
+    "src": "paper_882",
+    "dst": "paper_1358",
+    "weight": 0.2524,
+    "hop": 2
+   },
+   {
+    "src": "paper_1145",
+    "dst": "paper_1358",
+    "weight": 0.2524,
+    "hop": 2
+   },
+   {
+    "src": "paper_1620",
+    "dst": "paper_1358",
+    "weight": 0.2524,
+    "hop": 2
+   },
+   {
+    "src": "paper_1305",
+    "dst": "paper_1358",
+    "weight": 0.2523,
+    "hop": 2
+   },
+   {
+    "src": "paper_957",
+    "dst": "paper_1358",
+    "weight": 0.2523,
+    "hop": 2
+   },
+   {
+    "src": "paper_72",
+    "dst": "paper_1358",
+    "weight": 0.2517,
+    "hop": 2
+   },
+   {
+    "src": "paper_748",
+    "dst": "paper_1358",
+    "weight": 0.2516,
+    "hop": 2
+   },
+   {
+    "src": "paper_111",
+    "dst": "paper_1358",
+    "weight": 0.2515,
+    "hop": 2
+   },
+   {
+    "src": "paper_1761",
+    "dst": "paper_1358",
+    "weight": 0.2514,
+    "hop": 2
+   },
+   {
+    "src": "paper_1070",
+    "dst": "paper_1358",
+    "weight": 0.2513,
+    "hop": 2
+   },
+   {
+    "src": "paper_919",
+    "dst": "paper_1358",
+    "weight": 0.2513,
+    "hop": 2
+   },
+   {
+    "src": "paper_873",
+    "dst": "paper_1358",
+    "weight": 0.2513,
+    "hop": 2
+   },
+   {
+    "src": "paper_757",
+    "dst": "paper_1358",
+    "weight": 0.2511,
+    "hop": 2
+   },
+   {
+    "src": "paper_1565",
+    "dst": "paper_1358",
+    "weight": 0.2511,
+    "hop": 2
+   },
+   {
+    "src": "paper_1732",
+    "dst": "paper_1358",
+    "weight": 0.2507,
+    "hop": 2
+   },
+   {
+    "src": "paper_1713",
+    "dst": "paper_1358",
+    "weight": 0.2502,
+    "hop": 1
+   },
+   {
+    "src": "paper_970",
+    "dst": "paper_1358",
+    "weight": 0.2501,
+    "hop": 2
+   },
+   {
+    "src": "paper_1739",
+    "dst": "paper_1358",
+    "weight": 0.2499,
+    "hop": 2
+   },
+   {
+    "src": "paper_1735",
+    "dst": "paper_1358",
+    "weight": 0.2496,
+    "hop": 2
+   },
+   {
+    "src": "paper_2015",
+    "dst": "paper_88",
+    "weight": 0.2495,
+    "hop": 2
+   },
+   {
+    "src": "paper_174",
+    "dst": "paper_1358",
+    "weight": 0.2493,
+    "hop": 2
+   },
+   {
+    "src": "paper_357",
+    "dst": "paper_1358",
+    "weight": 0.2493,
+    "hop": 2
+   },
+   {
+    "src": "paper_687",
+    "dst": "paper_1358",
+    "weight": 0.2489,
+    "hop": 2
+   },
+   {
+    "src": "paper_1741",
+    "dst": "paper_1358",
+    "weight": 0.244,
+    "hop": 2
+   },
+   {
+    "src": "paper_489",
+    "dst": "paper_1358",
+    "weight": 0.2425,
+    "hop": 2
+   },
+   {
+    "src": "paper_2017",
+    "dst": "paper_88",
+    "weight": 0.2401,
+    "hop": 2
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1732": [],
+   "paper_88": [
+    "Case_Based"
+   ],
+   "paper_1527": [],
+   "paper_743": [],
+   "paper_815": [],
+   "paper_1741": [],
+   "paper_1677": [],
+   "paper_2014": [],
+   "paper_2013": [],
+   "paper_1309": [],
+   "paper_737": [],
+   "paper_1658": [],
+   "paper_2012": [],
+   "paper_415": [],
+   "paper_1898": [],
+   "paper_1847": [],
+   "paper_1288": [],
+   "paper_851": [],
+   "paper_1174": [],
+   "paper_755": [],
+   "paper_300": [],
+   "paper_1696": [],
+   "paper_696": [],
+   "paper_2178": [],
+   "paper_1358": [],
+   "paper_2394": [],
+   "paper_130": [
+    "Rule_Learning"
+   ],
+   "paper_2011": [],
+   "paper_379": [],
+   "paper_1516": [],
+   "paper_613": [],
+   "paper_1726": [],
+   "paper_1753": [],
+   "paper_2010": [],
+   "paper_1471": [],
+   "paper_1568": [],
+   "paper_902": [],
+   "paper_1562": [],
+   "paper_1384": [],
+   "paper_1763": [],
+   "paper_1209": [],
+   "paper_1149": [],
+   "paper_59": [
+    "Neural_Networks"
+   ],
+   "paper_1604": [],
+   "paper_53": [
+    "Neural_Networks"
+   ],
+   "paper_1727": [],
+   "paper_645": [],
+   "paper_1757": [],
+   "paper_626": [],
+   "paper_228": [],
+   "paper_1339": [],
+   "paper_341": [],
+   "paper_1749": [],
+   "paper_764": [],
+   "paper_1748": [],
+   "paper_1730": [],
+   "paper_162": [],
+   "paper_30": [
+    "Probabilistic_Methods"
+   ],
+   "paper_1762": [],
+   "paper_684": [],
+   "paper_337": [],
+   "paper_1723": [],
+   "paper_689": [],
+   "paper_1729": [],
+   "paper_170": [],
+   "paper_754": [],
+   "paper_1123": [],
+   "paper_1755": [],
+   "paper_686": [],
+   "paper_616": [],
+   "paper_173": [],
+   "paper_1734": [],
+   "paper_1709": [],
+   "paper_466": [],
+   "paper_1747": [],
+   "paper_1646": [],
+   "paper_501": [],
+   "paper_1758": [],
+   "paper_1494": [],
+   "paper_1712": [],
+   "paper_1711": [],
+   "paper_853": [],
+   "paper_1722": [],
+   "paper_1745": [],
+   "paper_1720": [],
+   "paper_1724": [],
+   "paper_841": [],
+   "paper_1752": [],
+   "paper_1738": [],
+   "paper_1717": [],
+   "paper_1480": [],
+   "paper_1281": [],
+   "paper_1599": [],
+   "paper_609": [],
+   "paper_796": [],
+   "paper_1546": [],
+   "paper_580": [],
+   "paper_346": [],
+   "paper_831": [],
+   "paper_929": [],
+   "paper_1760": [],
+   "paper_73": [
+    "Neural_Networks"
+   ],
+   "paper_244": [],
+   "paper_1716": [],
+   "paper_524": [],
+   "paper_823": [],
+   "paper_90": [
+    "Neural_Networks"
+   ],
+   "paper_1714": [],
+   "paper_1746": [],
+   "paper_155": [],
+   "paper_1394": [],
+   "paper_552": [],
+   "paper_1708": [],
+   "paper_76": [
+    "Rule_Learning"
+   ],
+   "paper_1492": [],
+   "paper_1733": [],
+   "paper_797": [],
+   "paper_498": [],
+   "paper_951": [],
+   "paper_708": [],
+   "paper_156": [],
+   "paper_1040": [],
+   "paper_1205": [],
+   "paper_333": [],
+   "paper_1041": [],
+   "paper_1765": [],
+   "paper_2597": [],
+   "paper_1103": [],
+   "paper_1229": [],
+   "paper_1740": [],
+   "paper_1715": [],
+   "paper_1189": [],
+   "paper_1744": [],
+   "paper_326": [],
+   "paper_999": [],
+   "paper_876": [],
+   "paper_1499": [],
+   "paper_1737": [],
+   "paper_68": [
+    "Neural_Networks"
+   ],
+   "paper_289": [],
+   "paper_1072": [],
+   "paper_1756": [],
+   "paper_819": [],
+   "paper_1719": [],
+   "paper_2016": [],
+   "paper_246": [],
+   "paper_1483": [],
+   "paper_1721": [],
+   "paper_1154": [],
+   "paper_1742": [],
+   "paper_1710": [],
+   "paper_34": [
+    "Neural_Networks"
+   ],
+   "paper_1444": [],
+   "paper_154": [],
+   "paper_978": [],
+   "paper_744": [],
+   "paper_1754": [],
+   "paper_1766": [],
+   "paper_1750": [],
+   "paper_1292": [],
+   "paper_1728": [],
+   "paper_758": [],
+   "paper_985": [],
+   "paper_101": [
+    "Neural_Networks"
+   ],
+   "paper_1284": [],
+   "paper_1736": [],
+   "paper_1764": [],
+   "paper_364": [],
+   "paper_1243": [],
+   "paper_1882": [],
+   "paper_1238": [],
+   "paper_1038": [],
+   "paper_1287": [],
+   "paper_1743": [],
+   "paper_1550": [],
+   "paper_1731": [],
+   "paper_1389": [],
+   "paper_1759": [],
+   "paper_1169": [],
+   "paper_1751": [],
+   "paper_1725": [],
+   "paper_1718": [],
+   "paper_1908": [],
+   "paper_882": [],
+   "paper_1145": [],
+   "paper_1620": [],
+   "paper_1305": [],
+   "paper_957": [],
+   "paper_72": [
+    "Neural_Networks"
+   ],
+   "paper_748": [],
+   "paper_111": [
+    "Neural_Networks"
+   ],
+   "paper_1761": [],
+   "paper_1070": [],
+   "paper_919": [],
+   "paper_873": [],
+   "paper_757": [],
+   "paper_1565": [],
+   "paper_970": [],
+   "paper_1739": [],
+   "paper_1735": [],
+   "paper_2015": [],
+   "paper_174": [],
+   "paper_357": [],
+   "paper_687": [],
+   "paper_489": [],
+   "paper_2017": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1130",
+    "shared": 3,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_2482",
+    "shared": 3,
+    "weight": 0.9569
+   },
+   {
+    "paper": "paper_1074",
+    "shared": 3,
+    "weight": 0.956
+   },
+   {
+    "paper": "paper_331",
+    "shared": 2,
+    "weight": 0.9509
+   },
+   {
+    "paper": "paper_39",
+    "shared": 1,
+    "weight": 0.9152
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2342",
+  "topic": "Reinforcement_Learning",
+  "score": 0.2736,
+  "rank": 21,
+  "true_topic": "Case_Based",
+  "split": "test",
+  "degree": 1,
+  "candidate_edges": 4,
+  "evidence": [
+   {
+    "src": "paper_2342",
+    "dst": "paper_1259",
+    "weight": 0.7788,
+    "hop": 1
+   },
+   {
+    "src": "paper_1259",
+    "dst": "paper_2342",
+    "weight": 0.7617,
+    "hop": 1
+   },
+   {
+    "src": "paper_356",
+    "dst": "paper_1259",
+    "weight": 0.2162,
+    "hop": 2
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1259": [],
+   "paper_356": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_897",
+    "shared": 2,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1840",
+    "shared": 5,
+    "weight": 0.8911
+   },
+   {
+    "paper": "paper_1435",
+    "shared": 3,
+    "weight": 0.8373
+   },
+   {
+    "paper": "paper_498",
+    "shared": 7,
+    "weight": 0.8196
+   },
+   {
+    "paper": "paper_1127",
+    "shared": 2,
+    "weight": 0.7065
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2299",
+  "topic": "Reinforcement_Learning",
+  "score": 0.3815,
+  "rank": 22,
+  "true_topic": "Reinforcement_Learning",
+  "split": "test",
+  "degree": 2,
+  "candidate_edges": 24,
+  "evidence": [
+   {
+    "src": "paper_2464",
+    "dst": "paper_1795",
+    "weight": 0.7645,
+    "hop": 2
+   },
+   {
+    "src": "paper_1794",
+    "dst": "paper_1795",
+    "weight": 0.7625,
+    "hop": 2
+   },
+   {
+    "src": "paper_798",
+    "dst": "paper_1795",
+    "weight": 0.7549,
+    "hop": 2
+   },
+   {
+    "src": "paper_828",
+    "dst": "paper_1795",
+    "weight": 0.7522,
+    "hop": 2
+   },
+   {
+    "src": "paper_2298",
+    "dst": "paper_2297",
+    "weight": 0.7293,
+    "hop": 2
+   },
+   {
+    "src": "paper_1795",
+    "dst": "paper_2299",
+    "weight": 0.7233,
+    "hop": 1
+   },
+   {
+    "src": "paper_2297",
+    "dst": "paper_2299",
+    "weight": 0.2959,
+    "hop": 1
+   },
+   {
+    "src": "paper_1796",
+    "dst": "paper_2297",
+    "weight": 0.2479,
+    "hop": 2
+   },
+   {
+    "src": "paper_2299",
+    "dst": "paper_2297",
+    "weight": 0.2457,
+    "hop": 1
+   },
+   {
+    "src": "paper_1796",
+    "dst": "paper_1795",
+    "weight": 0.2383,
+    "hop": 2
+   },
+   {
+    "src": "paper_2299",
+    "dst": "paper_1795",
+    "weight": 0.2346,
+    "hop": 1
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_2464": [],
+   "paper_1795": [],
+   "paper_1794": [],
+   "paper_798": [],
+   "paper_828": [],
+   "paper_2298": [],
+   "paper_2297": [],
+   "paper_1796": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1796",
+    "shared": 11,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_330",
+    "shared": 4,
+    "weight": 0.3848
+   },
+   {
+    "paper": "paper_1250",
+    "shared": 1,
+    "weight": 0.3539
+   },
+   {
+    "paper": "paper_662",
+    "shared": 1,
+    "weight": 0.3539
+   },
+   {
+    "paper": "paper_1453",
+    "shared": 3,
+    "weight": 0.3281
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2611",
+  "topic": "Case_Based",
+  "score": 0.3547,
+  "rank": 23,
+  "true_topic": "Probabilistic_Methods",
+  "split": "test",
+  "degree": 1,
+  "candidate_edges": 6,
+  "evidence": [
+   {
+    "src": "paper_2027",
+    "dst": "paper_1239",
+    "weight": 0.771,
+    "hop": 2
+   },
+   {
+    "src": "paper_743",
+    "dst": "paper_1239",
+    "weight": 0.7686,
+    "hop": 2
+   },
+   {
+    "src": "paper_2611",
+    "dst": "paper_1239",
+    "weight": 0.7614,
+    "hop": 1
+   },
+   {
+    "src": "paper_1239",
+    "dst": "paper_2611",
+    "weight": 0.7512,
+    "hop": 1
+   }
+  ],
+  "fidelity": 1.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_2027": [],
+   "paper_1239": [],
+   "paper_743": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_1701",
+    "shared": 3,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_577",
+    "shared": 2,
+    "weight": 0.9754
+   },
+   {
+    "paper": "paper_378",
+    "shared": 1,
+    "weight": 0.959
+   },
+   {
+    "paper": "paper_851",
+    "shared": 4,
+    "weight": 0.7761
+   },
+   {
+    "paper": "paper_1037",
+    "shared": 3,
+    "weight": 0.4733
+   }
+  ],
+  "vocabulary_candidates": 2708
+ },
+ {
+  "paper": "paper_2660",
+  "topic": "Reinforcement_Learning",
+  "score": 0.3876,
+  "rank": 24,
+  "true_topic": "Reinforcement_Learning",
+  "split": "test",
+  "degree": 1,
+  "candidate_edges": 2,
+  "evidence": [
+   {
+    "src": "paper_2660",
+    "dst": "paper_1673",
+    "weight": 0.7733,
+    "hop": 1
+   },
+   {
+    "src": "paper_1673",
+    "dst": "paper_2660",
+    "weight": 0.7599,
+    "hop": 1
+   }
+  ],
+  "fidelity": 0.0,
+  "threshold": 0.2,
+  "hyperparameters": {
+   "explainer": "GNNExplainer",
+   "explainer_epochs": 100,
+   "model": "GCN(hidden=16, epochs=200)",
+   "test_accuracy": 0.808,
+   "fidelity_metric": "fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)",
+   "fidelity_minus": 0.0
+  },
+  "neighbour_topics": {
+   "paper_1673": []
+  },
+  "known_topics": [],
+  "vocabulary": [
+   {
+    "paper": "paper_976",
+    "shared": 2,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_2032",
+    "shared": 2,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1548",
+    "shared": 2,
+    "weight": 1.0
+   },
+   {
+    "paper": "paper_1114",
+    "shared": 1,
+    "weight": 0.9435
+   },
+   {
+    "paper": "paper_623",
+    "shared": 1,
+    "weight": 0.9435
+   }
+  ],
+  "vocabulary_candidates": 2708
+ }
+]

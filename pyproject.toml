@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gnninspect"
+version = "0.1.0"
+description = "Turn a model's prediction and its explanation into a portable, queryable evidence package"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Bjoern Oest Hansen" }]
+keywords = ["graph", "cypher", "relate", "neo4j", "explainability", "gnn",
+            "link-prediction", "evidence", "provenance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# The package itself is data in, Cypher out: no model framework, no driver.
+# relate-db is what actually writes a store, and the literature step wants an
+# HTTP client, so both are extras rather than hard requirements.
+dependencies = []
+
+[project.optional-dependencies]
+store = ["relate-db>=1.7"]
+literature = ["requests>=2.28"]
+# What the Cora example needs. Deliberately not in `store`: nobody should
+# install torch to read an evidence package.
+demo = ["relate-db>=1.7", "torch>=2.2", "torch-geometric>=2.5", "scipy>=1.10"]
+
+[project.urls]
+Homepage = "https://github.com/bjoernoest/gnninspect"
+Issues = "https://github.com/bjoernoest/gnninspect/issues"
+
+[project.scripts]
+gnninspect-brief = "gnninspect.brief:main"
+gnninspect-browser = "gnninspect.browser:main"
+
+[tool.hatch.build.targets.wheel]
+# agent/ ships with the package: the query cookbook is importable, and
+# brief.py imports it.
+packages = ["gnninspect", "agent"]

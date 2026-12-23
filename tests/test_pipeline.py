@@ -11,8 +11,8 @@ from gnninspect.evidence import (
     hub_concentration, prediction_id, sanity_flags, select_predictions,
 )
 from gnninspect.package_relate import (
-    EvidenceWriter, _clean, add_evidence_source, method_slug, q, write_literature,
-    write_package,
+    BATCH_SIZE, EvidenceWriter, _clean, add_evidence_source, method_slug, q,
+    write_literature, write_package,
 )
 
 FAILURES = []
@@ -42,6 +42,35 @@ class FakeConn:
 
     def queries(self):
         return [q for q, _ in self.calls]
+
+    def rows(self, fragment):
+        """Every UNWIND row of the statements containing `fragment`.
+
+        Writes are batched, so one statement carries many rows; a test about
+        what was written wants the rows, not the call count.
+        """
+        return [row for q, params in self.calls if fragment in q
+                for row in params.get("rows", [])]
+
+    def statements(self, fragment):
+        return [q for q in self.queries() if fragment in q]
+
+
+class FakeTxConn(FakeConn):
+    """A connection that has transactions, to check they are used."""
+
+    def __init__(self):
+        super().__init__()
+        self.events = []
+
+    def begin(self):
+        self.events.append("begin")
+
+    def commit(self):
+        self.events.append("commit")
+
+    def rollback(self):
+        self.events.append("rollback")
 
 
 def ev(src, rel, dst, weight, src_label="Gene", dst_label="Gene"):
@@ -157,9 +186,9 @@ check("independent support is recognised",
       independent["support_is_circular"] is False
       and independent["independent_support_share"] == 1.0)
 
-check("term already on the gene is reported",
+check("a label already on the subject is reported",
       sanity_flags(make_prediction(), neighbour_terms={"ENSG001": {"GO:0006281"}})
-      ["term_already_on_gene"] is True)
+      ["object_already_on_subject"] is True)
 
 # --- identifier safety ----------------------------------------------------
 
@@ -183,20 +212,41 @@ conn = FakeConn()
 w = writer(conn)
 w.write_node("Gene", "ENSG001", {"symbol": "BRCA1"})
 w.write_node("Gene", "ENSG001", {"symbol": "BRCA1"})
-check("a node is written once", len([q_ for q_ in conn.queries() if "MERGE (n:" in q_]) == 1)
+check("a node is written once", len(conn.rows("MERGE (n:")) == 1)
 check("node properties travel as parameters",
-      conn.calls[0][1]["props"] == {"symbol": "BRCA1"}
-      and conn.calls[0][1]["key"] == "ENSG001")
+      conn.rows("MERGE (n:")[0] == {"key": "ENSG001", "props": {"symbol": "BRCA1"}})
 expect_raises("a label with no declared key is refused",
               lambda: writer(FakeConn()).write_node("Protein", "P1", {}), "no key property")
+
+# Batching is the point: many nodes of one label are one statement.
+conn = FakeConn()
+writer(conn).write_nodes("Gene", [(f"ENSG{i:03d}", {}) for i in range(50)])
+check("nodes of one label go in a single statement",
+      len(conn.statements("MERGE (n:")) == 1 and len(conn.rows("MERGE (n:")) == 50,
+      f"{len(conn.statements('MERGE (n:'))} statement(s)")
+check("the batched statement UNWINDs its rows",
+      conn.statements("MERGE (n:")[0].startswith("UNWIND $rows AS row"))
+
+conn = FakeConn()
+writer(conn).write_nodes("Gene", [("ENSG001", {}), ("ENSG001", {})])
+check("duplicate keys within one batch are written once",
+      len(conn.rows("MERGE (n:")) == 1)
+
+conn = FakeConn()
+w = writer(conn)
+w.write_nodes("Gene", [(f"G{i}", {}) for i in range(BATCH_SIZE + 10)])
+check("an oversized batch is split into chunks",
+      len(conn.statements("MERGE (n:")) == 2
+      and len(conn.rows("MERGE (n:")) == BATCH_SIZE + 10,
+      str(len(conn.statements("MERGE (n:"))))
 
 conn = FakeConn()
 w = writer(conn)
 e = ev("ENSG001", "INTERACTS_WITH", "ENSG002", 0.8)
 w.write_reified_edge(e)
 w.write_reified_edge(e)
-reified = [q_ for q_ in conn.queries() if "MERGE (x:Edge" in q_]
-check("a reified edge is written once", len(reified) == 1)
+reified = conn.statements("MERGE (x:Edge")
+check("a reified edge is written once", len(conn.rows("MERGE (x:Edge")) == 1)
 check("the reified edge joins its endpoints",
       "MERGE (x)-[:FROM]->(a)" in reified[0] and "MERGE (x)-[:TO]->(b)" in reified[0])
 
@@ -209,7 +259,7 @@ p = make_prediction([
 ])
 p.flags = {"hub_concentration": 0.4, "support_is_circular": True}
 w.write_prediction(p)
-pred_params = conn.calls[-1][1]
+pred_params = conn.rows("MERGE (pred:Prediction")[0]
 check("prediction id is content-derived", pred_params["id"] == p.id)
 check("prediction carries score, model and endpoints",
       pred_params["props"]["score"] == 0.91
@@ -222,11 +272,32 @@ check("flags are stored with a flag_ prefix",
 conn = FakeConn()
 w = writer(conn)
 w.write_explanation(p)
-ranks = [params["rank"] for q_, params in conn.calls if "MERGE (x)-[ev:EVIDENCE]" in q_]
-weights = [params["weight"] for q_, params in conn.calls if "MERGE (x)-[ev:EVIDENCE]" in q_]
+evidence_rows = conn.rows("MERGE (x)-[ev:EVIDENCE]")
+ranks = [row["rank"] for row in evidence_rows]
+weights = [row["weight"] for row in evidence_rows]
 check("evidence is ranked", ranks == [1, 2, 3], str(ranks))
 check("evidence is ordered by absolute weight", weights == [0.9, -0.5, 0.2], str(weights))
-explanation_props = conn.calls[0][1]["props"]
+check("the edges exist before the EVIDENCE links MATCH them",
+      next(i for i, s in enumerate(conn.queries()) if "MERGE (x:Edge" in s)
+      < next(i for i, s in enumerate(conn.queries()) if "[ev:EVIDENCE]" in s))
+
+# Ranking is per explanation, so batching two must not interleave them.
+conn = FakeConn()
+second = make_prediction([ev("ENSG009", "INTERACTS_WITH", "ENSG010", 0.4)],
+                         src_key="ENSG009")
+writer(conn).write_explanations([p, second])
+by_xid = {}
+for row in conn.rows("MERGE (x)-[ev:EVIDENCE]"):
+    by_xid.setdefault(row["xid"], []).append(row["rank"])
+check("each explanation ranks its own evidence from one",
+      sorted(by_xid.values()) == [[1], [1, 2, 3]], str(by_xid))
+check("explanations of several predictions share one statement",
+      len(conn.statements("MERGE (x:Explanation")) == 1)
+
+conn = FakeConn()
+w = writer(conn)
+w.write_explanation(p)
+explanation_props = conn.rows("MERGE (x:Explanation")[0]["props"]
 check("explanation records the denominator",
       explanation_props["candidate_edges"] == 100 and explanation_props["kept_edges"] == 3)
 check("explanation records sparsity", abs(explanation_props["sparsity"] - 0.97) < 1e-9)
@@ -252,7 +323,8 @@ class FakeAnnotation:
 conn = FakeConn()
 w = writer(conn)
 w.write_annotation(FakeAnnotation())
-q_, params = conn.calls[-1]
+q_ = conn.queries()[-1]
+params = conn.rows("MERGE (a:Annotation")[0]
 check("an annotation node carries its evidence code",
       params["props"]["evidence"] == "IDA"
       and params["props"]["evidence_class"] == "experimental")
@@ -270,11 +342,24 @@ check("a resolved derivation joins two annotations",
 conn = FakeConn()
 w = writer(conn)
 w.write_derivation("child_key", "family", "PANTHER:PTHR1")
-q_, params = conn.calls[-1]
+q_ = conn.queries()[-1]
+params = conn.rows("ProvenanceStub")[0]
 check("an unresolved derivation points at a visible stub",
       "MERGE (s:ProvenanceStub" in q_ and params["kind"] == "family")
 check("the stub records what kind of dead end it was",
       params["target"] == "PANTHER:PTHR1")
+
+# A mixed batch splits by kind: a resolved derivation and a dead end are
+# different statements, and the dead end must not become an absence.
+conn = FakeConn()
+writer(conn).write_derivations([
+    ("a", "annotation", "b"),
+    ("c", "family", "PANTHER:PTHR1"),
+    ("d", "unresolvable", "?"),
+])
+check("resolved and stub derivations are batched apart",
+      len(conn.rows("MERGE (a)-[:DERIVED_FROM]->(b)")) == 1
+      and len(conn.rows("ProvenanceStub")) == 2)
 
 # --- full package ---------------------------------------------------------
 
@@ -299,6 +384,40 @@ check("counts are reported",
       str(counts))
 check("the manifest records the snapshot",
       any("MERGE (m:PackageManifest" in s for s in qs))
+
+# One transaction per package: Relate commits each statement on its own
+# otherwise, which for a package of any size costs more than the writing.
+tx = FakeTxConn()
+write_package(tx, [make_prediction([ev("ENSG001", "INTERACTS_WITH", "ENSG002", 0.7)])],
+              node_labels=LABELS, rel_types=RELS, key_properties=KEYS)
+check("the package is written in one transaction", tx.events == ["begin", "commit"],
+      str(tx.events))
+first_write = next(i for i, (q_, _) in enumerate(tx.calls) if "MERGE (n:" in q_)
+check("constraints are declared before the transaction opens",
+      all("CREATE CONSTRAINT" in q_ for q_, _ in tx.calls[:first_write]))
+
+
+class FailingConn(FakeTxConn):
+    def execute(self, query, params=None):
+        super().execute(query, params)
+        if "MERGE (pred:Prediction" in " ".join(query.split()):
+            raise RuntimeError("store full")
+
+
+failing = FailingConn()
+try:
+    write_package(failing, [make_prediction()], node_labels=LABELS,
+                  rel_types=RELS, key_properties=KEYS)
+    check("a failed write propagates", False, "no error raised")
+except RuntimeError:
+    check("a failed write propagates", True)
+check("a failed package is rolled back, not half-committed",
+      failing.events == ["begin", "rollback"], str(failing.events))
+
+# A connection without transactions must still write.
+check("a driver with no transactions is not refused",
+      write_package(FakeConn(), [make_prediction()], node_labels=LABELS,
+                    rel_types=RELS, key_properties=KEYS)["predictions"] == 1)
 
 # Values must never be interpolated into query text.
 conn = FakeConn()
@@ -344,7 +463,7 @@ qs = conn.queries()
 check("a layer declares its constraints too",
       any("CREATE CONSTRAINT" in x for x in qs))
 check("a layer merges the prediction rather than duplicating it",
-      any("MERGE (pred:Prediction {id: $id})" in x for x in qs))
+      any("MERGE (pred:Prediction {id: row.id})" in x for x in qs))
 check("a layer records itself as its own manifest node",
       any("MERGE (m:PackageManifest {id: $id})" in x for x in qs))
 manifest_params = next(pr for q_, pr in conn.calls if "PackageManifest" in q_)[1]     if False else next(pr for q_, pr in conn.calls if "PackageManifest" in q_)
@@ -373,23 +492,19 @@ result = write_literature(
     conn, {f"{base.src_key}\x1f{base.dst_key}": FINDING}, [base],
 )
 qs = conn.queries()
-check("papers become their own nodes",
-      sum(1 for x in qs if "MERGE (p:Paper {reference: $reference})" in x) == 2)
+check("papers become their own nodes", len(conn.rows("MERGE (p:Paper")) == 2)
 check("a paper carries its bibliographic fields",
-      next(pr for q_, pr in conn.calls if "MERGE (p:Paper" in q_)["props"]["journal"]
-      == "Nature")
+      conn.rows("MERGE (p:Paper")[0]["props"]["journal"] == "Nature")
 check("the link is a candidate, not a confirmation",
       any("MERGE (pred)-[c:LITERATURE_CANDIDATE]->(paper)" in x for x in qs))
 check("the candidate edge carries the tier and rank",
-      next(pr for q_, pr in conn.calls if "LITERATURE_CANDIDATE" in q_)["tier"]
-      == "strong_candidates")
+      conn.rows("LITERATURE_CANDIDATE")[0]["tier"] == "strong_candidates"
+      and [r["rank"] for r in conn.rows("LITERATURE_CANDIDATE")] == [1, 2])
 check("the status lands on the prediction",
-      next(pr for q_, pr in conn.calls
-           if "SET pred += $props" in q_)["props"]["flag_literature_status"]
+      conn.rows("SET pred += row.props")[0]["props"]["flag_literature_status"]
       == "strong_candidates")
 check("the hit count and query are kept for audit",
-      next(pr for q_, pr in conn.calls
-           if "SET pred += $props" in q_)["props"]["flag_literature_hits"] == 7)
+      conn.rows("SET pred += row.props")[0]["props"]["flag_literature_hits"] == 7)
 check("counts are reported", result == {"source": "literature", "papers": 2,
                                         "candidate_edges": 2})
 
@@ -399,8 +514,7 @@ write_literature(conn, {f"{base.src_key}\x1f{base.dst_key}":
                         {"status": "nothing_found", "hit_count": 0, "papers": []}},
                  [base])
 check("an empty result still sets the status",
-      next(pr for q_, pr in conn.calls
-           if "SET pred += $props" in q_)["props"]["flag_literature_status"]
+      conn.rows("SET pred += row.props")[0]["props"]["flag_literature_status"]
       == "nothing_found")
 check("an empty result creates no papers",
       not any("MERGE (p:Paper" in x for x in conn.queries()))
@@ -408,7 +522,7 @@ check("an empty result creates no papers",
 conn = FakeConn()
 write_literature(conn, {}, [base])
 check("a prediction with no finding is skipped",
-      not any("SET pred += $props" in x for x in conn.queries()))
+      not any("SET pred += row.props" in x for x in conn.queries()))
 
 # --- property cleaning ------------------------------------------------------
 
