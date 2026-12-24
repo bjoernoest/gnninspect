@@ -129,6 +129,7 @@
     <span><span class="dot" style="background:var(--other)"></span>unlabelled</span>
     <span><span class="dot" style="background:none;border:2px solid #e0b870"></span>carries the most weight</span>
     <span>size = weight through the node, thickness = weight of the edge</span>
+    <span>gold = runs through the heaviest neighbour</span>
     <span>dashed = cited by the subject, not in the explanation</span>
   </div>
   <div class="panel" id="panel"></div>
@@ -241,6 +242,7 @@
       { selector: ".context-only", style: {
           "background-opacity": 0.35, "border-width": 1,
           "border-color": "#39414d" } },
+      { selector: ".via-hub", style: { "line-color": "#e0b350", opacity: 1 } },
       { selector: ".context", style: {
           width: 1, "line-color": "#39414d", "line-style": "dashed",
           "curve-style": "straight" } },
@@ -344,6 +346,7 @@
     evidence.forEach((e, i) => {
       if (e.source == null || e.target == null) return;
       const magnitude = Math.abs(e.weight) / biggest;
+      const viaHub = hub && (e.source === hub[0] || e.target === hub[0]);
       edges.push({ data: {
         id: `ev${i}`, source: id(e.source), target: id(e.target),
         width: 0.6 + magnitude * 3.4,
@@ -381,6 +384,18 @@
       bits.push(`<b>${(hubShare * 100).toFixed(0)}%</b> of the explanation's `
         + `weight runs through ${built.hub[0]}`);
     }
+    // The model has two layers, so an edge that does not touch the subject
+    // reaches it only through the neighbour it feeds. Saying how much of the
+    // evidence is of that kind is the difference between a picture that looks
+    // scattered and one that reads as a funnel.
+    const evidence = (c.explanations || []).flatMap((x) => x.evidence || []);
+    const far = evidence.filter((e) => e.hop === 2).length;
+    if (far && built.hub) {
+      bits.push(`${far} of its ${evidence.length} edges never touch the paper `
+        + `at all — they are two hops out, and the model has two layers, so `
+        + `they reach it only through a neighbour. Gold marks every edge `
+        + `through ${built.hub[0]}`);
+    }
     const carrying = Object.entries(built.known || {})
       .filter(([, label]) => label === c.object).length;
     const labelled = Object.keys(built.known || {}).length;
@@ -393,7 +408,7 @@
       bits.push(`the paper is actually ${held.replace(/_/g, " ")}`);
     }
     note.innerHTML = bits.length
-      ? bits.join(". ").replace(/^./, (ch) => ch.toUpperCase()) + "."
+      ? bits.map((b) => b.replace(/^[a-z]/, (ch) => ch.toUpperCase())).join(". ") + "."
       : "";
   }
 
