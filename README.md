@@ -18,9 +18,13 @@ pip install -e ".[store]"
 
 ## See it before you install it
 
-The [demo](web/) is a GCN on Cora with its predictions packaged: 24
-predictions, their evidence, and the checks. Open `web/index.html`, or run the
-example yourself:
+**[Open the demo](https://bjoernoest.dk/gnninspect/)** — no install. A GCN on
+Cora with its predictions packaged: 24 predictions, their evidence, and the
+checks that passed or failed on each. Pick a prediction on the left; the panel
+shows what its score rested on.
+
+The same page is in [`web/`](web), served from there by GitHub Pages. To
+rebuild it from the model:
 
 ```bash
 pip install -e ".[demo]"
@@ -115,7 +119,7 @@ stored. It cannot invent a score and have it pass.
 | `gnninspect/literature.py` | Europe PMC check: is this already reported? |
 | `gnninspect/gaf.py`, `provenance.py` | optional, gene-ontology specific |
 | `agent/` | read-only agent instructions, query cookbook, citation verifier |
-| `web/`, `js/evidence-viewer/` | the general viewer, and the gene-function one |
+| `web/`, `js/evidence-viewer/` | the general viewer ([live](https://bjoernoest.dk/gnninspect/)), and the gene-function one |
 | `examples/cora/` | the runnable example |
 | `examples/vantagego/` | the gene-function adapters ([docs](docs/GENE_FUNCTION.md)) |
 
