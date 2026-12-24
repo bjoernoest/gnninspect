@@ -101,9 +101,34 @@ RETURN e.key AS edge_key, e.rel_type AS rel_type,
                 a.topic) AS source,
        coalesce(b.name, b.paper_id, b.ensembl_id, b.accession, b.go_id,
                 b.topic) AS target,
-       ev.weight AS weight, ev.rank AS rank
+       ev.weight AS weight, ev.rank AS rank, ev.hop AS hop
 ORDER BY ev.rank
 LIMIT $limit
+"""
+
+# What the snapshot already recorded about the papers an explanation names.
+# Only the training split carries a topic, so this is what a reader is allowed
+# to check the prediction against -- and seeing which neighbours already carry
+# the predicted label is how guilt by association becomes visible rather than
+# inferred.
+# The subject's own relationships. An explanation's top edges often do not
+# touch the subject at all -- the mask lives in the 2-hop neighbourhood -- so
+# without these the subject floats unconnected in any drawing of it, which
+# hides the thing worth seeing: how far from the subject its evidence sits.
+NEIGHBOURHOOD = """
+MATCH (s)-[r]-(n)
+WHERE coalesce(s.paper_id, s.ensembl_id, s.accession) = $key
+  AND coalesce(n.paper_id, n.ensembl_id, n.accession) IS NOT NULL
+RETURN DISTINCT coalesce(n.paper_id, n.ensembl_id, n.accession) AS other,
+       type(r) AS rel_type
+LIMIT 80
+"""
+
+NODE_FACTS = """
+MATCH (n)-[:HAS_TOPIC]->(t)
+WHERE coalesce(n.paper_id, n.ensembl_id, n.accession) IN $keys
+RETURN coalesce(n.paper_id, n.ensembl_id, n.accession) AS key,
+       coalesce(t.topic, t.go_id, t.name) AS label
 """
 
 LAYER_PAPERS = """
@@ -165,6 +190,7 @@ def case_from(conn, node: Any, evidence_limit: int = 40) -> dict:
     papers = [dict(r) for r in conn.execute(LAYER_PAPERS, {"id": pid})]
 
     explanations = []
+    endpoints: set[str] = set()
     for row in conn.execute(EXPLANATIONS, {"id": pid}):
         explanation = dict(row)
         explanation["evidence"] = [
@@ -172,7 +198,31 @@ def case_from(conn, node: Any, evidence_limit: int = 40) -> dict:
                 EXPLANATION_EVIDENCE, {"id": explanation["id"], "limit": evidence_limit}
             )
         ]
+        for edge in explanation["evidence"]:
+            endpoints.update(
+                str(k) for k in (edge.get("source"), edge.get("target")) if k
+            )
         explanations.append(explanation)
+
+    try:
+        neighbours = [dict(r) for r in conn.execute(
+            NEIGHBOURHOOD, {"key": props.get("src_key", "")})]
+    except Exception:
+        neighbours = []
+    endpoints.update(str(n["other"]) for n in neighbours if n.get("other"))
+
+    # Labels the snapshot already holds for those papers, so the page can draw
+    # which of them carry the predicted one.
+    known: dict[str, str] = {}
+    if endpoints:
+        try:
+            known = {str(dict(r)["key"]): dict(r)["label"]
+                     for r in conn.execute(NODE_FACTS, {"keys": sorted(endpoints)})
+                     if dict(r).get("label")}
+        except Exception:
+            # A package with no label relationship at all: nothing to draw, and
+            # not a reason to fail the export.
+            known = {}
 
     layers = []
     if flags.get("flag_literature_status") or papers:
@@ -206,6 +256,8 @@ def case_from(conn, node: Any, evidence_limit: int = 40) -> dict:
                    if _is_scalar(v)],
         "flags": flags,
         "explanations": explanations,
+        "known_labels": known,
+        "neighbours": neighbours,
         "layers": layers,
         "extra": {k: v for k, v in props.items()
                   if k not in _SKIP and not k.startswith("flag_")},
