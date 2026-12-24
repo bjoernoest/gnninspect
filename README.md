@@ -2,6 +2,9 @@
 
 **A prediction is only useful if someone can check it.**
 
+<img src="docs/images/header.svg" alt="gnninspect: the explanation concentrates 65% of its weight on one neighbour, yet removing every edge it names leaves the prediction unchanged" width="860">
+
+
 Your model says gene X does Y, with score 0.94. A reader has the number and a
 picture. They cannot ask what the score rested on, whether the support was
 independent of what the model trained on, whether one popular node carried all
