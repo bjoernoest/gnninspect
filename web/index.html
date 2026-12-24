@@ -84,6 +84,19 @@
               text-transform: uppercase; letter-spacing: .06em; color: var(--ink-dim); }
   .panel .note { margin: 0 0 10px; font-size: 12px; color: var(--ink-dim); }
   .method { margin-bottom: 16px; }
+  .holds { border: 1px solid var(--line); border-radius: 8px;
+           padding: 12px 14px; margin: 14px 0 4px; background: #15181d; }
+  .holds h4 { margin: 0 0 9px; font-size: 12px; letter-spacing: .06em;
+              text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  .test { display: flex; gap: 9px; align-items: baseline; margin: 5px 0;
+          font-size: 13.5px; line-height: 1.45; }
+  .test .mark { font-size: 12px; width: 13px; flex: none; }
+  .test.yes .mark { color: var(--pos); }
+  .test.no .mark { color: var(--neg); }
+  .test.neutral .mark { color: var(--dim); }
+  .verdict { margin: 10px 0 0; padding-top: 9px; font-size: 13.5px;
+             line-height: 1.5; color: #c6ccd4;
+             border-top: 1px solid var(--line); }
   .method h4 { margin: 0 0 3px; font-size: 13px; font-weight: 600;
                display: flex; align-items: baseline; gap: 8px; }
   .method .quality { font-family: var(--mono); font-size: 11.5px; color: var(--ink-dim);
@@ -186,6 +199,11 @@
       (c) => flagOf(c, "flag_support_is_circular") === true],
     ["wrong", "disagrees with the held-out label",
       (c) => flagOf(c, "flag_matches_held_out_topic") === false],
+    // The one the other three cannot see: the model does not depend on the
+    // edges the explanation names.
+    ["unneeded", "model does not need the evidence",
+      (c) => (c.explanations || []).some(
+        (x) => x.fidelity != null && x.fidelity === 0)],
   ].filter(([, , test]) => cases.some(test));
 
   const active = {};
@@ -471,6 +489,67 @@
     return bits.join(" · ");
   }
 
+  function holdsUp(c, x) {
+    if (x.fidelity == null && x.fidelity_minus == null) return "";
+    const hub = c.flags && c.flags.flag_hub_concentration;
+    const needed = x.fidelity != null && x.fidelity > 0;
+    const enough = x.fidelity_minus != null && x.fidelity_minus === 0;
+
+    const tests = [];
+    if (hub != null) {
+      tests.push({
+        on: null,
+        head: `The mask points somewhere: ${(hub * 100).toFixed(0)}% of its weight`,
+        body: `runs through one neighbour, over ${x.kept_edges} of `
+          + `${x.candidate_edges} candidate edges.`,
+      });
+    }
+    if (x.fidelity_minus != null) {
+      tests.push({
+        on: enough,
+        head: enough ? "Enough on their own" : "Not enough on their own",
+        body: enough
+          ? `keeping only these edges reproduces the prediction (fid− `
+            + `${x.fidelity_minus.toFixed(2)}).`
+          : `the prediction changes when only these edges are kept (fid− `
+            + `${x.fidelity_minus.toFixed(2)}).`,
+      });
+    }
+    if (x.fidelity != null) {
+      tests.push({
+        on: needed,
+        head: needed ? "Needed" : "Not needed",
+        body: needed
+          ? `removing them changes the prediction (fid+ ${x.fidelity.toFixed(2)}).`
+          : `removing every one of them leaves the prediction unchanged `
+            + `(fid+ ${x.fidelity.toFixed(2)}).`,
+      });
+    }
+
+    let verdict = "";
+    if (enough && !needed) {
+      verdict = "So these edges are one sufficient story among several, not "
+        + "the reason. A picture of them explains the model's output without "
+        + "locating what the output depends on — the concentration above "
+        + "says nothing about cause.";
+    } else if (enough && needed) {
+      verdict = "So the model both can and does run on these edges. That is "
+        + "the strongest this evidence gets; it still does not make the "
+        + "prediction correct.";
+    }
+
+    const rows = tests.map((t) => `<div class="test ${
+      t.on === null ? "neutral" : t.on ? "yes" : "no"}">
+        <span class="mark">${t.on === null ? "●" : t.on ? "✓" : "✗"}</span>
+        <span><b>${t.head}</b> — ${t.body}</span>
+      </div>`).join("");
+    return `<div class="holds">
+        <h4>Does the explanation hold up?</h4>
+        ${rows}
+        ${verdict ? `<p class="verdict">${verdict}</p>` : ""}
+      </div>`;
+  }
+
   function methodBlock(x) {
     const evidence = x.evidence || [];
     const biggest = Math.max(1e-9, ...evidence.map((e) => Math.abs(e.weight)));
@@ -549,6 +628,9 @@
        <p class="note">Weights order the evidence; they do not measure
          causation. A prediction here is a hypothesis.${
          shares ? ` Mask weight by relationship type: ${shares}.` : ""}</p>`
+      + (c.explanations || [])
+          .filter((x) => x.fidelity != null || x.fidelity_minus != null)
+          .map((x) => holdsUp(c, x)).join("")
       + (c.explanations || []).map(methodBlock).join("")
       + (c.layers || []).map(layerBlock).join("");
     refit();

@@ -21,7 +21,15 @@ pip install -e ".[store]"
 **[Open the demo](https://bjoernoest.dk/gnninspect/)** — no install. A GCN on
 Cora with its predictions packaged: 24 predictions, their evidence, and the
 checks that passed or failed on each. Pick a prediction on the left; the panel
-shows what its score rested on.
+draws its citation neighbourhood and shows what the score rested on.
+
+Worth the click: in **11 of the 24**, keeping only the edges the explainer
+selected reproduces the prediction (fid− 0.00) *and* deleting every one of them
+leaves it unchanged (fid+ 0.00). The explanation is a sufficient story, not the
+reason. `paper_2078` is the clearest: 65% of the mask's weight funnels through
+one neighbour, 39 of its 45 edges never touch the paper at all, the score is
+0.95 — and the paper is actually Probabilistic Methods. A page that showed only
+the attribution would have made that prediction look well supported.
 
 The same page is in [`web/`](web), served from there by GitHub Pages. To
 rebuild it from the model:

@@ -109,6 +109,7 @@
      "candidate_edges": 148,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1157|CITES|paper_2240",
@@ -683,6 +684,7 @@
      "candidate_edges": 34,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1325|CITES|paper_2247",
@@ -1034,6 +1036,7 @@
      "candidate_edges": 120,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1592|CITES|paper_1914",
@@ -1576,6 +1579,7 @@
      "candidate_edges": 8,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1358|CITES|paper_1516",
@@ -1804,6 +1808,7 @@
      "candidate_edges": 450,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1779|CITES|paper_306",
@@ -2355,6 +2360,7 @@
      "candidate_edges": 30,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1701|CITES|paper_729",
@@ -2721,6 +2727,7 @@
      "candidate_edges": 18,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_2554|CITES|paper_2689",
@@ -2985,6 +2992,7 @@
      "candidate_edges": 60,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_525|CITES|paper_456",
@@ -3447,6 +3455,7 @@
      "candidate_edges": 128,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1732|CITES|paper_88",
@@ -3974,6 +3983,7 @@
      "candidate_edges": 22,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1973|CITES|paper_490",
@@ -4265,6 +4275,7 @@
      "candidate_edges": 10,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1358|CITES|paper_1741",
@@ -4482,6 +4493,7 @@
      "candidate_edges": 188,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_2301|CITES|paper_733",
@@ -5023,6 +5035,7 @@
      "candidate_edges": 62,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1623|CITES|paper_102",
@@ -5465,6 +5478,7 @@
      "candidate_edges": 172,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1909|CITES|paper_1171",
@@ -6015,6 +6029,7 @@
      "candidate_edges": 100,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1619|CITES|paper_1441",
@@ -6565,6 +6580,7 @@
      "candidate_edges": 184,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_335|CITES|paper_1986",
@@ -7102,6 +7118,7 @@
      "candidate_edges": 154,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_306|CITES|paper_2045",
@@ -7649,6 +7666,7 @@
      "candidate_edges": 444,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1797|CITES|paper_1336",
@@ -8197,6 +8215,7 @@
      "candidate_edges": 2,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_2660|CITES|paper_1673",
@@ -8385,6 +8404,7 @@
      "candidate_edges": 24,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_2464|CITES|paper_1795",
@@ -8658,6 +8678,7 @@
      "candidate_edges": 4,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_432|CITES|paper_1442",
@@ -8855,6 +8876,7 @@
      "candidate_edges": 6,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_2027|CITES|paper_1239",
@@ -9061,6 +9083,7 @@
      "candidate_edges": 792,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_1732|CITES|paper_88",
@@ -9606,6 +9629,7 @@
      "candidate_edges": 4,
      "threshold": 0.2,
      "hyperparameters": "{\"explainer\": \"GNNExplainer\", \"explainer_epochs\": 100, \"fidelity_metric\": \"fid+ at the kept-edge threshold (torch_geometric.explain.metric.fidelity)\", \"fidelity_minus\": 0.0, \"model\": \"GCN(hidden=16, epochs=200)\", \"test_accuracy\": 0.808}",
+     "fidelity_minus": 0.0,
      "evidence": [
       {
        "edge_key": "paper_2342|CITES|paper_1259",

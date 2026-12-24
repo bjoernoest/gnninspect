@@ -193,6 +193,16 @@ def case_from(conn, node: Any, evidence_limit: int = 40) -> dict:
     endpoints: set[str] = set()
     for row in conn.execute(EXPLANATIONS, {"id": pid}):
         explanation = dict(row)
+        # fid- is recorded inside the hyperparameters blob. It answers a
+        # different question from fid+ -- whether the kept edges are enough on
+        # their own, rather than whether they are needed -- and a reader cannot
+        # judge an explanation without both, so lift it out.
+        try:
+            hyper = json.loads(explanation.get("hyperparameters") or "{}")
+        except (TypeError, ValueError):
+            hyper = {}
+        if isinstance(hyper, dict) and "fidelity_minus" in hyper:
+            explanation["fidelity_minus"] = hyper["fidelity_minus"]
         explanation["evidence"] = [
             dict(r) for r in conn.execute(
                 EXPLANATION_EVIDENCE, {"id": explanation["id"], "limit": evidence_limit}
