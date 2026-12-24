@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gnninspect — evidence for a model's predictions</title>
 <meta name="claude:search" content="An evidence viewer for machine-learning predictions: a list of predictions on the left, and for each one the subgraph its explanation rests on, the checks that passed or failed, and how much of the candidate evidence was kept. The demo data is a graph neural network predicting the topic of a Cora paper. Also called an explanation browser or a model-evidence inspector.">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+<!-- Cytoscape 3.35.1, MIT (vendor/cytoscape.LICENSE). Vendored rather than
+     loaded from a CDN so the page works offline and from a clone. -->
+<script src="vendor/cytoscape.min.js"></script>
 <style>
   :root {
     --bg: #0e1013; --panel: #161a20; --panel-2: #1d222a; --line: #262c36;
@@ -33,6 +35,15 @@
     border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer;
   }
   .filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--subject); }
+  #overview { padding: 10px 12px 12px; border-bottom: 1px solid var(--line); }
+  #overview h2 { margin: 0 0 6px; font-size: 11px; font-weight: 600;
+                 text-transform: uppercase; letter-spacing: .06em;
+                 color: var(--ink-dim); }
+  #overview svg { display: block; width: 100%; height: auto; }
+  #overview circle { cursor: pointer; }
+  #overview .axis { fill: var(--ink-dim); font-size: 8.5px;
+                    font-family: var(--mono); }
+  #overview .frame { stroke: var(--line); fill: none; }
   ol { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; min-height: 0; }
   ol li { border-bottom: 1px solid var(--line); }
   ol button { width: 100%; text-align: left; background: none; border: 0;
@@ -48,7 +59,8 @@
   .pips { display: flex; gap: 4px; }
   .pip { width: 7px; height: 7px; border-radius: 50%; background: var(--other); }
   .pip.warn { background: var(--neg); } .pip.good { background: var(--pos); }
-  main { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; min-height: 0; }
+  main { display: grid; grid-template-rows: auto minmax(260px, 1fr) auto auto;
+         min-width: 0; min-height: 0; }
   .head { padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
   .head h2 { margin: 0 0 7px; font-size: 16px; font-weight: 600; font-family: var(--mono); }
   .flags { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -59,16 +71,32 @@
   .flag b { font-weight: 600; color: inherit; }
   #cy { width: 100%; height: 100%; min-height: 0; }
   #cy .nograph { padding: 24px 20px; color: var(--ink-dim); font-size: 12.5px; }
+  .reading { margin: 0; padding: 8px 20px 0; font-size: 12.5px;
+             color: var(--ink); }
+  .reading b { color: #e0b870; font-weight: 600; }
   .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--ink-dim);
             padding: 0 20px 10px; flex-wrap: wrap; }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
          margin-right: 5px; vertical-align: 1px; }
   .panel { border-top: 1px solid var(--line); padding: 12px 20px 18px;
-           max-height: 42vh; overflow-y: auto; }
+           max-height: 38vh; overflow-y: auto; }
   .panel h3 { margin: 0 0 2px; font-size: 12px; font-weight: 600;
               text-transform: uppercase; letter-spacing: .06em; color: var(--ink-dim); }
   .panel .note { margin: 0 0 10px; font-size: 12px; color: var(--ink-dim); }
   .method { margin-bottom: 16px; }
+  .holds { border: 1px solid var(--line); border-radius: 8px;
+           padding: 12px 14px; margin: 14px 0 4px; background: #15181d; }
+  .holds h4 { margin: 0 0 9px; font-size: 12px; letter-spacing: .06em;
+              text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  .test { display: flex; gap: 9px; align-items: baseline; margin: 5px 0;
+          font-size: 13.5px; line-height: 1.45; }
+  .test .mark { font-size: 12px; width: 13px; flex: none; }
+  .test.yes .mark { color: var(--pos); }
+  .test.no .mark { color: var(--neg); }
+  .test.neutral .mark { color: var(--dim); }
+  .verdict { margin: 10px 0 0; padding-top: 9px; font-size: 13.5px;
+             line-height: 1.5; color: #c6ccd4;
+             border-top: 1px solid var(--line); }
   .method h4 { margin: 0 0 3px; font-size: 13px; font-weight: 600;
                display: flex; align-items: baseline; gap: 8px; }
   .method .quality { font-family: var(--mono); font-size: 11.5px; color: var(--ink-dim);
@@ -96,6 +124,7 @@
     <div class="meta" id="source">loading…</div>
   </header>
   <div class="filters" id="filters"></div>
+  <div id="overview"></div>
   <ol id="cases"></ol>
 </aside>
 
@@ -105,13 +134,16 @@
     <div class="flags" id="flags"></div>
   </div>
   <div id="cy"></div>
+  <p class="reading" id="reading"></p>
   <div class="legend">
     <span><span class="dot" style="background:var(--subject)"></span>subject</span>
-    <span><span class="dot" style="background:var(--object)"></span>predicted label</span>
-    <span><span class="dot" style="background:var(--other)"></span>neighbour</span>
-    <span><span class="dot" style="background:var(--pos)"></span>raises the score</span>
-    <span><span class="dot" style="background:var(--neg)"></span>lowers it</span>
-    <span>thickness = weight in the mask</span>
+    <span><span class="dot" style="background:var(--object)"></span>predicted label, and neighbours already carrying it</span>
+    <span><span class="dot" style="background:#4a5563;border:1px solid #6f7a88"></span>labelled, with something else</span>
+    <span><span class="dot" style="background:var(--other)"></span>unlabelled</span>
+    <span><span class="dot" style="background:none;border:2px solid #e0b870"></span>carries the most weight</span>
+    <span>size = weight through the node, thickness = weight of the edge</span>
+    <span>gold = runs through the heaviest neighbour</span>
+    <span>dashed = cited by the subject, not in the explanation</span>
   </div>
   <div class="panel" id="panel"></div>
 </main>
@@ -167,6 +199,11 @@
       (c) => flagOf(c, "flag_support_is_circular") === true],
     ["wrong", "disagrees with the held-out label",
       (c) => flagOf(c, "flag_matches_held_out_topic") === false],
+    // The one the other three cannot see: the model does not depend on the
+    // edges the explanation names.
+    ["unneeded", "model does not need the evidence",
+      (c) => (c.explanations || []).some(
+        (x) => x.fidelity != null && x.fidelity === 0)],
   ].filter(([, , test]) => cases.some(test));
 
   const active = {};
@@ -200,14 +237,36 @@
           "text-outline-width": 2, "text-outline-color": "#0e1013",
           width: 30, height: 30, "background-color": "#6f7a88" } },
       { selector: ".subject", style: {
-          "background-color": "#4fb3a5", width: 56, height: 56,
-          "font-size": 12, shape: "round-rectangle" } },
+          "background-color": "#4fb3a5", width: 34, height: 34,
+          "font-size": 11, shape: "round-rectangle",
+          "text-valign": "top", "text-margin-y": -4, color: "#7fd3c6" } },
       { selector: ".object", style: {
-          "background-color": "#d9925f", width: 52, height: 52,
-          shape: "round-rectangle" } },
-      { selector: ".neighbour", style: {
-          "text-valign": "bottom", "text-margin-y": 3, "font-size": 10,
-          color: "#8c96a3" } },
+          "background-color": "#d9925f", width: 34, height: 34,
+          shape: "round-rectangle", "font-size": 11,
+          "text-valign": "top", "text-margin-y": -4, color: "#e8b088",
+          "text-wrap": "wrap", "text-max-width": 110 } },
+      { selector: ".paper", style: {
+          "text-valign": "bottom", "text-margin-y": 4, "font-size": 9.5,
+          color: "#8c96a3",
+          width: "mapData(weight, 0, 1, 10, 34)",
+          height: "mapData(weight, 0, 1, 10, 34)" } },
+      // A neighbour that already carries the predicted label.
+      { selector: ".carries", style: { "background-color": "#d9925f" } },
+      // Labelled in the training split, but with something else.
+      { selector: ".labelled", style: { "background-color": "#4a5563",
+          "border-width": 1.5, "border-color": "#6f7a88" } },
+      { selector: ".ring1", style: { "font-size": 10.5, color: "#aab3bf" } },
+      // Cited by the subject but absent from the explanation.
+      { selector: ".context-only", style: {
+          "background-opacity": 0.35, "border-width": 1,
+          "border-color": "#39414d" } },
+      { selector: ".via-hub", style: { "line-color": "#e0b350", opacity: 1 } },
+      { selector: ".context", style: {
+          width: 1, "line-color": "#39414d", "line-style": "dashed",
+          "curve-style": "straight" } },
+      { selector: ".hub", style: {
+          "border-width": 2.5, "border-color": "#e0b870", "font-size": 11,
+          color: "#e0b870", "text-valign": "bottom" } },
       { selector: "edge", style: {
           width: "data(width)", "line-color": "data(colour)",
           "curve-style": "bezier", "target-arrow-shape": "none" } },
@@ -219,44 +278,199 @@
     ],
   });
 
+  // The explanation is a set of edges in the subject's 2-hop neighbourhood,
+  // and most of them do not touch the subject. Drawn flat that reads as noise,
+  // which is the honest shape of the data but not a readable picture. So:
+  // the subject sits in the middle, its own neighbours on the first ring, and
+  // whatever those neighbours cite on the outer one, with each node sized by
+  // how much of the mask's weight passes through it.
   function graphFor(c) {
+    const primary = (c.explanations || [])[0];
+    const evidence = (primary ? primary.evidence : []) || [];
+    const known = c.known_labels || {};
+
+    // Weight through each paper, which is what hub concentration measures.
+    const through = new Map();
+    for (const e of evidence) {
+      for (const key of [e.source, e.target]) {
+        if (key == null) continue;
+        through.set(key, (through.get(key) || 0) + Math.abs(e.weight));
+      }
+    }
+    const hub = [...through.entries()]
+      .filter(([key]) => key !== c.subject)
+      .sort((a, b) => b[1] - a[1])[0];
+    const heaviest = Math.max(1e-9, ...through.values());
+
+    // Ring 1 is what the subject itself cites, from the snapshot -- not from
+    // the explanation, which often names nothing the subject touches.
+    const firstRing = new Set(
+      (c.neighbours || []).map((n) => n.other).filter((k) => k && k !== c.subject)
+    );
+
+    const id = (key) => (key === c.subject ? "subject" : `n_${key}`);
     const nodes = [
-      { data: { id: "subject", label: c.subject }, classes: "subject" },
-      { data: { id: "object", label: c.object }, classes: "object" },
+      { data: { id: "subject", label: c.subject, weight: 1 }, classes: "subject" },
+      { data: { id: "object", label: c.object.replace(/_/g, " "), weight: 1 },
+        classes: "object" },
     ];
     const edges = [{
       data: { id: "pred", source: "subject", target: "object",
               label: c.score == null ? "" : `${(c.score * 100).toFixed(0)}%`,
-              width: 3, colour: "#d9925f" },
+              width: 3 },
       classes: "predicts",
     }];
 
     const seen = new Set(["subject", "object"]);
-    const id = (key) => (key === c.subject ? "subject"
-      : key === c.object ? "object" : `n_${key}`);
-
-    // The model's own explanation drives the picture; a second method's
-    // evidence is listed in the panel rather than drawn over it.
-    const primary = (c.explanations || [])[0];
-    const evidence = (primary ? primary.evidence : []) || [];
-    const biggest = Math.max(1e-9, ...evidence.map((e) => Math.abs(e.weight)));
-
-    evidence.slice(0, 24).forEach((e, i) => {
-      [e.source, e.target].forEach((key) => {
-        if (key == null) return;
-        const nid = id(key);
-        if (seen.has(nid)) return;
-        seen.add(nid);
-        nodes.push({ data: { id: nid, label: String(key) }, classes: "neighbour" });
+    const named = new Set([...through.keys(), ...firstRing]);
+    for (const key of named) {
+      const weight = through.get(key) || 0;
+      if (key === c.subject) continue;
+      const nid = id(key);
+      if (seen.has(nid)) continue;
+      seen.add(nid);
+      const label = known[key];
+      const classes = ["paper"];
+      if (firstRing.has(key)) classes.push("ring1");
+      if (hub && key === hub[0]) classes.push("hub");
+      // A neighbour that already carries the predicted label is the guilt-by-
+      // association signal: worth seeing, not just counting.
+      if (label && label === c.object) classes.push("carries");
+      else if (label) classes.push("labelled");
+      if (!through.has(key)) classes.push("context-only");
+      nodes.push({
+        data: {
+          id: nid,
+          label: firstRing.has(key) || (hub && key === hub[0])
+            ? String(key).replace(/^paper_/, "")
+            : "",
+          title: label ? `${key} — ${label.replace(/_/g, " ")}` : key,
+          weight: 0.25 + 0.75 * (weight / heaviest),
+        },
+        classes: classes.join(" "),
       });
+    }
+
+    // The subject's own citations first, underneath the weighted ones.
+    (c.neighbours || []).forEach((n, i) => {
+      if (!n.other || n.other === c.subject) return;
+      edges.push({
+        data: { id: `ctx${i}`, source: "subject", target: id(n.other), width: 1 },
+        classes: "context",
+      });
+    });
+
+    const biggest = Math.max(1e-9, ...evidence.map((e) => Math.abs(e.weight)));
+    evidence.forEach((e, i) => {
+      if (e.source == null || e.target == null) return;
       const magnitude = Math.abs(e.weight) / biggest;
+      const viaHub = hub && (e.source === hub[0] || e.target === hub[0]);
       edges.push({ data: {
         id: `ev${i}`, source: id(e.source), target: id(e.target),
-        width: 1 + magnitude * 4,
-        colour: e.weight >= 0 ? "#34604d" : "#5c3a3a",
+        width: 0.6 + magnitude * 3.4,
+        colour: e.weight >= 0 ? "#3f7a63" : "#7a4747",
       } });
     });
-    return { nodes, edges };
+
+    return { elements: { nodes, edges }, hub, firstRing, known };
+  }
+
+  // Re-fit once the layout below has taken its height, and on resize. Without
+  // this the graph keeps the size it had before the panel was filled and the
+  // outer nodes sit outside the visible area.
+  function refit() {
+    if (!cy) return;
+    requestAnimationFrame(() => {
+      cy.resize();
+      cy.fit(undefined, 26);
+    });
+  }
+
+  if (cy && window.ResizeObserver) {
+    new ResizeObserver(() => refit()).observe(document.getElementById("cy"));
+  }
+
+  // A sentence of reading under the picture. The graph shows the shape; this
+  // says what the shape means, because "most of the weight runs through one
+  // neighbour" is the finding and a reader should not have to infer it.
+  function graphNote(c, built) {
+    const note = document.getElementById("reading");
+    if (!note) return;
+    const bits = [];
+    const hubShare = c.flags && c.flags.flag_hub_concentration;
+    if (built.hub && typeof hubShare === "number") {
+      bits.push(`<b>${(hubShare * 100).toFixed(0)}%</b> of the explanation's `
+        + `weight runs through ${built.hub[0]}`);
+    }
+    // The model has two layers, so an edge that does not touch the subject
+    // reaches it only through the neighbour it feeds. Saying how much of the
+    // evidence is of that kind is the difference between a picture that looks
+    // scattered and one that reads as a funnel.
+    const evidence = (c.explanations || []).flatMap((x) => x.evidence || []);
+    const far = evidence.filter((e) => e.hop === 2).length;
+    if (far && built.hub) {
+      bits.push(`${far} of its ${evidence.length} edges never touch the paper `
+        + `at all — they are two hops out, and the model has two layers, so `
+        + `they reach it only through a neighbour. Gold marks every edge `
+        + `through ${built.hub[0]}`);
+    }
+    const carrying = Object.entries(built.known || {})
+      .filter(([, label]) => label === c.object).length;
+    const labelled = Object.keys(built.known || {}).length;
+    if (labelled) {
+      bits.push(`${carrying} of the ${labelled} neighbours with a known topic `
+        + `already carry ${c.object.replace(/_/g, " ")}`);
+    }
+    const held = c.flags && c.flags.flag_held_out_topic;
+    if (held && c.flags.flag_matches_held_out_topic === false) {
+      bits.push(`the paper is actually ${held.replace(/_/g, " ")}`);
+    }
+    note.innerHTML = bits.length
+      ? bits.map((b) => b.replace(/^[a-z]/, (ch) => ch.toUpperCase())).join(". ") + "."
+      : "";
+  }
+
+  // ---- overview: every prediction at once -------------------------------
+  // The point of the list is one case at a time; this is the shape of all of
+  // them, so a reader can see that the confident ones are not the safe ones.
+  function renderOverview(cases, onPick) {
+    const host = document.getElementById("overview");
+    if (!host) return;
+    const W = 300, H = 132, L = 26, R = 8, T = 8, B = 20;
+    const x = (v) => L + v * (W - L - R);
+    const y = (v) => T + (1 - v) * (H - T - B);
+    const dots = cases.map((c, i) => {
+      const score = c.score ?? 0;
+      const hub = c.flags?.flag_hub_concentration ?? 0;
+      const wrong = c.flags?.flag_matches_held_out_topic === false;
+      return `<circle data-i="${i}" cx="${x(score).toFixed(1)}" `
+        + `cy="${y(Math.min(1, hub)).toFixed(1)}" r="4" `
+        + `fill="${wrong ? "var(--neg)" : "var(--pos)"}" fill-opacity="0.75" `
+        + `stroke="#0e1013" stroke-width="1"><title>${c.subject} → `
+        + `${c.object.replace(/_/g, " ")} · score ${score.toFixed(2)} · `
+        + `hub ${(hub * 100).toFixed(0)}%${wrong ? " · wrong" : ""}</title>`
+        + `</circle>`;
+    }).join("");
+    const wrong = cases.filter(
+      (c) => c.flags?.flag_matches_held_out_topic === false).length;
+    host.innerHTML = `<h2>All ${cases.length} predictions</h2>
+      <svg viewBox="0 0 ${W} ${H}" role="img"
+           aria-label="Every prediction by score and by how much of its
+           explanation runs through one neighbour">
+        <rect class="frame" x="${L}" y="${T}" width="${W - L - R}"
+              height="${H - T - B}" />
+        <text class="axis" x="${L}" y="${H - 6}">score 0</text>
+        <text class="axis" x="${W - R}" y="${H - 6}" text-anchor="end">1</text>
+        <text class="axis" x="4" y="${T + 8}">100%</text>
+        <text class="axis" x="4" y="${H - B}">0%</text>
+        ${dots}
+      </svg>
+      <p class="note" style="margin:4px 0 0">Up the axis: share of the
+        explanation's weight through one neighbour. Red: disagrees with the
+        held-out label (${wrong} of ${cases.length}).</p>`;
+    host.querySelectorAll("circle").forEach((dot) => {
+      dot.onclick = () => onPick(cases[Number(dot.dataset.i)]);
+    });
   }
 
   // ---- panel ------------------------------------------------------------
@@ -273,6 +487,67 @@
       : `fidelity ${x.fidelity.toFixed(2)}`);
     if (x.threshold != null) bits.push(`threshold ${x.threshold}`);
     return bits.join(" · ");
+  }
+
+  function holdsUp(c, x) {
+    if (x.fidelity == null && x.fidelity_minus == null) return "";
+    const hub = c.flags && c.flags.flag_hub_concentration;
+    const needed = x.fidelity != null && x.fidelity > 0;
+    const enough = x.fidelity_minus != null && x.fidelity_minus === 0;
+
+    const tests = [];
+    if (hub != null) {
+      tests.push({
+        on: null,
+        head: `The mask points somewhere: ${(hub * 100).toFixed(0)}% of its weight`,
+        body: `runs through one neighbour, over ${x.kept_edges} of `
+          + `${x.candidate_edges} candidate edges.`,
+      });
+    }
+    if (x.fidelity_minus != null) {
+      tests.push({
+        on: enough,
+        head: enough ? "Enough on their own" : "Not enough on their own",
+        body: enough
+          ? `keeping only these edges reproduces the prediction (fid− `
+            + `${x.fidelity_minus.toFixed(2)}).`
+          : `the prediction changes when only these edges are kept (fid− `
+            + `${x.fidelity_minus.toFixed(2)}).`,
+      });
+    }
+    if (x.fidelity != null) {
+      tests.push({
+        on: needed,
+        head: needed ? "Needed" : "Not needed",
+        body: needed
+          ? `removing them changes the prediction (fid+ ${x.fidelity.toFixed(2)}).`
+          : `removing every one of them leaves the prediction unchanged `
+            + `(fid+ ${x.fidelity.toFixed(2)}).`,
+      });
+    }
+
+    let verdict = "";
+    if (enough && !needed) {
+      verdict = "So these edges are one sufficient story among several, not "
+        + "the reason. A picture of them explains the model's output without "
+        + "locating what the output depends on — the concentration above "
+        + "says nothing about cause.";
+    } else if (enough && needed) {
+      verdict = "So the model both can and does run on these edges. That is "
+        + "the strongest this evidence gets; it still does not make the "
+        + "prediction correct.";
+    }
+
+    const rows = tests.map((t) => `<div class="test ${
+      t.on === null ? "neutral" : t.on ? "yes" : "no"}">
+        <span class="mark">${t.on === null ? "●" : t.on ? "✓" : "✗"}</span>
+        <span><b>${t.head}</b> — ${t.body}</span>
+      </div>`).join("");
+    return `<div class="holds">
+        <h4>Does the explanation hold up?</h4>
+        ${rows}
+        ${verdict ? `<p class="verdict">${verdict}</p>` : ""}
+      </div>`;
   }
 
   function methodBlock(x) {
@@ -319,19 +594,32 @@
       `<span class="flag ${b.kind || ""}"><b>${b.label}</b> ${b.value}</span>`).join("");
 
     if (cy) {
+      const built = graphFor(c);
       cy.elements().remove();
-      cy.add(graphFor(c));
+      cy.add(built.elements);
       cy.layout({
-        name: "concentric",
-        concentric: (n) => n.hasClass("subject") ? 3 : n.hasClass("object") ? 2 : 1,
-        levelWidth: () => 1, minNodeSpacing: 30, padding: 30, animate: false,
+        name: "breadthfirst",
+        roots: cy.$("#subject"),
+        circle: false,
+        directed: false,
+        grid: true,
+        spacingFactor: 0.85,
+        padding: 18,
+        animate: false,
+        avoidOverlap: true,
       }).run();
-      cy.fit(undefined, 40);
+      // Papers the explanation names but the subject does not cite are not
+      // reachable from it, so breadthfirst leaves them in their own component
+      // off to one side. That is honest -- they are two hops away -- and the
+      // fit below keeps them in view.
+      graphNote(c, built);
+      refit();
     } else {
       document.getElementById("cy").innerHTML =
         '<p class="nograph">The graph library did not load, so the subgraph is '
         + "not drawn. The evidence it would show is listed below, with its "
         + "weights.</p>";
+      graphNote(c, graphFor(c));
     }
 
     const shares = c.flags && c.flags.flag_evidence_type_shares;
@@ -340,8 +628,12 @@
        <p class="note">Weights order the evidence; they do not measure
          causation. A prediction here is a hypothesis.${
          shares ? ` Mask weight by relationship type: ${shares}.` : ""}</p>`
+      + (c.explanations || [])
+          .filter((x) => x.fidelity != null || x.fidelity_minus != null)
+          .map((x) => holdsUp(c, x)).join("")
       + (c.explanations || []).map(methodBlock).join("")
       + (c.layers || []).map(layerBlock).join("");
+    refit();
   }
 
   // ---- list -------------------------------------------------------------
@@ -380,6 +672,11 @@
   }
 
   renderList();
+  renderOverview(cases, (picked) => {
+    current = picked;
+    renderList();
+    show(picked);
+  });
 })();
 </script>
 </body>
