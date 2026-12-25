@@ -39,8 +39,8 @@ except ImportError:
     print("\nnothing to run")
     sys.exit(0)
 
-from agent.queries import ALL, DEFAULTS
-from agent.verify_citations import Verifier
+from gnninspect.agent.queries import ALL, DEFAULTS
+from gnninspect.agent.verify_citations import Verifier
 from gnninspect.browser import republish_for_browser
 from gnninspect.store import BROWSER_FORMATS, ENVIRONMENT_VARIABLE
 from gnninspect.store import connect as connect_store

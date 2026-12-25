@@ -114,7 +114,7 @@ stored. It cannot invent a score and have it pass.
 | `gnninspect/brief.py`, `feedback.py` | briefs for a bench scientist, and verdicts that outlive a retrain |
 | `gnninspect/literature.py` | Europe PMC check: is this already reported? |
 | `gnninspect/gaf.py`, `provenance.py` | optional, gene-ontology specific |
-| `agent/` | read-only agent instructions, query cookbook, citation verifier |
+| `gnninspect/agent/` | read-only agent instructions, query cookbook, citation verifier |
 | `web/`, `js/evidence-viewer/` | the general viewer, and the gene-function one |
 | `examples/cora/` | the runnable example |
 | `examples/vantagego/` | the gene-function adapters ([docs](docs/GENE_FUNCTION.md)) |
@@ -174,4 +174,5 @@ read, and has a commented block to point at the paper once it exists.
 
 ## License
 
-AGPL-3.0-only.
+MIT. The vendored copy of Cytoscape.js under `web/vendor/` is MIT too,
+with its own licence file beside it.

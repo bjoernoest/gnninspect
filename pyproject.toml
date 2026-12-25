@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Turn a model's prediction and its explanation into a portable, queryable evidence package"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "AGPL-3.0-only"
+license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Bjoern Oest Hansen" }]
 keywords = ["graph", "cypher", "relate", "neo4j", "explainability", "gnn",
@@ -16,7 +16,12 @@ keywords = ["graph", "cypher", "relate", "neo4j", "explainability", "gnn",
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
@@ -36,12 +41,14 @@ demo = ["relate-db>=1.7", "torch>=2.2", "torch-geometric>=2.5", "scipy>=1.10"]
 [project.urls]
 Homepage = "https://github.com/bjoernoest/gnninspect"
 Issues = "https://github.com/bjoernoest/gnninspect/issues"
+Demo = "https://bjoernoest.dk/gnninspect/"
 
 [project.scripts]
 gnninspect-brief = "gnninspect.brief:main"
 gnninspect-browser = "gnninspect.browser:main"
 
 [tool.hatch.build.targets.wheel]
-# agent/ ships with the package: the query cookbook is importable, and
-# brief.py imports it.
-packages = ["gnninspect", "agent"]
+# The query cookbook lives inside the package rather than beside it: a
+# top-level module called `agent` in site-packages would collide with half
+# the world.
+packages = ["gnninspect"]

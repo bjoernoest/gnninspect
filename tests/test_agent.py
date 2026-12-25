@@ -4,8 +4,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agent.verify_citations import CITATION, Verifier, _is_claim
-from agent.queries import ALL, DEFAULTS
+from gnninspect.agent.verify_citations import CITATION, Verifier, _is_claim
+from gnninspect.agent.queries import ALL, DEFAULTS
 
 FAILURES = []
 
