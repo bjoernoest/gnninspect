@@ -21,8 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install relate
-        run: python -m pip install --upgrade pip && pip install relate-db
+      - name: Install relate, and the package itself
+        # Installed rather than just imported from the checkout: the
+        # conformance step runs gnninspect-validate, so the console scripts in
+        # pyproject.toml are under test too.
+        run: python -m pip install --upgrade pip && pip install -e . relate-db
       - name: Report the engine version under test
         run: |
           python - <<'PY'
