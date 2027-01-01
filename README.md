@@ -69,10 +69,24 @@ whatever your model wrote. `examples/cora/cora_adapters/cora.py` is 150 lines
 and imports no model framework; copy its shape.
 
 Adapters for models other than your own live in `gnninspect/adapters/`, behind
-a registry, and one ships already: `txgnn` reads
-[TxGNN](https://github.com/mims-harvard/TxGNN)'s GraphMask gates and its
-evaluation output, so a published drug-repurposing model can be read without
-rerunning it.
+a registry. Two ship already. `pyg` takes a
+`torch_geometric.explain.Explanation` as it comes out of the explainer, which
+is the common case -- a mask that would otherwise never reach disk:
+
+```python
+from gnninspect.adapters.pyg import from_explanation
+
+prediction = from_explanation(
+    explainer(data.x, data.edge_index, index=node),
+    src=paper_ids[node], dst="Neural_Networks", score=0.97,
+    src_label="Paper", dst_label="Topic", model="my_gcn", version="v3",
+    node_keys=paper_ids, rel_type="CITES", threshold=0.2,
+)
+```
+
+`txgnn` reads [TxGNN](https://github.com/mims-harvard/TxGNN)'s GraphMask gates
+and its evaluation output, so a published drug-repurposing model can be read
+without rerunning it.
 
 ```bash
 python -m gnninspect.adapters                       # what is installed

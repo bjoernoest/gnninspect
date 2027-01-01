@@ -117,7 +117,45 @@ it. `tests/test_adapters.py` is four nodes and runs in under a second.
 
 | name | reads | notes |
 | --- | --- | --- |
+| `pyg` | a `torch_geometric.explain.Explanation`, in memory | the common case: package a mask without writing it out first. Library only -- there is no file for the command line to point at |
 | `txgnn` | `graphmask_output_<relation>.pkl` + a `TxEval` result | gates are global to the relation, so the per-pair evidence is the gated edges on a path between drug and disease; no per-case fidelity exists upstream |
 
 `examples/cora/` and `examples/vantagego/` hold two more, kept beside the runs
 they belong to rather than in the package.
+
+## The PyG case
+
+For most people a mask never reaches disk: you call the explainer, look at the
+result, and throw it away. So that adapter takes the object.
+
+```python
+from gnninspect.adapters.pyg import from_explanation
+
+explanation = explainer(data.x, data.edge_index, index=node)
+prediction = from_explanation(
+    explanation, src=paper_ids[node], dst="Neural_Networks", score=0.97,
+    src_label="Paper", dst_label="Topic", model="my_gcn", version="v3",
+    node_keys=paper_ids, rel_type="CITES", threshold=0.2,
+    explain_subgraph_size=candidate_edges,      # the real denominator
+    fidelity=fidelity(explainer, explanation.threshold("hard", 0.2)),
+)
+```
+
+It imports neither torch nor torch_geometric: `edge_mask`, `edge_index`,
+`node_mask` and the hetero `*_dict` forms are read by attribute and converted
+with `tolist()`, so a tensor, an ndarray and a list all work. Three things it
+will not guess:
+
+- **The denominator.** A mask over the whole graph makes sparsity look good.
+  Pass `explain_subgraph_size` when the mask was scored on a k-hop subgraph.
+- **Fidelity.** Computing it means running the model, which an adapter does
+  not do. Pass the pair from `torch_geometric.explain.metric.fidelity`, scored
+  on the same thresholded mask whose edges became evidence, or it is declared
+  not run. `fidelity` carries fid+, `fidelity_minus` the other.
+- **A threshold.** Passing none keeps every non-zero edge, which is what a
+  soft mask means. It does not invent a cut-off, because the cut-off changes
+  what sparsity and fidelity mean.
+
+A `node_mask` is summarised into the explanation's parameters and never
+becomes an evidence edge: an attribution over input features is not a claim
+that a relationship supported the prediction.

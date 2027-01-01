@@ -28,6 +28,7 @@ __all__ = [
 
 #: name -> import path of the adapters that ship here.
 BUILTIN: dict[str, str] = {
+    "pyg": "gnninspect.adapters.pyg",
     "txgnn": "gnninspect.adapters.txgnn",
 }
 
