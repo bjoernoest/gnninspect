@@ -33,7 +33,8 @@ jobs:
           PY
       - name: Tests against fakes
         run: |
-          for t in tests/test_agent.py tests/test_delivery.py \
+          for t in tests/test_adapters.py tests/test_agent.py \
+                   tests/test_delivery.py \
                    tests/test_literature.py tests/test_pipeline.py \
                    tests/test_provenance.py \
                    examples/vantagego/tests/test_*.py; do

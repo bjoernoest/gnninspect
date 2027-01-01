@@ -68,6 +68,23 @@ An adapter yields `Prediction`, `Explanation` and `EvidenceEdge` objects from
 whatever your model wrote. `examples/cora/cora_adapters/cora.py` is 150 lines
 and imports no model framework; copy its shape.
 
+Adapters for models other than your own live in `gnninspect/adapters/`, behind
+a registry, and one ships already: `txgnn` reads
+[TxGNN](https://github.com/mims-harvard/TxGNN)'s GraphMask gates and its
+evaluation output, so a published drug-repurposing model can be read without
+rerunning it.
+
+```bash
+python -m gnninspect.adapters                       # what is installed
+python -m gnninspect.adapters txgnn runs/ --predictions eval.pkl \
+    --out evidence/txgnn.rl --option relation=indication
+```
+
+An adapter need not live here: advertise it under the `gnninspect.adapters`
+entry-point group and `load()` finds it. [How to write
+one](docs/ADAPTERS.md) -- including why the denominator matters and why an
+absent check is named rather than left blank.
+
 ```python
 from gnninspect.evidence import EvidenceEdge, Explanation, Prediction, sanity_flags
 from gnninspect.package_relate import write_package
@@ -126,6 +143,7 @@ stored. It cannot invent a score and have it pass.
 | `gnninspect/package_relate.py`, `package.py` | write a package to a Relate store, and add layers later |
 | `gnninspect/view.py` | the viewer's data, from any package |
 | `gnninspect/store.py`, `browser.py` | stores a browser can open: when writing one, and for one that exists |
+| `gnninspect/adapters/` | the registry and the adapters for other people's models ([how to write one](docs/ADAPTERS.md)) |
 | `gnninspect/brief.py`, `feedback.py` | briefs for a bench scientist, and verdicts that outlive a retrain |
 | `gnninspect/literature.py` | Europe PMC check: is this already reported? |
 | `gnninspect/gaf.py`, `provenance.py` | optional, gene-ontology specific |
