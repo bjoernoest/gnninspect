@@ -239,7 +239,7 @@ the parent baseline -- are described there in full, with the results. Until
 the preprint is up, cite the software:
 
 ```
-Oest Hansen, B. gnninspect (version 0.1.0), 2026.
+Oest Hansen, B. gnninspect (version 0.2.0), 2027.
 https://github.com/bjoernoest/gnninspect
 ```
 

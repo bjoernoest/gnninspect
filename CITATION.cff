@@ -13,8 +13,8 @@ authors:
     # orcid: "https://orcid.org/0000-0000-0000-0000"
 repository-code: "https://github.com/bjoernoest/gnninspect"
 license: AGPL-3.0-only
-version: 0.1.0
-date-released: "2026-12-23"
+version: 0.2.0
+date-released: "2027-01-01"
 keywords:
   - graph neural networks
   - explainability

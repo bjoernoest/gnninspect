@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gnninspect"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turn a model's prediction and its explanation into a portable, queryable evidence package"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -42,6 +42,7 @@ Homepage = "https://github.com/bjoernoest/gnninspect"
 Issues = "https://github.com/bjoernoest/gnninspect/issues"
 Demo = "https://bjoernoest.dk/gnninspect/"
 Specification = "https://github.com/bjoernoest/gnninspect/blob/main/spec/evidence-v1.md"
+Changelog = "https://github.com/bjoernoest/gnninspect/blob/main/CHANGELOG.md"
 
 [project.scripts]
 gnninspect-brief = "gnninspect.brief:main"
