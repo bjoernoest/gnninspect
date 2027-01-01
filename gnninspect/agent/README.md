@@ -32,7 +32,7 @@ queries in `queries.py` traverse it correctly.
 The citation rule is worth stating because it is checkable:
 
 ```bash
-python -m agent.verify_citations --store evidence/v1.rl --text report.md
+python -m gnninspect.agent.verify_citations --store evidence/v1.rl --text report.md
 ```
 
 - **Hard failures** (non-zero exit): a citation that does not resolve, or a

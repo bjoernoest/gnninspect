@@ -278,7 +278,7 @@ def main(argv=None):
     import argparse
     from pathlib import Path
 
-    from agent.queries import EVIDENCE, EXPLANATION_QUALITY, TRIAGE
+    from gnninspect.agent.queries import EVIDENCE, EXPLANATION_QUALITY, TRIAGE
     from .feedback import FeedbackStore
 
     ap = argparse.ArgumentParser(description="render scientist-facing briefs")

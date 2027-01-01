@@ -4,7 +4,7 @@ The citation rule in AGENT.md is only worth stating because it is mechanically
 checkable: every id must resolve, and every number quoted must match what is
 stored. This turns "please be careful" into a failing exit code.
 
-    python -m agent.verify_citations --store evidence/v1.rl --text report.md
+    python -m gnninspect.agent.verify_citations --store evidence/v1.rl --text report.md
 
 Claim detection is a heuristic and is reported separately from the hard checks,
 which are citation resolution and numeric agreement.
