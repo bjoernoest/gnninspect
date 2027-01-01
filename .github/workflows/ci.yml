@@ -36,6 +36,7 @@ jobs:
           for t in tests/test_agent.py tests/test_delivery.py \
                    tests/test_literature.py tests/test_pipeline.py \
                    tests/test_provenance.py \
+                   examples/cora/tests/test_*.py \
                    examples/vantagego/tests/test_*.py; do
             echo "== $t"
             python "$t" || exit 1

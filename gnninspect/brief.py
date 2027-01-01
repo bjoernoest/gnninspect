@@ -26,6 +26,25 @@ FLAG_RULES: list[tuple[str, str, Callable[[Any], bool], Callable[[Any], str]]] =
                   "independent support.",
     ),
     (
+        "flag_survives_without_graph", "caution",
+        lambda v: v is True,
+        lambda v: "The model gives the same answer without the graph, so the "
+                  "links below are not the reason for it. Look at the "
+                  "subject's own features instead.",
+    ),
+    (
+        "flag_survives_without_graph", "why",
+        lambda v: v is False,
+        lambda v: "The graph matters here: without it, the model gives a "
+                  "different answer.",
+    ),
+    (
+        "flag_kept_every_reachable_edge", "caution",
+        lambda v: v is True,
+        lambda v: "The explanation kept every link that could influence the "
+                  "answer, so it does not say which ones matter.",
+    ),
+    (
         "flag_ancestor_already_annotated", "caution",
         lambda v: v is True,
         lambda v: "A broader term above this one is already annotated to the "
@@ -125,6 +144,8 @@ OPTIONAL_CHECKS: list[tuple[str, str]] = [
      "whether neighbours already carry the predicted label"),
     ("flag_ancestor_already_annotated",
      "whether something broader is already recorded"),
+    ("flag_survives_without_graph",
+     "whether the model gives the same answer without the graph"),
 ]
 
 
@@ -219,7 +240,7 @@ def render_brief(
             lines.append(
                 "- Not checked here: "
                 + "; ".join(absent)
-                + ". These need a curated graph or an ontology the package does "
+                + ". These need inputs the package does "
                   "not carry, so their absence is not a pass."
             )
 
@@ -230,6 +251,9 @@ def render_brief(
         bits = []
         if kept is not None and candidates:
             bits.append(f"the explanation kept {kept} of {candidates} candidate links")
+            reachable = quality.get("reachable_edges")
+            if reachable:
+                bits.append(f"only {reachable} of those could influence the answer")
         if isinstance(fidelity, (int, float)):
             bits.append(f"fidelity {fidelity:.2f}")
         else:
@@ -327,6 +351,8 @@ def main(argv=None):
             "flag_ancestor_already_annotated": row.get("tautological"),
             "flag_neighbours_with_term": row.get("neighbours"),
             "flag_experimental_neighbours": row.get("experimental_neighbours"),
+            "flag_survives_without_graph": row.get("survives_without_graph"),
+            "flag_kept_every_reachable_edge": row.get("kept_every_reachable_edge"),
         }
         evidence = [dict(r) for r in conn.execute(EVIDENCE, {"id": row["id"], "limit": 10})]
         quality_rows = [dict(r) for r in conn.execute(EXPLANATION_QUALITY, {"id": row["id"]})]

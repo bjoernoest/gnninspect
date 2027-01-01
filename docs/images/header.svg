@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="580" viewBox="0 0 1240 580" role="img">
 <rect width="1240" height="580" fill="#f6f4ef" />
 <text x="56" y="56" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#6b6f78" font-weight="600" letter-spacing="0.09em">GNNINSPECT · A PREDICTION PACKAGED SO IT CAN BE CHECKED</text>
-<text x="56" y="98" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="29" fill="#12151b" font-weight="700">The explanation points at one neighbour.</text>
-<text x="56" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="29" fill="#a93226" font-weight="700">The model does not need it.</text>
+<text x="56" y="98" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="29" fill="#12151b" font-weight="700">The explanation shows 113 citations.</text>
+<text x="56" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="29" fill="#a93226" font-weight="700">The model does not need them.</text>
 <rect x="56" y="176" width="660" height="320" rx="12" fill="#fffdf8" stroke="#ddd8cc" stroke-width="1" />
 <path d="M 178.6035673006121 361.1702267085328 Q 260.9602949857327 362.75493498923584 342 348" fill="none" stroke="#c2621a" stroke-width="1.1" opacity="0.33" stroke-linecap="round" />
 <path d="M 179.1409776934731 367.21312227645996 Q 261.5311449605596 365.7495122535563 342 348" fill="none" stroke="#c2621a" stroke-width="1.1" opacity="0.33" stroke-linecap="round" />
@@ -90,7 +90,7 @@
 <path d="M 358 326 Q 472.84 262.48 604 258" fill="none" stroke="#c2621a" stroke-width="3.4" opacity="0.95" stroke-linecap="round" />
 <circle cx="342" cy="348" r="27" fill="#c2621a" />
 <circle cx="342" cy="348" r="34" fill="none" stroke="#c2621a" stroke-width="1.6" opacity="0.45" />
-<text x="342" y="353" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">65%</text>
+<text x="342" y="353" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">62%</text>
 <line x1="378" y1="354" x2="436" y2="368" stroke="#c2621a" stroke-width="1" stroke-linecap="round" opacity="0.6" />
 <rect x="438" y="350" width="250" height="56" rx="8" fill="#fffdf8" opacity="0.95" />
 <text x="448" y="369" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#12151b" font-weight="700">paper_306</text>
@@ -101,25 +101,25 @@
 <text x="142" y="218" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#6b6f78" text-anchor="middle">the paper</text>
 <rect x="556" y="229" width="132" height="34" rx="9" fill="none" stroke="#c2621a" stroke-width="1.8" />
 <text x="622" y="251" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#c2621a" font-weight="600" text-anchor="middle">Genetic_Algorithms</text>
-<text x="622" y="218" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#6b6f78" text-anchor="middle">predicted · score 0.95</text>
-<text x="80" y="466" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#6b6f78">39 of the 45 evidence edges never touch the paper:</text>
-<text x="80" y="483" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#6b6f78">two hops out, and a 2-layer GCN reaches them only through the neighbour they feed.</text>
+<text x="622" y="218" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#6b6f78" text-anchor="middle">predicted · score 0.96</text>
+<text x="80" y="466" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#6b6f78">113 citations kept. 113 is every one that could matter:</text>
+<text x="80" y="483" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#6b6f78">the explanation looks like a selection, but it selected nothing.</text>
 <rect x="748" y="176" width="436" height="320" rx="12" fill="#fffdf8" stroke="#ddd8cc" stroke-width="1" />
 <text x="772" y="210" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#6b6f78" font-weight="600" letter-spacing="0.09em">DOES THE EXPLANATION HOLD UP?</text>
 <path d="M 773 253 l 4.29 4.29 l 8.19 -10.14" fill="none" stroke="#00938a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-<text x="802" y="258" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" fill="#00938a" font-weight="700">Enough on their own</text>
-<text x="802" y="280" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#12151b">keeping only these edges reproduces</text>
-<text x="802" y="298" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#12151b">the prediction</text>
+<text x="802" y="258" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" fill="#00938a" font-weight="700">Keep only these edges</text>
+<text x="802" y="280" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#12151b">same label, which says little when</text>
+<text x="802" y="298" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#12151b">they are all the edges there are</text>
 <text x="802" y="320" font-family="'Fira Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#6b6f78">fid− 0.00</text>
 <path d="M 773 352.06 l 10.66 10.66 M 783.66 352.06 l -10.66 10.66" fill="none" stroke="#a93226" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-<text x="802" y="362" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" fill="#a93226" font-weight="700">Not needed</text>
-<text x="802" y="384" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#12151b">removing every one of them leaves</text>
-<text x="802" y="402" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#12151b">the prediction unchanged</text>
-<text x="802" y="424" font-family="'Fira Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#6b6f78">fid+ 0.00</text>
+<text x="802" y="362" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" fill="#a93226" font-weight="700">Remove the whole graph</text>
+<text x="802" y="384" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#12151b">same wrong label from the paper alone,</text>
+<text x="802" y="402" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#12151b">with no citations at all</text>
+<text x="802" y="424" font-family="'Fira Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#6b6f78">score 1.00</text>
 <line x1="772" y1="446" x2="1160" y2="446" stroke="#ddd8cc" stroke-width="1" stroke-linecap="round" />
-<text x="772" y="470" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#12151b">So the edges are one sufficient story</text>
-<text x="772" y="490" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#12151b">among several — not the reason.</text>
+<text x="772" y="470" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#12151b">So the mistake comes from the paper&#8217;s own</text>
+<text x="772" y="490" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#12151b">words, not from its citations.</text>
 <line x1="56" y1="514" x2="1184" y2="514" stroke="#ddd8cc" stroke-width="1" stroke-linecap="round" />
-<text x="56" y="538" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6b6f78">Cora · GCN · 24 predictions packaged with their evidence. 11 of them look like this.</text>
+<text x="56" y="538" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6b6f78">Cora · GCN · 24 predictions packaged with their evidence. 17 of them do not need the graph.</text>
 <text x="1184" y="538" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a93226" font-weight="600" text-anchor="end">The held-out label is Probabilistic_Methods.</text>
 </svg>

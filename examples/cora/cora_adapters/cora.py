@@ -13,7 +13,8 @@ A record:
 
     {"paper": "paper_1842", "topic": "Neural_Networks", "score": 0.97,
      "rank": 1, "true_topic": "Neural_Networks", "split": "test",
-     "candidate_edges": 812, "fidelity": 0.41, "threshold": 0.2,
+     "candidate_edges": 812, "reachable_edges": 96,
+     "without_graph": {"topic": "Theory", "score": 0.22}, "fidelity": 0.41, "threshold": 0.2,
      "hyperparameters": {...},
      "evidence": [{"src": "paper_1842", "dst": "paper_9", "weight": 0.83}, ...],
      "neighbour_topics": {"paper_9": ["Neural_Networks"], ...},
@@ -83,8 +84,10 @@ def build_predictions(
                 fidelity=record.get("fidelity"),
                 threshold=record.get("threshold"),
                 hyperparameters=record.get("hyperparameters", {}),
+                reachable_edges=record.get("reachable_edges"),
             ),
         )
+        alone = record.get("without_graph")
         # neighbour_topics is what the TRAINING split knows about the cited
         # papers. Using the test labels here would be leaking the answer into
         # the evidence, which is the exact failure this package exists to make
@@ -99,6 +102,8 @@ def build_predictions(
             neighbour_terms=neighbour_topics,
             annotated_terms={record["paper"]: set(record.get("known_topics") or [])},
             training_rel_types=TRAINING_REL_TYPES,
+            without_graph=(alone["topic"] == record["topic"], alone["score"])
+            if alone else None,
         )
         # Cora has a held-out label, which a real prediction task does not.
         # It is recorded as its own flag and never fed to the checks above.

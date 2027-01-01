@@ -1,0 +1,11 @@
+Cora same alone 381/500=76.2% correct alone 326/381=85.6% needs 80/119=67.2% needs: label w/o graph correct 20/119=16.8% | >=.9: 273/297=91.9%
+CiteSeer same alone 382/490=78.0% correct alone 272/382=71.2% needs 71/108=65.7% needs: label w/o graph correct 17/108=15.7% | >=.9: 240/259=92.7%
+PubMed same alone 407/500=81.4% correct alone 336/407=82.6% needs 48/93=51.6% needs: label w/o graph correct 37/93=39.8% | >=.9: 140/145=96.6%
+All same alone 1170/1490=78.5% correct alone 934/1170=79.8% needs 199/320=62.2% needs: label w/o graph correct 74/320=23.1% | >=.9: 653/701=93.2%
+top0.1 suff all 966/1490=64.8% alone 851/1170=72.7% needs 115/320=35.9% | nec all 96/1490=6.4% alone 49/1170=4.2% needs 47/320=14.7%
+rnd0.1 suff all 1018/1490=68.3% alone 886/1170=75.7% needs 132/320=41.2% | nec all 86/1490=5.8% alone 32/1170=2.7% needs 54/320=16.9%
+top0.25 suff all 1082/1490=72.6% alone 930/1170=79.5% needs 152/320=47.5% | nec all 191/1490=12.8% alone 107/1170=9.1% needs 84/320=26.2%
+rnd0.25 suff all 1136/1490=76.2% alone 963/1170=82.3% needs 173/320=54.1% | nec all 140/1490=9.4% alone 63/1170=5.4% needs 77/320=24.1%
+top0.5 suff all 1316/1490=88.3% alone 1073/1170=91.7% needs 243/320=75.9% | nec all 336/1490=22.6% alone 185/1170=15.8% needs 151/320=47.2%
+rnd0.5 suff all 1291/1490=86.6% alone 1071/1170=91.5% needs 220/320=68.8% | nec all 224/1490=15.0% alone 111/1170=9.5% needs 113/320=35.3%
+t0.2 suff all 1481/1490=99.4% alone 1167/1170=99.7% needs 314/320=98.1% | nec all 616/1490=41.3% alone 382/1170=32.6% needs 234/320=73.1%

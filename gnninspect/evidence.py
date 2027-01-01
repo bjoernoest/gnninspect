@@ -117,13 +117,29 @@ class Explanation:
     fidelity: float | None = None
     threshold: float | None = None
     hyperparameters: dict[str, Any] = field(default_factory=dict)
+    # Edges that can influence the output at all. In a 2-layer GCN that is the
+    # edges pointing at the subject or at one of its neighbours, which is often
+    # far fewer than the subgraph holds. None when the adapter cannot say.
+    reachable_edges: int | None = None
 
     @property
     def sparsity(self) -> float | None:
-        """Share of candidate edges that the mask did NOT keep."""
-        if not self.candidate_edges:
+        """Share of the edges it could have kept that the mask did NOT keep.
+
+        Measured against the edges that can influence the output when that
+        count is known, and against the whole subgraph otherwise.
+        """
+        available = self.reachable_edges or self.candidate_edges
+        if not available:
             return None
-        return 1.0 - (len(self.evidence) / self.candidate_edges)
+        return 1.0 - (len(self.evidence) / available)
+
+    @property
+    def kept_every_reachable_edge(self) -> bool | None:
+        """True when the explanation selected nothing: it is all there was."""
+        if not self.reachable_edges:
+            return None
+        return len(self.evidence) >= self.reachable_edges
 
 
 @dataclass
@@ -187,6 +203,7 @@ def sanity_flags(
     ancestors: dict[str, set[str]] | None = None,
     annotated_terms: dict[str, set[str]] | None = None,
     training_rel_types: set[str] | None = None,
+    without_graph: tuple[bool, float] | None = None,
 ) -> dict[str, Any]:
     """Checks that say how much a prediction is worth believing.
 
@@ -196,6 +213,10 @@ def sanity_flags(
     annotated_terms   gene -> terms already annotated to it
     training_rel_types relationship types the model was trained on, for the
                       circularity check
+    without_graph     (same answer?, score) from running the model on the
+                      subject alone, with no edges and the normalisation
+                      recomputed. Masking edges is not the same test: it also
+                      scales down the subject's own features.
     """
     ev = prediction.explanation.evidence if prediction.explanation else []
     shares = evidence_type_shares(ev)
@@ -237,5 +258,17 @@ def sanity_flags(
         outside = sum(w for t, w in shares.items() if t not in training_rel_types)
         flags["independent_support_share"] = round(outside, 4)
         flags["support_is_circular"] = outside == 0.0
+
+    # If the model answers the same without the graph, no set of edges can be
+    # the reason for the answer, however good the picture of them looks.
+    if without_graph is not None:
+        same, score = without_graph
+        flags["survives_without_graph"] = bool(same)
+        flags["score_without_graph"] = round(float(score), 4)
+
+    if prediction.explanation is not None:
+        kept_all = prediction.explanation.kept_every_reachable_edge
+        if kept_all is not None:
+            flags["kept_every_reachable_edge"] = kept_all
 
     return flags
