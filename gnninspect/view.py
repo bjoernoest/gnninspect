@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from agent.queries import MANIFEST
+from gnninspect.agent.queries import MANIFEST
 
 VIEW_SCHEMA = "gnninspect/evidence-view/1"
 

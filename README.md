@@ -145,7 +145,7 @@ relate serve --mcp stdio --database evidence/v1.rl --read-only
 ```
 
 An agent reading the store is held to the citations it makes:
-`python -m agent.verify_citations --store evidence/v1.rl --text report.md`
+`python -m gnninspect.agent.verify_citations --store evidence/v1.rl --text report.md`
 fails if an id does not resolve or a quoted number disagrees with what is
 stored. It cannot invent a score and have it pass.
 
@@ -161,7 +161,7 @@ stored. It cannot invent a score and have it pass.
 | `gnninspect/brief.py`, `feedback.py` | briefs for a bench scientist, and verdicts that outlive a retrain |
 | `gnninspect/literature.py` | Europe PMC check: is this already reported? |
 | `gnninspect/gaf.py`, `provenance.py` | optional, gene-ontology specific |
-| `agent/` | read-only agent instructions, query cookbook, citation verifier |
+| `gnninspect/agent/` | read-only agent instructions, query cookbook, citation verifier |
 | `web/`, `js/evidence-viewer/` | the general viewer ([live](https://bjoernoest.dk/gnninspect/)), and the gene-function one |
 | `examples/cora/` | the runnable example |
 | `examples/vantagego/` | the gene-function adapters ([docs](docs/GENE_FUNCTION.md)) |
@@ -239,7 +239,7 @@ the parent baseline -- are described there in full, with the results. Until
 the preprint is up, cite the software:
 
 ```
-Oest Hansen, B. gnninspect (version 0.1.0), 2026.
+Oest Hansen, B. gnninspect (version 0.2.0), 2027.
 https://github.com/bjoernoest/gnninspect
 ```
 

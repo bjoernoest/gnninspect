@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gnninspect"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turn a model's prediction and its explanation into a portable, queryable evidence package"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -17,6 +17,10 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
@@ -36,6 +40,9 @@ demo = ["relate-db>=1.7", "torch>=2.2", "torch-geometric>=2.5", "scipy>=1.10"]
 [project.urls]
 Homepage = "https://github.com/bjoernoest/gnninspect"
 Issues = "https://github.com/bjoernoest/gnninspect/issues"
+Demo = "https://bjoernoest.dk/gnninspect/"
+Specification = "https://github.com/bjoernoest/gnninspect/blob/main/spec/evidence-v1.md"
+Changelog = "https://github.com/bjoernoest/gnninspect/blob/main/CHANGELOG.md"
 
 [project.scripts]
 gnninspect-brief = "gnninspect.brief:main"
@@ -43,6 +50,9 @@ gnninspect-browser = "gnninspect.browser:main"
 gnninspect-validate = "gnninspect.validate:main"
 
 [tool.hatch.build.targets.wheel]
-# agent/ ships with the package: the query cookbook is importable, and
-# brief.py imports it.
-packages = ["gnninspect", "agent"]
+# The query cookbook lives inside the package rather than beside it: a
+# top-level module called `agent` in site-packages would collide with half the
+# world. spec/ is not shipped -- it is the format's own documentation, read
+# from the repository, and the rules that matter at runtime are in
+# gnninspect/validate.py.
+packages = ["gnninspect"]
