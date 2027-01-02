@@ -196,7 +196,8 @@ brief = render_brief(
      "score": 0.913, "model": "runs/v1", "rank": 3,
      "flag_hub_concentration": 0.42, "flag_experimental_neighbours": 1,
      "flag_support_is_circular": False, "flag_neighbours_with_term": 2,
-     "flag_ancestor_already_annotated": False},
+     "flag_ancestor_already_annotated": False,
+     "flag_survives_without_graph": False},
     evidence=[
         {"source": "BRCA1", "rel_type": "INTERACTS_WITH", "target": "BARD1", "weight": 0.83},
         {"source": "BARD1", "rel_type": "ANNOTATED_TO", "target": "DNA repair", "weight": 0.61},
@@ -232,7 +233,17 @@ check("missing_checks lists exactly the absent ones",
       missing_checks({"flag_support_is_circular": False,
                       "flag_neighbours_with_term": None}) ==
       ["whether neighbours already carry the predicted label",
-       "whether something broader is already recorded"])
+       "whether something broader is already recorded",
+       "whether the model gives the same answer without the graph"])
+check("an answer that survives without the graph is a caution",
+      "the same answer without the graph" in render_brief(
+          {"src_key": "A", "dst_key": "B", "score": 0.9,
+           "flag_survives_without_graph": True}))
+check("the links that could matter are counted in the brief",
+      "only 113 of those could influence the answer" in render_brief(
+          {"src_key": "A", "dst_key": "B", "score": 0.9},
+          quality={"kept_edges": 113, "candidate_edges": 450,
+                   "reachable_edges": 113}))
 
 weak = render_brief({"src_key": "ENSG002", "dst_key": "GO:9", "score": 0.52,
                      "flag_support_is_circular": True,

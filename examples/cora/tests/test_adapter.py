@@ -51,6 +51,18 @@ check("the explanation carries the kept edges",
 check("the denominator is the computational subgraph, not the kept count",
       first.explanation.candidate_edges == records[0]["candidate_edges"]
       and first.explanation.candidate_edges >= len(first.explanation.evidence))
+check("the edges that could matter are carried, and never exceed the subgraph",
+      all(p.explanation.reachable_edges == r["reachable_edges"]
+          <= p.explanation.candidate_edges
+          for p, r in zip(predictions, records)))
+check("the no-graph control reaches the flags",
+      all(p.flags["survives_without_graph"]
+          == (r["without_graph"]["topic"] == r["topic"])
+          for p, r in zip(predictions, records)))
+check("an explanation that kept everything says so",
+      all(p.flags["kept_every_reachable_edge"]
+          == (len(r["evidence"]) >= r["reachable_edges"])
+          for p, r in zip(predictions, records)))
 check("sparsity follows from the two", first.explanation.sparsity is not None)
 
 # The id must not move when the same run is packaged again, and must move

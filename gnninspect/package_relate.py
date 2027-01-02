@@ -292,6 +292,7 @@ class EvidenceWriter:
                 "sparsity": x.sparsity,
                 "threshold": x.threshold,
                 "candidate_edges": x.candidate_edges,
+                "reachable_edges": x.reachable_edges,
                 "kept_edges": len(x.evidence),
                 "hyperparameters": json.dumps(x.hyperparameters, sort_keys=True),
             })})

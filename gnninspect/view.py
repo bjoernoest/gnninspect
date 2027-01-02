@@ -25,6 +25,20 @@ VIEW_SCHEMA = "gnninspect/evidence-view/1"
 #: Flags worth a badge, and whether a value is reassuring. Anything else the
 #: package carries is still shown, just without a verdict attached.
 FLAG_DISPLAY: dict[str, dict[str, Any]] = {
+    "flag_survives_without_graph": {
+        "label": "same answer without the graph",
+        "bad": lambda v: v is True,
+        "good": lambda v: v is False,
+    },
+    "flag_score_without_graph": {
+        "label": "score without the graph",
+        "format": lambda v: f"{v:.2f}",
+    },
+    "flag_kept_every_reachable_edge": {
+        "label": "explanation kept every edge it could",
+        "bad": lambda v: v is True,
+        "good": lambda v: v is False,
+    },
     "flag_support_is_circular": {
         "label": "support is circular",
         "bad": lambda v: v is True,
@@ -87,7 +101,8 @@ EXPLANATIONS = """
 MATCH (p:Prediction {id: $id})-[:EXPLAINED_BY]->(x:Explanation)
 RETURN x.id AS id, x.method AS method, x.fidelity AS fidelity,
        x.sparsity AS sparsity, x.kept_edges AS kept_edges,
-       x.candidate_edges AS candidate_edges, x.threshold AS threshold,
+       x.candidate_edges AS candidate_edges,
+       x.reachable_edges AS reachable_edges, x.threshold AS threshold,
        x.hyperparameters AS hyperparameters
 ORDER BY x.method
 """

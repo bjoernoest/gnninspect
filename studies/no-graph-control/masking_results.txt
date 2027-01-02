@@ -1,0 +1,56 @@
+
+## Cora acc 0.788-0.810 mean 0.799, cases 500, isolated 0
+ message share of subgraph 37.1% median message edges 24.5
+  t0.2 kept every message edge 106/500=21.2% share of message edges kept 95.3% non-message kept 0
+  t0.5 kept every message edge 25/500=5.0% share of message edges kept 48.4% non-message kept 0
+ same label without any edges 256/500=51.2% | correct: alone 215/256=84.0% needs graph 191/244=78.3% | score>=.9 alone 178/297=59.9%
+  t0.2     removing changes: all 244/500=48.8% alone 1/256=0.4% needs-graph 243/244=99.6% | keeping suffices: all 497/500=99.4% alone 254/256=99.2% needs-graph 243/244=99.6% | suff-not-nec 253/500=50.6%, of which alone 253/253=100.0%
+  t0.5     removing changes: all 265/500=53.0% alone 28/256=10.9% needs-graph 237/244=97.1% | keeping suffices: all 495/500=99.0% alone 253/256=98.8% needs-graph 242/244=99.2% | suff-not-nec 231/500=46.2%, of which alone 226/231=97.8%
+  top0.1   removing changes: all 29/500=5.8% alone 9/256=3.5% needs-graph 20/244=8.2% | keeping suffices: all 283/500=56.6% alone 250/256=97.7% needs-graph 33/244=13.5% | suff-not-nec 264/500=52.8%, of which alone 241/264=91.3%
+  top0.25  removing changes: all 49/500=9.8% alone 7/256=2.7% needs-graph 42/244=17.2% | keeping suffices: all 338/500=67.6% alone 249/256=97.3% needs-graph 89/244=36.5% | suff-not-nec 302/500=60.4%, of which alone 242/302=80.1%
+  top0.5   removing changes: all 108/500=21.6% alone 16/256=6.2% needs-graph 92/244=37.7% | keeping suffices: all 437/500=87.4% alone 250/256=97.7% needs-graph 187/244=76.6% | suff-not-nec 337/500=67.4%, of which alone 235/337=69.7%
+  rnd0.1   removing changes: all 29/500=5.8% alone 9/256=3.5% needs-graph 20/244=8.2% | keeping suffices: all 318/500=63.6% alone 251/256=98.0% needs-graph 67/244=27.5% | suff-not-nec 303/500=60.6%, of which alone 243/303=80.2%
+  rnd0.25  removing changes: all 48/500=9.6% alone 12/256=4.7% needs-graph 36/244=14.8% | keeping suffices: all 377/500=75.4% alone 249/256=97.3% needs-graph 128/244=52.5% | suff-not-nec 343/500=68.6%, of which alone 238/343=69.4%
+  rnd0.5   removing changes: all 69/500=13.8% alone 11/256=4.3% needs-graph 58/244=23.8% | keeping suffices: all 440/500=88.0% alone 248/256=96.9% needs-graph 192/244=78.7% | suff-not-nec 380/500=76.0%, of which alone 238/380=62.6%
+
+## CiteSeer acc 0.670-0.692 mean 0.680, cases 490, isolated 10
+ message share of subgraph 37.4% median message edges 9.0
+  t0.2 kept every message edge 132/490=26.9% share of message edges kept 93.0% non-message kept 0
+  t0.5 kept every message edge 82/490=16.7% share of message edges kept 57.4% non-message kept 0
+ same label without any edges 293/490=59.8% | correct: alone 217/293=74.1% needs graph 126/197=64.0% | score>=.9 alone 183/259=70.7%
+  t0.2     removing changes: all 201/490=41.0% alone 4/293=1.4% needs-graph 197/197=100.0% | keeping suffices: all 485/490=99.0% alone 293/293=100.0% needs-graph 192/197=97.5% | suff-not-nec 289/490=59.0%, of which alone 289/289=100.0%
+  t0.5     removing changes: all 206/490=42.0% alone 19/293=6.5% needs-graph 187/197=94.9% | keeping suffices: all 480/490=98.0% alone 293/293=100.0% needs-graph 187/197=94.9% | suff-not-nec 280/490=57.1%, of which alone 274/280=97.9%
+  top0.1   removing changes: all 36/490=7.3% alone 8/293=2.7% needs-graph 28/197=14.2% | keeping suffices: all 326/490=66.5% alone 290/293=99.0% needs-graph 36/197=18.3% | suff-not-nec 298/490=60.8%, of which alone 282/298=94.6%
+  top0.25  removing changes: all 60/490=12.2% alone 10/293=3.4% needs-graph 50/197=25.4% | keeping suffices: all 361/490=73.7% alone 288/293=98.3% needs-graph 73/197=37.1% | suff-not-nec 316/490=64.5%, of which alone 278/316=88.0%
+  top0.5   removing changes: all 99/490=20.2% alone 12/293=4.1% needs-graph 87/197=44.2% | keeping suffices: all 426/490=86.9% alone 290/293=99.0% needs-graph 136/197=69.0% | suff-not-nec 339/490=69.2%, of which alone 278/339=82.0%
+  rnd0.1   removing changes: all 39/490=8.0% alone 5/293=1.7% needs-graph 34/197=17.3% | keeping suffices: all 348/490=71.0% alone 286/293=97.6% needs-graph 62/197=31.5% | suff-not-nec 320/490=65.3%, of which alone 281/320=87.8%
+  rnd0.25  removing changes: all 53/490=10.8% alone 9/293=3.1% needs-graph 44/197=22.3% | keeping suffices: all 380/490=77.6% alone 284/293=96.9% needs-graph 96/197=48.7% | suff-not-nec 339/490=69.2%, of which alone 275/339=81.1%
+  rnd0.5   removing changes: all 77/490=15.7% alone 10/293=3.4% needs-graph 67/197=34.0% | keeping suffices: all 429/490=87.6% alone 284/293=96.9% needs-graph 145/197=73.6% | suff-not-nec 364/490=74.3%, of which alone 274/364=75.3%
+
+## PubMed acc 0.783-0.789 mean 0.786, cases 500, isolated 0
+ message share of subgraph 33.1% median message edges 30.0
+  t0.2 kept every message edge 86/500=17.2% share of message edges kept 95.8% non-message kept 0
+  t0.5 kept every message edge 10/500=2.0% share of message edges kept 24.7% non-message kept 0
+ same label without any edges 330/500=66.0% | correct: alone 266/330=80.6% needs graph 118/170=69.4% | score>=.9 alone 82/145=56.6%
+  t0.2     removing changes: all 171/500=34.2% alone 1/330=0.3% needs-graph 170/170=100.0% | keeping suffices: all 499/500=99.8% alone 330/330=100.0% needs-graph 169/170=99.4% | suff-not-nec 329/500=65.8%, of which alone 329/329=100.0%
+  t0.5     removing changes: all 202/500=40.4% alone 35/330=10.6% needs-graph 167/170=98.2% | keeping suffices: all 499/500=99.8% alone 330/330=100.0% needs-graph 169/170=99.4% | suff-not-nec 298/500=59.6%, of which alone 295/298=99.0%
+  top0.1   removing changes: all 31/500=6.2% alone 8/330=2.4% needs-graph 23/170=13.5% | keeping suffices: all 357/500=71.4% alone 330/330=100.0% needs-graph 27/170=15.9% | suff-not-nec 337/500=67.4%, of which alone 322/337=95.5%
+  top0.25  removing changes: all 82/500=16.4% alone 15/330=4.5% needs-graph 67/170=39.4% | keeping suffices: all 383/500=76.6% alone 330/330=100.0% needs-graph 53/170=31.2% | suff-not-nec 324/500=64.8%, of which alone 315/324=97.2%
+  top0.5   removing changes: all 129/500=25.8% alone 10/330=3.0% needs-graph 119/170=70.0% | keeping suffices: all 453/500=90.6% alone 329/330=99.7% needs-graph 124/170=72.9% | suff-not-nec 340/500=68.0%, of which alone 319/340=93.8%
+  rnd0.1   removing changes: all 18/500=3.6% alone 2/330=0.6% needs-graph 16/170=9.4% | keeping suffices: all 352/500=70.4% alone 328/330=99.4% needs-graph 24/170=14.1% | suff-not-nec 347/500=69.4%, of which alone 326/347=93.9%
+  rnd0.25  removing changes: all 39/500=7.8% alone 5/330=1.5% needs-graph 34/170=20.0% | keeping suffices: all 379/500=75.8% alone 327/330=99.1% needs-graph 52/170=30.6% | suff-not-nec 361/500=72.2%, of which alone 322/361=89.2%
+  rnd0.5   removing changes: all 78/500=15.6% alone 4/330=1.2% needs-graph 74/170=43.5% | keeping suffices: all 422/500=84.4% alone 325/330=98.5% needs-graph 97/170=57.1% | suff-not-nec 378/500=75.6%, of which alone 321/378=84.9%
+
+## ALL acc 0.670-0.810 mean 0.755, cases 1490, isolated 10
+ message share of subgraph 34.9% median message edges 21.0
+  t0.2 kept every message edge 324/1490=21.7% share of message edges kept 95.2% non-message kept 0
+  t0.5 kept every message edge 117/1490=7.9% share of message edges kept 37.5% non-message kept 0
+ same label without any edges 879/1490=59.0% | correct: alone 698/879=79.4% needs graph 435/611=71.2% | score>=.9 alone 443/701=63.2%
+  t0.2     removing changes: all 616/1490=41.3% alone 6/879=0.7% needs-graph 610/611=99.8% | keeping suffices: all 1481/1490=99.4% alone 877/879=99.8% needs-graph 604/611=98.9% | suff-not-nec 871/1490=58.5%, of which alone 871/871=100.0%
+  t0.5     removing changes: all 673/1490=45.2% alone 82/879=9.3% needs-graph 591/611=96.7% | keeping suffices: all 1474/1490=98.9% alone 876/879=99.7% needs-graph 598/611=97.9% | suff-not-nec 809/1490=54.3%, of which alone 795/809=98.3%
+  top0.1   removing changes: all 96/1490=6.4% alone 25/879=2.8% needs-graph 71/611=11.6% | keeping suffices: all 966/1490=64.8% alone 870/879=99.0% needs-graph 96/611=15.7% | suff-not-nec 899/1490=60.3%, of which alone 845/899=94.0%
+  top0.25  removing changes: all 191/1490=12.8% alone 32/879=3.6% needs-graph 159/611=26.0% | keeping suffices: all 1082/1490=72.6% alone 867/879=98.6% needs-graph 215/611=35.2% | suff-not-nec 942/1490=63.2%, of which alone 835/942=88.6%
+  top0.5   removing changes: all 336/1490=22.6% alone 38/879=4.3% needs-graph 298/611=48.8% | keeping suffices: all 1316/1490=88.3% alone 869/879=98.9% needs-graph 447/611=73.2% | suff-not-nec 1016/1490=68.2%, of which alone 832/1016=81.9%
+  rnd0.1   removing changes: all 86/1490=5.8% alone 16/879=1.8% needs-graph 70/611=11.5% | keeping suffices: all 1018/1490=68.3% alone 865/879=98.4% needs-graph 153/611=25.0% | suff-not-nec 970/1490=65.1%, of which alone 850/970=87.6%
+  rnd0.25  removing changes: all 140/1490=9.4% alone 26/879=3.0% needs-graph 114/611=18.7% | keeping suffices: all 1136/1490=76.2% alone 860/879=97.8% needs-graph 276/611=45.2% | suff-not-nec 1043/1490=70.0%, of which alone 835/1043=80.1%
+  rnd0.5   removing changes: all 224/1490=15.0% alone 25/879=2.8% needs-graph 199/611=32.6% | keeping suffices: all 1291/1490=86.6% alone 857/879=97.5% needs-graph 434/611=71.0% | suff-not-nec 1122/1490=75.3%, of which alone 833/1122=74.2%

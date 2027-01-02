@@ -101,8 +101,8 @@ def vocabulary_neighbours(data, node: int, limit: int = 5):
 def explain_case(explainer, data, node: int, threshold: float):
     """One GNNExplainer run, reduced to the record the adapter takes.
 
-    Returns the kept edges, the size of the subgraph they were kept from, and
-    the explanation itself, so the fidelity metric scores the same run rather
+    Returns the kept edges, the size of the subgraph they were kept from, how
+    many of those edges can reach the output, and the explanation itself, so the fidelity metric scores the same run rather
     than a second one with a different mask.
     """
     import torch
@@ -119,6 +119,14 @@ def explain_case(explainer, data, node: int, threshold: float):
     )
     candidate_edges = int(edge_filter.sum())
 
+    # Most of that subgraph cannot influence a 2-layer model's output for this
+    # node. Only an edge that points at the node or at one of its neighbours
+    # carries anything to it, so that is what a selection has to be judged
+    # against: "113 of 450" can be every edge there was.
+    sources, targets = data.edge_index
+    ends = torch.cat([sources[targets == node], torch.tensor([node])])
+    reachable_edges = int(torch.isin(targets, ends).sum())
+
     kept = (mask >= threshold) & edge_filter
     order = torch.argsort(mask[kept], descending=True)
     indices = kept.nonzero(as_tuple=True)[0][order]
@@ -131,7 +139,21 @@ def explain_case(explainer, data, node: int, threshold: float):
             "weight": round(float(mask[position]), 4),
             "hop": 1 if node in (src, dst) else 2,
         })
-    return evidence, candidate_edges, explanation
+    return evidence, candidate_edges, reachable_edges, explanation
+
+
+def without_graph(model, data):
+    """Class probabilities for every paper on its own, with no citations.
+
+    The control for an edge explanation. Dropping the edges from the input lets
+    the GCN recompute its normalisation; masking them, which is what fidelity
+    does, keeps the old one and so turns the paper's own words down as well.
+    """
+    import torch
+
+    with torch.no_grad():
+        no_edges = torch.empty((2, 0), dtype=torch.long)
+        return model(data.x, no_edges).softmax(dim=1)
 
 
 def fidelity_of(explainer, explanation, threshold: float):
@@ -170,6 +192,11 @@ def main(argv=None):
                          "the sample across score bands: explaining only the "
                          "top scores says nothing about where the model is "
                          "wrong.")
+    ap.add_argument("--papers", type=int, nargs="+", default=None,
+                    help="explain exactly these papers instead of sampling. "
+                         "Scores shift a little between library versions, and "
+                         "the sample shifts with them; this keeps a run "
+                         "comparable with an earlier one.")
     ap.add_argument("--epochs", type=int, default=200)
     ap.add_argument("--explainer-epochs", type=int, default=100)
     ap.add_argument("--hidden", type=int, default=16)
@@ -197,6 +224,7 @@ def main(argv=None):
 
     probabilities = logits.softmax(dim=1)
     scores, predicted = probabilities.max(dim=1)
+    alone = without_graph(model, data)
 
     # Which predictions to explain is gnninspect's own decision, made by the
     # same seeded, stratified step the GO pipeline uses.
@@ -204,6 +232,8 @@ def main(argv=None):
             for n in data.test_mask.nonzero(as_tuple=True)[0]]
     chosen = [p["node"] for p in select_predictions(
         pool, args.cases, args.select, seed=args.seed)]
+    if args.papers:
+        chosen = sorted(args.papers, key=lambda n: -float(scores[n]))
 
     explainer = Explainer(
         model=model,
@@ -220,7 +250,7 @@ def main(argv=None):
     records = []
     for rank, node in enumerate(chosen, start=1):
         topic_index = int(predicted[node])
-        evidence, candidate_edges, explanation = explain_case(
+        evidence, candidate_edges, reachable_edges, explanation = explain_case(
             explainer, data, node, args.threshold
         )
         fid_plus, fid_minus = fidelity_of(explainer, explanation, args.threshold)
@@ -246,6 +276,12 @@ def main(argv=None):
             "split": "test",
             "degree": int(degrees[node]),
             "candidate_edges": candidate_edges,
+            "reachable_edges": reachable_edges,
+            "without_graph": {
+                "topic": TOPICS[int(alone[node].argmax())],
+                # the score of the topic predicted WITH the graph
+                "score": round(float(alone[node][topic_index]), 4),
+            },
             "evidence": evidence,
             "fidelity": fid_plus,
             "threshold": args.threshold,
@@ -265,7 +301,9 @@ def main(argv=None):
         })
         print(f"  [{rank}/{len(chosen)}] paper_{node} -> {TOPICS[topic_index]} "
               f"score {float(scores[node]):.2f}, "
-              f"{len(evidence)} of {candidate_edges} edges kept", flush=True)
+              f"{len(evidence)} of {reachable_edges} reachable edges kept "
+              f"({candidate_edges} in the subgraph), without the graph "
+              f"{float(alone[node][topic_index]):.2f}", flush=True)
 
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -305,7 +343,7 @@ def main(argv=None):
             )
             print(json.dumps(layer))
 
-        payload = view.build(conn, limit=args.cases)
+        payload = view.build(conn, limit=max(args.cases, len(chosen)))
     finally:
         conn.close()
 
@@ -324,6 +362,12 @@ def main(argv=None):
     print(f"{len(payload['cases'])} cases: {circular} resting only on the "
           f"relationship the model trained on, {hubbed} routed mostly through "
           f"one neighbour, {wrong} disagreeing with the held-out label")
+    same = sum(1 for c in payload["cases"]
+               if c["flags"].get("flag_survives_without_graph"))
+    kept_all = sum(1 for c in payload["cases"]
+                   if c["flags"].get("flag_kept_every_reachable_edge"))
+    print(f"{same} get the same label without the graph; {kept_all} "
+          f"explanations kept every edge that could matter")
     return 0
 
 

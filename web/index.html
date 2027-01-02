@@ -199,11 +199,10 @@
       (c) => flagOf(c, "flag_support_is_circular") === true],
     ["wrong", "disagrees with the held-out label",
       (c) => flagOf(c, "flag_matches_held_out_topic") === false],
-    // The one the other three cannot see: the model does not depend on the
-    // edges the explanation names.
-    ["unneeded", "model does not need the evidence",
-      (c) => (c.explanations || []).some(
-        (x) => x.fidelity != null && x.fidelity === 0)],
+    // The one the other three cannot see: the model answers the same with no
+    // edges at all, so none of them is the reason.
+    ["alone", "same answer without the graph",
+      (c) => flagOf(c, "flag_survives_without_graph") === true],
   ].filter(([, , test]) => cases.some(test));
 
   const active = {};
@@ -409,7 +408,7 @@
     const evidence = (c.explanations || []).flatMap((x) => x.evidence || []);
     const far = evidence.filter((e) => e.hop === 2).length;
     if (far && built.hub) {
-      bits.push(`${far} of its ${evidence.length} edges never touch the paper `
+      bits.push(`${far} of the ${evidence.length} edges shown never touch the paper `
         + `at all — they are two hops out, and the model has two layers, so `
         + `they reach it only through a neighbour. Gold marks every edge `
         + `through ${built.hub[0]}`);
@@ -479,7 +478,10 @@
     // Never the kept count on its own: an explanation that kept 3 of 2,800 is
     // not automatically crisp, it may just have a high threshold.
     if (x.kept_edges != null && x.candidate_edges) {
-      bits.push(`kept ${x.kept_edges} of ${x.candidate_edges} candidate edges`);
+      bits.push(x.reachable_edges
+        ? `kept ${x.kept_edges} of ${x.reachable_edges} edges that could matter `
+          + `(${x.candidate_edges} in the subgraph)`
+        : `kept ${x.kept_edges} of ${x.candidate_edges} candidate edges`);
     }
     if (x.sparsity != null) bits.push(`sparsity ${x.sparsity.toFixed(2)}`);
     bits.push(x.fidelity == null
@@ -496,12 +498,34 @@
     const enough = x.fidelity_minus != null && x.fidelity_minus === 0;
 
     const tests = [];
+    const alone = flagOf(c, "flag_survives_without_graph");
+    const aloneScore = flagOf(c, "flag_score_without_graph");
+    const keptAll = flagOf(c, "flag_kept_every_reachable_edge");
+    const scored = aloneScore == null ? "" : ` (score ${aloneScore.toFixed(2)})`;
+    if (alone != null) {
+      tests.push({
+        on: !alone,
+        head: alone ? "The graph is not needed" : "The graph is needed",
+        body: alone
+          ? `the model gives the same answer with no edges at all${scored}.`
+          : `with no edges, the model gives a different answer.`,
+      });
+    }
+    if (keptAll != null) {
+      tests.push({
+        on: !keptAll,
+        head: keptAll ? "Nothing was selected" : "A real selection",
+        body: keptAll
+          ? `the explanation is every edge that could matter `
+            + `(${x.kept_edges} of ${x.reachable_edges}).`
+          : `${x.kept_edges} of the ${x.reachable_edges} edges that could matter.`,
+      });
+    }
     if (hub != null) {
       tests.push({
         on: null,
         head: `The mask points somewhere: ${(hub * 100).toFixed(0)}% of its weight`,
-        body: `runs through one neighbour, over ${x.kept_edges} of `
-          + `${x.candidate_edges} candidate edges.`,
+        body: "runs through one neighbour.",
       });
     }
     if (x.fidelity_minus != null) {
@@ -518,16 +542,23 @@
     if (x.fidelity != null) {
       tests.push({
         on: needed,
-        head: needed ? "Needed" : "Not needed",
+        head: needed ? "Label changes when masked" : "Label stays when masked",
         body: needed
-          ? `removing them changes the prediction (fid+ ${x.fidelity.toFixed(2)}).`
-          : `removing every one of them leaves the prediction unchanged `
+          ? `masking them changes the label (fid+ ${x.fidelity.toFixed(2)}).`
+          : `masking every one of them leaves the label unchanged `
             + `(fid+ ${x.fidelity.toFixed(2)}).`,
       });
     }
 
     let verdict = "";
-    if (enough && !needed) {
+    if (alone === true) {
+      verdict = "So the edges are not the reason for this answer. The model "
+        + "reaches it from the subject's own features, and a picture of the "
+        + "graph would send a reader to the wrong place.";
+    } else if (alone === false && keptAll === true) {
+      verdict = "So the graph changes this answer, but the explanation does "
+        + "not say which part of it: it names every edge that could matter.";
+    } else if (enough && !needed) {
       verdict = "So these edges are one sufficient story among several, not "
         + "the reason. A picture of them explains the model's output without "
         + "locating what the output depends on — the concentration above "

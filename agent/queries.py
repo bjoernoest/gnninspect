@@ -18,7 +18,9 @@ RETURN p.id AS id, p.src_key AS gene, p.dst_key AS term, p.score AS score,
        p.flag_support_is_circular AS circular,
        p.flag_ancestor_already_annotated AS tautological,
        p.flag_neighbours_with_term AS neighbours,
-       p.flag_experimental_neighbours AS experimental_neighbours
+       p.flag_experimental_neighbours AS experimental_neighbours,
+       p.flag_survives_without_graph AS survives_without_graph,
+       p.flag_kept_every_reachable_edge AS kept_every_reachable_edge
 ORDER BY p.score DESC
 LIMIT $limit
 """
@@ -27,7 +29,7 @@ EXPLANATION_QUALITY = """
 MATCH (p:Prediction {id: $id})-[:EXPLAINED_BY]->(x:Explanation)
 RETURN x.method AS method, x.fidelity AS fidelity, x.sparsity AS sparsity,
        x.kept_edges AS kept_edges, x.candidate_edges AS candidate_edges,
-       x.threshold AS threshold
+       x.reachable_edges AS reachable_edges, x.threshold AS threshold
 """
 
 EVIDENCE = """

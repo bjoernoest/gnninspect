@@ -2,7 +2,7 @@
 
 **A prediction is only useful if someone can check it.**
 
-<img src="docs/images/header.svg" alt="gnninspect: the explanation concentrates 65% of its weight on one neighbour, yet removing every edge it names leaves the prediction unchanged" width="860">
+<img src="docs/images/header.svg" alt="gnninspect: the explanation shows 113 citations, yet the model gives the same wrong answer without any of them" width="860">
 
 
 Your model says gene X does Y, with score 0.94. A reader has the number and a
@@ -26,13 +26,16 @@ Cora with its predictions packaged: 24 predictions, their evidence, and the
 checks that passed or failed on each. Pick a prediction on the left; the panel
 draws its citation neighbourhood and shows what the score rested on.
 
-Worth the click: in **11 of the 24**, keeping only the edges the explainer
-selected reproduces the prediction (fid− 0.00) *and* deleting every one of them
-leaves it unchanged (fid+ 0.00). The explanation is a sufficient story, not the
-reason. `paper_2078` is the clearest: 65% of the mask's weight funnels through
-one neighbour, 39 of its 45 edges never touch the paper at all, the score is
-0.95 — and the paper is actually Probabilistic Methods. A page that showed only
-the attribution would have made that prediction look well supported.
+Worth the click: **17 of the 24 predictions stay the same when the model sees
+the paper alone, with no citations at all.** `paper_2078` is the clearest. It is
+scored 0.96, its explanation shows 113 citations, and it is wrong: the paper is
+actually Probabilistic Methods. Without a single citation the model gives the
+same wrong label with a score of 1.00. The mistake comes from the paper's own
+words, and no picture of the graph would have said so.
+
+The explanations also select nothing here. At the usual threshold of 0.2, all 24
+keep every edge that can influence the paper. "113 of 450 edges" sounds
+selective; "113 of 113" is what it was.
 
 The same page is in [`web/`](web), served from there by GitHub Pages. To
 rebuild it from the model:
@@ -42,11 +45,9 @@ pip install -e ".[demo]"
 python examples/cora/run_demo.py --out web
 ```
 
-The headline from that run: `paper_2078 -> Genetic_Algorithms`, **scored
-0.95**, actually *Probabilistic_Methods*. The store says 65% of the mask weight
-runs through one neighbour, 113 of 450 candidate edges were kept, and fid+ at
-that threshold is **0.00** -- removing the entire "explanation" leaves the
-prediction unchanged. The score says none of that.
+The run above explains the same papers as the committed demo when given
+`--papers`; see [the example's README](examples/cora/README.md).
+
 [What the whole run says.](examples/cora/README.md)
 
 ## What a package holds
@@ -96,11 +97,16 @@ prediction = Prediction(
     score=0.94, model="my_gnn", version="v3",
     explanation=Explanation(
         method="gnnexplainer", evidence=edges,
-        candidate_edges=2800,     # the denominator, always
+        candidate_edges=2800,     # the subgraph, always
+        reachable_edges=640,      # the edges that can influence the output
         fidelity=0.73, threshold=0.2,
     ),
 )
-prediction.flags = sanity_flags(prediction, training_rel_types={"CO_EXPRESSED"})
+prediction.flags = sanity_flags(
+    prediction, training_rel_types={"CO_EXPRESSED"},
+    # the control: run the model on the subject alone, without any edges
+    without_graph=(False, 0.31),   # same answer?, score
+)
 
 # gnninspect.store.connect is relate.connect with the checkpoint format
 # settled first, so a page can open what you write.
@@ -150,7 +156,21 @@ stored. It cannot invent a score and have it pass.
 | `agent/` | read-only agent instructions, query cookbook, citation verifier |
 | `web/`, `js/evidence-viewer/` | the general viewer ([live](https://bjoernoest.dk/gnninspect/)), and the gene-function one |
 | `examples/cora/` | the runnable example |
+| `studies/no-graph-control/` | how often a prediction needs the graph, on three datasets |
 | `examples/vantagego/` | the gene-function adapters ([docs](docs/GENE_FUNCTION.md)) |
+
+## Two controls for every edge explanation
+
+| control | what it catches |
+| --- | --- |
+| **Without the graph** (`without_graph`) | The model gives the same answer for the subject alone, so no set of edges can be the reason for it. |
+| **Edges that could matter** (`reachable_edges`) | The explanation kept everything it could, so it does not say which edges matter. |
+
+Use the first one rather than masking alone. In a GCN, masking the edges also
+scales down the subject's own features, so the score falls even when the edges
+were not needed. Across 1,490 predictions on three public datasets, 79% kept
+their label without the graph. [The study, its code and its
+results](studies/no-graph-control).
 
 ## Adding evidence later
 
