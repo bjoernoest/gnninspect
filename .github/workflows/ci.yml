@@ -37,7 +37,8 @@ jobs:
       - name: Tests against fakes
         run: |
           for t in tests/test_adapters.py tests/test_pyg_adapter.py \
-                   tests/test_validate.py tests/test_agent.py \
+                   tests/test_validate.py tests/test_json_codec.py \
+                   tests/test_agent.py \
                    tests/test_delivery.py \
                    tests/test_literature.py tests/test_pipeline.py \
                    tests/test_provenance.py \
@@ -58,6 +59,26 @@ jobs:
         run: |
           python spec/conformance/build.py --out build/conformance
           gnninspect-validate build/conformance/reference.rl --strict
+
+      # The JSON encoding has to be checkable by someone who has installed
+      # nothing but this package, so it is checked here without the engine.
+      - name: The JSON encoding needs no engine
+        run: |
+          pip download relate-db --no-deps -d /tmp/unused >/dev/null 2>&1 || true
+          python - <<'EOF'
+          import subprocess, sys, json
+          from gnninspect.json_codec import write_json
+          from gnninspect.evidence import EvidenceEdge, Explanation, Prediction
+          write_json("build/smoke.json", [Prediction(
+              src_key="a", dst_key="b", src_label="N", dst_label="N", score=0.5,
+              model="m", version="v",
+              explanation=Explanation("x", [EvidenceEdge("a", "R", "b", 0.5, 1, "N", "N")],
+                                      candidate_edges=10, fidelity=0.1))],
+              node_labels={"N"}, rel_types={"R"}, key_properties={"N": "key"},
+              manifest={"source": "smoke"})
+          assert "relate" not in sys.modules, "the JSON path pulled in an engine"
+          EOF
+          gnninspect-validate build/smoke.json --strict
 
   browser:
     # The loader's own tests run against a fake engine. This job opens a store

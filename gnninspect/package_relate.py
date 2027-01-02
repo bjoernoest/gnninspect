@@ -576,7 +576,22 @@ def write_package(
         explained = len(writer.write_explanations(predictions))
 
         if manifest:
-            writer.write_manifest(manifest, source=manifest.get("source", "manifest"))
+            # The schema definition travels with the package. Without it a
+            # store cannot say which property holds a label's key, so it
+            # cannot be exported to another encoding and read back without
+            # someone guessing -- and a format whose round trip needs a guess
+            # is not really a format.
+            writer.write_manifest(
+                {
+                    **manifest,
+                    "schema_definition": json.dumps({
+                        "node_labels": sorted(node_labels),
+                        "rel_types": sorted(rel_types),
+                        "key_properties": dict(key_properties),
+                    }, sort_keys=True),
+                },
+                source=manifest.get("source", "manifest"),
+            )
 
     return {
         "nodes": len(writer._written_nodes),

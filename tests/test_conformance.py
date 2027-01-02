@@ -46,6 +46,19 @@ from gnninspect.evidence import SCHEMA_VERSION  # noqa: E402
 from gnninspect.store import connect  # noqa: E402
 from gnninspect.validate import MUST, SHOULD, validate  # noqa: E402
 
+def prediction_ids(path):
+    """Prediction ids in a store, for comparing against a document's."""
+    from gnninspect.validate import read_store
+
+    conn = connect(str(path))
+    try:
+        return {row["id"] for row in read_store(conn).predictions}
+    finally:
+        close = getattr(conn, "close", None)
+        if close:
+            close()
+
+
 SPEC = Path(__file__).resolve().parents[1] / "spec" / "conformance"
 CASES = json.loads((SPEC / "cases.json").read_text())
 
@@ -112,6 +125,48 @@ with tempfile.TemporaryDirectory() as tmp:
     check("the unscored explanation is declared in the manifest",
           any("not_run__per_case_fidelity" in dict(m["p"]) for m in manifests))
     check("and that is what keeps the reference conforming", report.ok)
+
+    # --- the same package, the other encoding --------------------------
+    # The format's claim is that an encoding is a detail. That is only true if
+    # a package survives the trip and the rules say the same thing about it
+    # either way, so the trip is part of the suite rather than a footnote.
+    from gnninspect.json_codec import from_store, read_json, to_store
+    import json as _json
+
+    conn = connect(str(built["reference"]))
+    try:
+        document = from_store(conn)
+    finally:
+        close = getattr(conn, "close", None)
+        if close:
+            close()
+
+    as_json = Path(tmp) / "reference-from-store.json"
+    as_json.write_text(_json.dumps(document, indent=2))
+    json_report = validate(None, view=read_json(as_json), store=str(as_json))
+    check("the reference package conforms after rl -> json",
+          json_report.ok, str([str(v) for v in json_report.violations]))
+    check("and the rules saw the same number of predictions",
+          json_report.counts["predictions"] == report.counts["predictions"])
+    check("and the same evidence",
+          json_report.counts["evidence"] == report.counts["evidence"])
+
+    back = Path(tmp) / "round-trip.rl"
+    conn = connect(str(back))
+    try:
+        counts = to_store(document, conn)
+        round_trip = validate(conn, store=str(back))
+    finally:
+        close = getattr(conn, "close", None)
+        if close:
+            close()
+    check("the document loads back into a store", counts.get("predictions") == 2,
+          str(counts))
+    check("and still conforms after json -> rl", round_trip.ok,
+          str([str(v) for v in round_trip.violations]))
+    check("the ids survived the round trip, so a layer added later still finds them",
+          {p["id"] for p in read_json(as_json).predictions} == prediction_ids(back),
+          "ids differ")
 
 print()
 print(f"{len(FAILURES)} failure(s)" if FAILURES else "all checks passed")

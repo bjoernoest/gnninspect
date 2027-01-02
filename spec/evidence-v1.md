@@ -15,6 +15,33 @@ of packages that must fail, and `gnninspect-validate` is one implementation of
 the rules below -- not the definition of them. A writer in another language
 conforms by satisfying this document, not by calling that code.
 
+## Why this shape
+
+A prediction with an explanation attached is an argument, and the format's
+four node kinds are the parts of one. Toulmin's account of an argument
+(*The Uses of Argument*, 1958) names six; a reader checks an argument by
+asking for each part in turn.
+
+| Toulmin | the question | in a package |
+| --- | --- | --- |
+| claim | what is proposed? | `Prediction`: subject, object, score |
+| grounds | on what evidence? | the `EVIDENCE` edges the explanation kept, with their weights |
+| warrant | why does that evidence bear on the claim? | `Explanation`: the method that ties those edges to the score |
+| backing | what else supports the warrant? | layers added later: literature candidates, annotation provenance, other networks |
+| qualifier | how strongly is it claimed? | the score, and the explanation's `fidelity` and `sparsity` |
+| rebuttal | when would it not hold? | the `flag_*` properties, and a reader's `refuted` verdict |
+
+The frame earns its place by making an empty part visible. A prediction with
+grounds but no warrant, or a warrant whose fidelity was never computed, is a
+recognisable kind of broken argument rather than a gap nobody notices -- which
+is why `not_run__*` sits on the manifest and why
+`honesty.unscored-fidelity-declared` is a MUST. A missing qualifier is not a
+strong claim; it is an unqualified one, and a reader is entitled to know which
+they are being handed.
+
+Backing stays a candidate, and the format keeps it that way: a literature edge
+says a paper may report the link, not that it does.
+
 ## The shape
 
 Four kinds of node carry the format. Everything else in a store -- genes,
@@ -43,6 +70,33 @@ An evidence edge keeps its `rel_type`. "The neighbours pushed this up" and "the
 neighbours already carry this label" are different claims about a prediction,
 and a format that pools them into one weight throws away the only thing that
 separates a mechanism from guilt-by-association.
+
+## Encodings
+
+The format has two encodings, and a package is the same package in either.
+
+| encoding | extension | needs | for |
+| --- | --- | --- | --- |
+| store | `.rl` | a graph engine | the questions a reader actually has, which are traversals |
+| `json/1` | `.json` | the standard library | reading, checking and passing a package on before installing anything |
+
+`gnninspect-validate` accepts both and applies the same rules to both, and the
+conformance suite checks the reference package in both, including the round
+trip through each. A format with an encoding its own validator cannot read has
+one encoding and a rumour.
+
+The store is the encoding to reach for when a reader will ask questions of a
+package. The JSON document is the one to reach for when somebody has not yet
+decided whether to care, and asking them to install a database first is how
+that decision gets made for them.
+
+Two things make the round trip work, and a writer in another language needs
+both. A store records its own `schema_definition` on the manifest -- the node
+labels, relationship types and which property holds each label's key -- so a
+document exported from it can be loaded back without anyone guessing. And a
+document states `encoding`, which a viewer-shaped dump of the same data does
+not: that field, not the file extension, is what tells a reader it is looking
+at the format.
 
 ## Identifiers
 

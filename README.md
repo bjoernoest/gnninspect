@@ -166,6 +166,14 @@ stored. It cannot invent a score and have it pass.
 | `examples/cora/` | the runnable example |
 | `examples/vantagego/` | the gene-function adapters ([docs](docs/GENE_FUNCTION.md)) |
 
+Each prediction is stored as a Toulmin-style argument: the claim is the
+`Prediction`, the grounds are the evidence edges, the warrant is the
+`Explanation` that ties them to the score, the qualifier is the score with
+fidelity and sparsity, and the rebuttal is the flags. The frame is there to
+make an empty part visible -- a warrant whose fidelity was never computed is a
+broken argument, not a silent gap. [Why this
+shape](spec/evidence-v1.md#why-this-shape) has the table.
+
 ## The format, and checking a package against it
 
 The store is a format, not just whatever this package happens to write:
@@ -175,7 +183,19 @@ manifest states the version it was written to.
 
 ```bash
 gnninspect-validate evidence/v1.rl
-gnninspect-validate --rules          # the 18 rules, MUST and SHOULD
+gnninspect-validate evidence/v1.json   # same rules, no engine needed
+gnninspect-validate --rules            # the 18 rules, MUST and SHOULD
+```
+
+There are two encodings. The `.rl` store answers questions -- a reader's
+questions are traversals -- and needs an engine. The JSON document needs
+nothing but a JSON parser, which matters before somebody has decided whether
+to care:
+
+```python
+from gnninspect.adapters import load
+
+load("pyg").build(cases).write_json("evidence/run.json")
 ```
 
 Most of the rules are structural -- an id that derives from its own

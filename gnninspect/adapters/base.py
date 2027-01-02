@@ -101,6 +101,30 @@ class AdapterPackage:
         )
 
 
+    def write_json(self, path, *, source: str | None = None) -> dict:
+        """Write this package as a JSON document instead of a store.
+
+        Same format, other encoding, and no engine: an adapter's output can be
+        checked and handed on before anybody installs a database.
+        """
+        from gnninspect.json_codec import write_json
+
+        manifest = dict(self.manifest)
+        if source:
+            manifest["source"] = source
+        manifest.setdefault("source", manifest.get("adapter", "adapter"))
+        for name, reason in self.checks_not_run.items():
+            manifest[f"not_run__{name}"] = reason
+
+        return write_json(
+            path, self.predictions,
+            node_labels=self.node_labels, rel_types=self.rel_types,
+            key_properties=self.key_properties,
+            node_properties=self.node_properties or None,
+            context_edges=self.context_edges, manifest=manifest,
+        )
+
+
 @runtime_checkable
 class Adapter(Protocol):
     """A module (or object) exposing ``NAME`` and ``build``."""
