@@ -1,0 +1,65 @@
+{
+  "schema": "evidence/v1",
+  "model": "reference_gcn",
+  "version": "v1",
+  "node_labels": ["Paper", "Topic"],
+  "rel_types": ["CITES", "HAS_TOPIC"],
+  "key_properties": {"Paper": "paper_id", "Topic": "topic"},
+  "node_properties": [
+    ["Paper", "paper_0", {"split": "test"}],
+    ["Paper", "paper_1", {"split": "train"}],
+    ["Paper", "paper_2", {"split": "train"}],
+    ["Topic", "Neural_Networks", {"source": "reference"}],
+    ["Topic", "Theory", {"source": "reference"}]
+  ],
+  "context_edges": [
+    ["CITES", "Paper", "paper_0", "Paper", "paper_1", {}],
+    ["CITES", "Paper", "paper_0", "Paper", "paper_2", {}],
+    ["HAS_TOPIC", "Paper", "paper_1", "Topic", "Neural_Networks",
+     {"source": "reference training split"}]
+  ],
+  "predictions": [
+    {
+      "src_key": "paper_0", "dst_key": "Neural_Networks",
+      "src_label": "Paper", "dst_label": "Topic",
+      "score": 0.91, "rank": 1,
+      "flags": {"hub_concentration": 0.6, "split": "test"},
+      "explanation": {
+        "method": "gnnexplainer",
+        "candidate_edges": 40,
+        "fidelity": 0.37,
+        "threshold": 0.2,
+        "hyperparameters": {"epochs": 200},
+        "evidence": [
+          {"src": "paper_0", "rel_type": "CITES", "dst": "paper_1",
+           "weight": 0.80, "hop": 1, "src_label": "Paper", "dst_label": "Paper"},
+          {"src": "paper_0", "rel_type": "CITES", "dst": "paper_2",
+           "weight": 0.35, "hop": 1, "src_label": "Paper", "dst_label": "Paper"}
+        ]
+      }
+    },
+    {
+      "src_key": "paper_2", "dst_key": "Theory",
+      "src_label": "Paper", "dst_label": "Topic",
+      "score": 0.64, "rank": 2,
+      "flags": {"hub_concentration": 1.0, "split": "test"},
+      "explanation": {
+        "method": "gnnexplainer",
+        "candidate_edges": 12,
+        "threshold": 0.2,
+        "hyperparameters": {"epochs": 200},
+        "evidence": [
+          {"src": "paper_2", "rel_type": "CITES", "dst": "paper_0",
+           "weight": 0.42, "hop": 1, "src_label": "Paper", "dst_label": "Paper"}
+        ]
+      }
+    }
+  ],
+  "manifest": {
+    "source": "reference",
+    "model": "reference_gcn",
+    "version": "v1",
+    "not_run__per_case_fidelity":
+      "one of the two explanations was packaged without a fidelity pair: the reference package carries both a scored and an unscored explanation on purpose, so a validator is exercised on each."
+  }
+}

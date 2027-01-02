@@ -40,6 +40,7 @@ Issues = "https://github.com/bjoernoest/gnninspect/issues"
 [project.scripts]
 gnninspect-brief = "gnninspect.brief:main"
 gnninspect-browser = "gnninspect.browser:main"
+gnninspect-validate = "gnninspect.validate:main"
 
 [tool.hatch.build.targets.wheel]
 # agent/ ships with the package: the query cookbook is importable, and

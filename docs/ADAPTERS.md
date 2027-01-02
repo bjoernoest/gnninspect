@@ -80,6 +80,15 @@ prediction, and pooling them into one weight destroys the only signal that
 separates a mechanism from guilt-by-association. If your model splits a score
 into parts, keep the parts.
 
+## Checking what you wrote
+
+`check_schema()` catches what is wrong with a package before it is written.
+After writing, `gnninspect-validate <store>` checks it against
+[`evidence/v1`](../spec/evidence-v1.md), which is the contract a reader relies
+on. An adapter that sets `checks_not_run` is what keeps a package with
+unscored explanations conforming: without the declaration the store fails
+`honesty.unscored-fidelity-declared`, and it should.
+
 ## Flags
 
 Call `sanity_flags()` for the checks the data supports and pass `None` for the
