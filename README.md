@@ -175,7 +175,19 @@ manifest states the version it was written to.
 
 ```bash
 gnninspect-validate evidence/v1.rl
-gnninspect-validate --rules          # the 18 rules, MUST and SHOULD
+gnninspect-validate evidence/v1.json   # same rules, no engine needed
+gnninspect-validate --rules            # the 18 rules, MUST and SHOULD
+```
+
+There are two encodings. The `.rl` store answers questions -- a reader's
+questions are traversals -- and needs an engine. The JSON document needs
+nothing but a JSON parser, which matters before somebody has decided whether
+to care:
+
+```python
+from gnninspect.adapters import load
+
+load("pyg").build(cases).write_json("evidence/run.json")
 ```
 
 Most of the rules are structural -- an id that derives from its own

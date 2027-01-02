@@ -10,6 +10,7 @@ a reference package and a set of packages that must fail, each with the rule
 it must fail on.
 
     gnninspect-validate evidence/v1.rl
+    gnninspect-validate evidence/v1.json        # no engine needed
     python -m gnninspect.validate evidence/v1.rl --json
 
 A MUST violation means the package is not evidence/v1 and a reader cannot
@@ -456,7 +457,8 @@ def main(argv: list[str] | None = None) -> int:
         prog="gnninspect-validate",
         description=f"Check a store against the {SCHEMA_VERSION} format.",
     )
-    parser.add_argument("store", nargs="?", help="the .rl store to check")
+    parser.add_argument("store", nargs="?",
+                        help="the package to check: a .rl store or a .json document")
     parser.add_argument("--json", action="store_true", help="report as JSON")
     parser.add_argument("--rules", action="store_true",
                         help="print the rules and exit")
@@ -475,15 +477,23 @@ def main(argv: list[str] | None = None) -> int:
     if not args.store:
         parser.error("a store is required (or --rules)")
 
-    from gnninspect.store import connect
+    # Either encoding, same rules. A JSON document needs no engine, which is
+    # the point of having it: a reader can check a package before deciding
+    # whether to install anything.
+    if args.store.endswith(".json"):
+        from gnninspect.json_codec import read_json
 
-    conn = connect(args.store)
-    try:
-        report = validate(conn, store=args.store)
-    finally:
-        close = getattr(conn, "close", None)
-        if close:
-            close()
+        report = validate(None, view=read_json(args.store), store=args.store)
+    else:
+        from gnninspect.store import connect
+
+        conn = connect(args.store)
+        try:
+            report = validate(conn, store=args.store)
+        finally:
+            close = getattr(conn, "close", None)
+            if close:
+                close()
 
     if args.json:
         print(json.dumps(report.as_dict(), indent=2, sort_keys=True))

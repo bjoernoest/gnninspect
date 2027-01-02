@@ -30,6 +30,13 @@ First release on PyPI. 0.1.0 was tagged in the repository and never published.
   denominator that is internally consistent is not detectable from a store,
   and saying so is part of the format.
 
+- **A JSON encoding**, `json/1`. The same format and the same rules, in one
+  document that needs no graph engine: `gnninspect-validate` accepts either,
+  `AdapterPackage.write_json()` writes one, and the conformance suite checks
+  the reference package in both encodings and round trips it through each. A
+  store now records its own `schema_definition`, so the trip back does not
+  need anyone to guess which property holds a label's key.
+
 ### Reading other people's models
 
 - **`gnninspect/adapters/`**, a registry with a written

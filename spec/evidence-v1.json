@@ -58,7 +58,11 @@
       "property_prefixes": {
         "not_run__": "a check this layer did not run, valued with the reason"
       },
-      "description": "One per source that has written to the store. Evidence accumulates, so provenance is per layer rather than per file."
+      "description": "One per source that has written to the store. Evidence accumulates, so provenance is per layer rather than per file.",
+      "optional": [
+        "schema_definition",
+        "encoding"
+      ]
     }
   },
   "relationships": {
@@ -202,5 +206,26 @@
       "summary": "An evidence edge carries a non-zero weight. A zero-weight edge is a claim of support with no support in it."
     }
   ],
-  "conformance": "spec/conformance/: reference.json is the reference package as data, build.py writes it and the packages that must fail, cases.json says what a validator must report for each."
+  "conformance": "spec/conformance/: reference.json is the reference package as data, build.py writes it and the packages that must fail, cases.json says what a validator must report for each.",
+  "encodings": {
+    "store": {
+      "extension": ".rl",
+      "requires": "a graph engine",
+      "description": "The queryable encoding. A reader's questions are traversals, so this is the one to reach for when a package will be asked questions."
+    },
+    "json/1": {
+      "extension": ".json",
+      "requires": "nothing beyond a JSON parser",
+      "description": "One document, readable and writable with a standard library alone. Identified by its own `encoding` field, which a viewer-shaped dump does not set.",
+      "envelope": [
+        "schema",
+        "encoding",
+        "schema_definition",
+        "manifests",
+        "predictions",
+        "nodes",
+        "context_edges"
+      ]
+    }
+  }
 }

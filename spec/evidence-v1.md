@@ -44,6 +44,33 @@ neighbours already carry this label" are different claims about a prediction,
 and a format that pools them into one weight throws away the only thing that
 separates a mechanism from guilt-by-association.
 
+## Encodings
+
+The format has two encodings, and a package is the same package in either.
+
+| encoding | extension | needs | for |
+| --- | --- | --- | --- |
+| store | `.rl` | a graph engine | the questions a reader actually has, which are traversals |
+| `json/1` | `.json` | the standard library | reading, checking and passing a package on before installing anything |
+
+`gnninspect-validate` accepts both and applies the same rules to both, and the
+conformance suite checks the reference package in both, including the round
+trip through each. A format with an encoding its own validator cannot read has
+one encoding and a rumour.
+
+The store is the encoding to reach for when a reader will ask questions of a
+package. The JSON document is the one to reach for when somebody has not yet
+decided whether to care, and asking them to install a database first is how
+that decision gets made for them.
+
+Two things make the round trip work, and a writer in another language needs
+both. A store records its own `schema_definition` on the manifest -- the node
+labels, relationship types and which property holds each label's key -- so a
+document exported from it can be loaded back without anyone guessing. And a
+document states `encoding`, which a viewer-shaped dump of the same data does
+not: that field, not the file extension, is what tells a reader it is looking
+at the format.
+
 ## Identifiers
 
 Ids are derived, not allocated, so the same prediction written twice resolves

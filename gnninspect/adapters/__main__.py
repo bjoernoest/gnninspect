@@ -72,6 +72,11 @@ def main(argv: list[str] | None = None) -> int:
         print("dry run: pass --out to write a store")
         return 0
 
+    if args.out.endswith(".json"):
+        package.write_json(args.out)
+        print(f"wrote {args.out}: {len(package.predictions)} predictions")
+        return 0
+
     from gnninspect.store import connect
 
     conn = connect(args.out)
