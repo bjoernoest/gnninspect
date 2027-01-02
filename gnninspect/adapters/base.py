@@ -36,6 +36,7 @@ KNOWN_CHECKS = (
     "experimental_neighbours",
     "independent_support_share",
     "randomisation_sanity",
+    "node_feature_attribution",
 )
 
 

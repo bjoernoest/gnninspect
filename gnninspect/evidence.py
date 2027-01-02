@@ -11,6 +11,13 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Sequence
 
+#: The format version a package is written to. It goes on every manifest, so
+#: a reader can tell what the store promises before it starts trusting it.
+#: spec/evidence-v1.md is the format; gnninspect.validate checks a store
+#: against it.
+SCHEMA_VERSION = "evidence/v1"
+
+
 # ---------------------------------------------------------------------------
 # identifiers
 # ---------------------------------------------------------------------------

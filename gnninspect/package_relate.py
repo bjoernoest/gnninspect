@@ -21,7 +21,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Any, Iterable, Protocol, Sequence
 
-from .evidence import EvidenceEdge, Prediction, edge_key
+from .evidence import SCHEMA_VERSION, EvidenceEdge, Prediction, edge_key
 
 SAFE_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _SLUG = re.compile(r"[^a-z0-9]+")
@@ -460,6 +460,10 @@ class EvidenceWriter:
             {"id": source, "props": _clean({
                 **manifest,
                 "source": source,
+                # Stamped by the writer, not taken from the caller: it states
+                # what this code wrote, which is the one thing a caller is not
+                # in a position to promise.
+                "schema": SCHEMA_VERSION,
                 "written_at": datetime.now(timezone.utc).isoformat(),
             })},
         )

@@ -1,0 +1,102 @@
+{
+  "schema": "evidence/v1",
+  "note": "What a conforming validator must say about each package that spec/conformance/build.py writes. must_fail and should_warn are exact sets, not minimums: a validator that reports a rule not listed here is as wrong as one that misses a rule that is.",
+  "cases": {
+    "reference": {
+      "store": "reference.rl",
+      "must_fail": [],
+      "should_warn": [],
+      "why": "The package every other case is damaged from. Two predictions, one explanation each, one of them deliberately without a fidelity pair -- and a manifest that declares that, which is what keeps it conforming."
+    },
+    "silent-fidelity": {
+      "store": "silent-fidelity.rl",
+      "must_fail": [
+        "honesty.unscored-fidelity-declared"
+      ],
+      "should_warn": [],
+      "why": "The reference package with its declaration removed. Nothing else changed: the same unscored explanation is now presented as though no check was missing. This is the case the format exists for."
+    },
+    "bare-not-run": {
+      "store": "bare-not-run.rl",
+      "must_fail": [
+        "manifest.not-run-reason"
+      ],
+      "should_warn": [],
+      "why": "The declaration recorded as true rather than as a reason. A reader learns a check was skipped and nothing about whether that matters."
+    },
+    "inconsistent-sparsity": {
+      "store": "inconsistent-sparsity.rl",
+      "must_fail": [
+        "explanation.sparsity"
+      ],
+      "should_warn": [],
+      "why": "candidate_edges overwritten with the number of edges kept, the common denominator mistake. The overstatement is not itself detectable; the sparsity it no longer agrees with is."
+    },
+    "understated-denominator": {
+      "store": "understated-denominator.rl",
+      "must_fail": [
+        "explanation.denominator",
+        "explanation.sparsity"
+      ],
+      "should_warn": [],
+      "why": "A denominator smaller than the evidence it is the denominator for, which is a writer bug rather than a judgement call."
+    },
+    "miscounted-kept-edges": {
+      "store": "miscounted-kept-edges.rl",
+      "must_fail": [
+        "explanation.kept-edges-match"
+      ],
+      "should_warn": [],
+      "why": "A stored count that disagrees with the evidence actually linked, which makes every summary built from the property wrong while the store itself looks fine."
+    },
+    "forged-id": {
+      "store": "forged-id.rl",
+      "must_fail": [
+        "prediction.id-derivation"
+      ],
+      "should_warn": [],
+      "why": "A prediction relabelled to another model in place. Its id no longer derives from its own properties, so it would silently fail to merge with the same prediction from a rerun."
+    },
+    "forged-method": {
+      "store": "forged-method.rl",
+      "must_fail": [
+        "explanation.id-derivation"
+      ],
+      "should_warn": [],
+      "why": "An explanation relabelled to another method in place. Its id no longer says which method's fidelity and sparsity it carries, which is how a literature layer could overwrite a model's."
+    },
+    "no-manifest": {
+      "store": "no-manifest.rl",
+      "must_fail": [
+        "honesty.unscored-fidelity-declared",
+        "manifest.present"
+      ],
+      "should_warn": [],
+      "why": "No record of who wrote the store. Two rules fail, because with the manifest goes the declaration it carried -- which is the point: provenance is not decoration."
+    },
+    "undated-manifest": {
+      "store": "undated-manifest.rl",
+      "must_fail": [
+        "manifest.provenance"
+      ],
+      "should_warn": [],
+      "why": "A layer with no record of when it was written, so a reader cannot tell what came before what."
+    },
+    "orphan-edge": {
+      "store": "orphan-edge.rl",
+      "must_fail": [
+        "edge.endpoints"
+      ],
+      "should_warn": [],
+      "why": "Evidence edges that no longer resolve to the entities they are claims about."
+    },
+    "scrambled-ranks": {
+      "store": "scrambled-ranks.rl",
+      "must_fail": [
+        "evidence.rank-order"
+      ],
+      "should_warn": [],
+      "why": "Ranks that do not follow the weights, so the order a reader sees is not the order of the evidence."
+    }
+  }
+}
