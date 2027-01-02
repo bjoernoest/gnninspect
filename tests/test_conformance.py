@@ -168,6 +168,47 @@ with tempfile.TemporaryDirectory() as tmp:
           {p["id"] for p in read_json(as_json).predictions} == prediction_ids(back),
           "ids differ")
 
+    # --- the audit, against a real store -------------------------------
+    from gnninspect.audit import audit, cases_from_store
+
+    conn = connect(str(built["reference"]))
+    try:
+        cases = cases_from_store(conn)
+    finally:
+        close = getattr(conn, "close", None)
+        if close:
+            close()
+
+    check("the audit reads both explanations out of a store", len(cases) == 2,
+          str(len(cases)))
+    check("it recovers the flags the writer stored",
+          any("hub_concentration" in c.flags for c in cases),
+          str([sorted(c.flags) for c in cases]))
+    check("it recovers fid+ where there is one",
+          sorted(c.fidelity is None for c in cases) == [False, True],
+          str([c.fidelity for c in cases]))
+
+    findings = audit(cases, package="reference")
+    kinds = set(findings.by_kind())
+    check("the unscored explanation is reported as unscored",
+          "unscored" in kinds, str(kinds))
+    check("the audit finds nothing it was not given grounds for",
+          "sufficient-and-unnecessary" not in kinds,
+          "no fid- is recorded in the reference package, so the combined "
+          "finding must be withheld")
+    check("a single-edge explanation through one neighbour reads as hub-carried",
+          "hub-carried" in kinds, str(kinds))
+
+    # The same cases through the other encoding must give the same findings.
+    from gnninspect.audit import cases_from_document
+
+    document_cases = cases_from_document(document)
+    check("the audit says the same thing in either encoding",
+          {(f.kind, f.case) for f in audit(document_cases).findings}
+          == {(f.kind, f.case) for f in findings.findings},
+          str({(f.kind, f.case) for f in audit(document_cases).findings}
+              ^ {(f.kind, f.case) for f in findings.findings}))
+
 print()
 print(f"{len(FAILURES)} failure(s)" if FAILURES else "all checks passed")
 sys.exit(1 if FAILURES else 0)

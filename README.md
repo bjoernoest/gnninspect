@@ -206,6 +206,43 @@ rank order that follows the weights. One is the reason for the rest:
 > `not_run__per_case_fidelity`. An empty field a reader can mistake for a
 > passed check is the failure this format exists to prevent.
 
+## Is the explanation worth anything?
+
+Validation asks whether a package is well formed. The audit asks the question
+people actually have:
+
+```bash
+gnninspect-audit evidence/run.json
+gnninspect-audit evidence/v1.rl --fail-on sufficient-and-unnecessary   # for CI
+gnninspect-audit --checks                                              # the ten checks
+```
+
+```
+evidence/v1.rl: 1 of 2 explanations have something to look at
+
+unscored  (1 of 2)
+  paper_2 -> Theory (gnnexplainer): no fid+ recorded
+
+hub-carried  (1 of 2)
+  paper_2 -> Theory (gnnexplainer): one node holds 100% of the weight
+
+not run, as the package itself declares:
+  per_case_fidelity: one of the two explanations was packaged without a fidelity pair
+```
+
+The finding it exists for is the one nobody looks for. An explanation can
+reproduce a prediction (keep only those edges, the score survives) *and* not be
+needed for it (drop them all, the score survives too). Both numbers read well
+in a paper. Together they say the mask found *a* sufficient subgraph rather
+than the reason — which is the state [11 of the 24 Cora
+predictions](examples/cora) are in.
+
+It reads a package and never runs a model, the same rule the adapters keep.
+That is what lets it run in CI, on someone else's published run, and on a store
+written a year ago. A finding is not a verdict: it says look here, and gives
+the number that made it say so. Where a check could not run, it says that too,
+rather than letting a clean report stand in for a checked one.
+
 [`spec/conformance/`](spec/conformance) is how a writer proves it conforms: a
 reference package as data, a builder that writes it and twelve damaged
 versions of it, and `cases.json` saying exactly which rules each one must fail.

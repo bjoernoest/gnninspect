@@ -37,6 +37,13 @@ First release on PyPI. 0.1.0 was tagged in the repository and never published.
   store now records its own `schema_definition`, so the trip back does not
   need anyone to guess which property holds a label's key.
 
+- **`gnninspect-audit`** — ten checks on whether the explanations in a package
+  are worth anything, as opposed to whether the package is well formed. The
+  one it exists for is an explanation that both reproduces a prediction and is
+  not needed for it. Reads a package, never runs a model, so it works in CI and
+  on somebody else's published run; `--fail-on` makes it a gate. It withholds
+  any finding it lacks the numbers for and reports that as `unscored` instead.
+
 ### Reading other people's models
 
 - **`gnninspect/adapters/`**, a registry with a written

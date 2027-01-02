@@ -48,6 +48,7 @@ Changelog = "https://github.com/bjoernoest/gnninspect/blob/main/CHANGELOG.md"
 gnninspect-brief = "gnninspect.brief:main"
 gnninspect-browser = "gnninspect.browser:main"
 gnninspect-validate = "gnninspect.validate:main"
+gnninspect-audit = "gnninspect.audit:main"
 
 [tool.hatch.build.targets.wheel]
 # The query cookbook lives inside the package rather than beside it: a
