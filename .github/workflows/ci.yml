@@ -21,8 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install relate
-        run: python -m pip install --upgrade pip && pip install relate-db
+      - name: Install relate, and the package itself
+        # Installed rather than just imported from the checkout: the
+        # conformance step runs gnninspect-validate, so the console scripts in
+        # pyproject.toml are under test too.
+        run: python -m pip install --upgrade pip && pip install -e . relate-db
       - name: Report the engine version under test
         run: |
           python - <<'PY'
@@ -33,7 +36,8 @@ jobs:
           PY
       - name: Tests against fakes
         run: |
-          for t in tests/test_adapters.py tests/test_agent.py \
+          for t in tests/test_adapters.py tests/test_pyg_adapter.py \
+                   tests/test_validate.py tests/test_agent.py \
                    tests/test_delivery.py \
                    tests/test_literature.py tests/test_pipeline.py \
                    tests/test_provenance.py \
@@ -43,6 +47,17 @@ jobs:
           done
       - name: Tests against a real Relate store
         run: python tests/test_relate.py
+
+      # The spec is only worth something if a package that breaks a rule
+      # actually fails on that rule, so the conformance packages are built and
+      # checked on every run.
+      - name: Conformance suite
+        run: python tests/test_conformance.py
+
+      - name: The reference package conforms from the command line
+        run: |
+          python spec/conformance/build.py --out build/conformance
+          gnninspect-validate build/conformance/reference.rl --strict
 
   browser:
     # The loader's own tests run against a fake engine. This job opens a store

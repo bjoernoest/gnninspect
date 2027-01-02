@@ -1,0 +1,206 @@
+{
+  "schema": "evidence/v1",
+  "title": "gnninspect evidence package",
+  "description": "A prediction, the explanation that is supposed to support it, and what was and was not checked about it -- written as a graph so a reader can ask questions of it instead of rereading a report. This file is the format as data; spec/evidence-v1.md is the same thing in prose.",
+  "nodes": {
+    "Prediction": {
+      "key": "id",
+      "required": [
+        "id",
+        "score",
+        "model",
+        "version",
+        "src_key",
+        "dst_key"
+      ],
+      "optional": [
+        "rank"
+      ],
+      "property_prefixes": {
+        "flag_": "a check's result, one property per flag"
+      },
+      "description": "One claim: this subject stands in this relation to this object, according to this model at this version."
+    },
+    "Explanation": {
+      "key": "id",
+      "required": [
+        "id",
+        "method",
+        "candidate_edges"
+      ],
+      "optional": [
+        "fidelity",
+        "sparsity",
+        "threshold",
+        "kept_edges",
+        "hyperparameters"
+      ],
+      "description": "One method's account of one prediction. A prediction may carry several, and they must not overwrite each other."
+    },
+    "Edge": {
+      "key": "key",
+      "required": [
+        "key",
+        "rel_type",
+        "src",
+        "dst"
+      ],
+      "description": "A reified relationship, so an explanation can point at an edge. key is src|rel_type|dst."
+    },
+    "PackageManifest": {
+      "key": "id",
+      "required": [
+        "id",
+        "source",
+        "written_at",
+        "schema"
+      ],
+      "property_prefixes": {
+        "not_run__": "a check this layer did not run, valued with the reason"
+      },
+      "description": "One per source that has written to the store. Evidence accumulates, so provenance is per layer rather than per file."
+    }
+  },
+  "relationships": {
+    "PREDICTS_SUBJECT": {
+      "from": "Prediction",
+      "to": "entity",
+      "cardinality": "exactly one"
+    },
+    "PREDICTS_OBJECT": {
+      "from": "Prediction",
+      "to": "entity",
+      "cardinality": "exactly one"
+    },
+    "EXPLAINED_BY": {
+      "from": "Prediction",
+      "to": "Explanation",
+      "cardinality": "zero or more"
+    },
+    "EVIDENCE": {
+      "from": "Explanation",
+      "to": "Edge",
+      "properties": [
+        "weight",
+        "rank",
+        "hop"
+      ],
+      "cardinality": "zero or more"
+    },
+    "FROM": {
+      "from": "Edge",
+      "to": "entity",
+      "cardinality": "exactly one"
+    },
+    "TO": {
+      "from": "Edge",
+      "to": "entity",
+      "cardinality": "exactly one"
+    }
+  },
+  "identifiers": {
+    "Prediction.id": "p_ + sha256(model \\u001f version \\u001f src_key \\u001f dst_key)[:16]",
+    "Explanation.id": "x_ + Prediction.id without its p_ prefix + _ + slug(method)",
+    "Edge.key": "src_key + | + rel_type + | + dst_key"
+  },
+  "reader_queries": {
+    "predictions": "MATCH (p:Prediction) OPTIONAL MATCH (p)-[:PREDICTS_SUBJECT]->(s) OPTIONAL MATCH (p)-[:PREDICTS_OBJECT]->(o) RETURN p.id AS id, p.model AS model, p.version AS version, p.src_key AS src_key, p.dst_key AS dst_key, p.score AS score, count(DISTINCT s) AS subjects, count(DISTINCT o) AS objects",
+    "explanations": "MATCH (x:Explanation) OPTIONAL MATCH (p:Prediction)-[:EXPLAINED_BY]->(x) RETURN x.id AS id, x.method AS method, x.fidelity AS fidelity, x.sparsity AS sparsity, x.candidate_edges AS candidate_edges, x.kept_edges AS kept_edges, x.hyperparameters AS hyperparameters, count(DISTINCT p) AS predictions, collect(DISTINCT p.id) AS prediction_ids",
+    "evidence": "MATCH (x:Explanation)-[ev:EVIDENCE]->(e:Edge) RETURN x.id AS explanation, e.key AS edge, ev.weight AS weight, ev.rank AS rank, ev.hop AS hop",
+    "edges": "MATCH (e:Edge) OPTIONAL MATCH (e)-[:FROM]->(a) OPTIONAL MATCH (e)-[:TO]->(b) RETURN e.key AS key, e.rel_type AS rel_type, e.src AS src, e.dst AS dst, count(DISTINCT a) AS from_count, count(DISTINCT b) AS to_count",
+    "manifests": "MATCH (m:PackageManifest) RETURN properties(m) AS properties"
+  },
+  "rules": [
+    {
+      "id": "prediction.id-derivation",
+      "level": "MUST",
+      "summary": "A Prediction id is p_ plus the first 16 hex of sha256(model US version US src_key US dst_key), so the same prediction from a rerun resolves to the same node."
+    },
+    {
+      "id": "prediction.endpoints",
+      "level": "MUST",
+      "summary": "Every Prediction points at exactly one subject and one object."
+    },
+    {
+      "id": "prediction.unique-id",
+      "level": "MUST",
+      "summary": "Prediction ids are unique."
+    },
+    {
+      "id": "explanation.id-derivation",
+      "level": "MUST",
+      "summary": "An Explanation id is x_ plus its Prediction's id without the p_ prefix, plus a slug of the method, so two methods on one prediction cannot overwrite each other's fidelity and sparsity."
+    },
+    {
+      "id": "explanation.one-prediction",
+      "level": "MUST",
+      "summary": "Every Explanation hangs off exactly one Prediction."
+    },
+    {
+      "id": "explanation.denominator",
+      "level": "MUST",
+      "summary": "candidate_edges is the size of the space the mask chose from, so it is present, positive whenever there is evidence, and never smaller than the evidence it is the denominator for."
+    },
+    {
+      "id": "explanation.kept-edges-match",
+      "level": "MUST",
+      "summary": "A stored kept_edges equals the number of EVIDENCE links."
+    },
+    {
+      "id": "explanation.sparsity",
+      "level": "MUST",
+      "summary": "A stored sparsity equals 1 - kept_edges / candidate_edges."
+    },
+    {
+      "id": "evidence.rank-order",
+      "level": "MUST",
+      "summary": "EVIDENCE ranks run 1..n within an explanation, by descending absolute weight, so a reader sees the same order however the writer batched it."
+    },
+    {
+      "id": "edge.endpoints",
+      "level": "MUST",
+      "summary": "A reified Edge has exactly one FROM and one TO, so an evidence edge always resolves to the two entities it is a claim about."
+    },
+    {
+      "id": "edge.referenced",
+      "level": "MUST",
+      "summary": "Every EVIDENCE link resolves to an Edge that exists."
+    },
+    {
+      "id": "manifest.present",
+      "level": "MUST",
+      "summary": "A package carries at least one PackageManifest: a store with no record of who wrote it cannot be read as evidence."
+    },
+    {
+      "id": "manifest.provenance",
+      "level": "MUST",
+      "summary": "Every manifest names its source and when it was written, so a layer added later is never indistinguishable from the original."
+    },
+    {
+      "id": "manifest.not-run-reason",
+      "level": "MUST",
+      "summary": "A not_run__<check> entry carries a reason as text. A bare true says a check was skipped without saying why, which a reader cannot act on."
+    },
+    {
+      "id": "honesty.unscored-fidelity-declared",
+      "level": "MUST",
+      "summary": "If an explanation carries no fidelity, some manifest declares not_run__per_case_fidelity. An empty field a reader can mistake for a passed check is the failure this format exists to prevent."
+    },
+    {
+      "id": "manifest.schema-version",
+      "level": "SHOULD",
+      "summary": "A manifest states the format it was written to, as schema: 'evidence/v1'."
+    },
+    {
+      "id": "explanation.hyperparameters-json",
+      "level": "SHOULD",
+      "summary": "Stored hyperparameters parse as JSON, so a reader can get at them without guessing the encoding."
+    },
+    {
+      "id": "evidence.nonzero-weight",
+      "level": "SHOULD",
+      "summary": "An evidence edge carries a non-zero weight. A zero-weight edge is a claim of support with no support in it."
+    }
+  ],
+  "conformance": "spec/conformance/: reference.json is the reference package as data, build.py writes it and the packages that must fail, cases.json says what a validator must report for each."
+}
