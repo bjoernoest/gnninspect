@@ -189,4 +189,5 @@ read, and has a commented block to point at the paper once it exists.
 
 ## License
 
-AGPL-3.0-only.
+MIT. The vendored copy of Cytoscape.js under `web/vendor/` is MIT too, with
+its own licence file beside it.
