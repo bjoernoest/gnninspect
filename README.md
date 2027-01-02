@@ -166,6 +166,14 @@ stored. It cannot invent a score and have it pass.
 | `examples/cora/` | the runnable example |
 | `examples/vantagego/` | the gene-function adapters ([docs](docs/GENE_FUNCTION.md)) |
 
+Each prediction is stored as a Toulmin-style argument: the claim is the
+`Prediction`, the grounds are the evidence edges, the warrant is the
+`Explanation` that ties them to the score, the qualifier is the score with
+fidelity and sparsity, and the rebuttal is the flags. The frame is there to
+make an empty part visible -- a warrant whose fidelity was never computed is a
+broken argument, not a silent gap. [Why this
+shape](spec/evidence-v1.md#why-this-shape) has the table.
+
 ## The format, and checking a package against it
 
 The store is a format, not just whatever this package happens to write:

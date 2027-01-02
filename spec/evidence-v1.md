@@ -15,6 +15,33 @@ of packages that must fail, and `gnninspect-validate` is one implementation of
 the rules below -- not the definition of them. A writer in another language
 conforms by satisfying this document, not by calling that code.
 
+## Why this shape
+
+A prediction with an explanation attached is an argument, and the format's
+four node kinds are the parts of one. Toulmin's account of an argument
+(*The Uses of Argument*, 1958) names six; a reader checks an argument by
+asking for each part in turn.
+
+| Toulmin | the question | in a package |
+| --- | --- | --- |
+| claim | what is proposed? | `Prediction`: subject, object, score |
+| grounds | on what evidence? | the `EVIDENCE` edges the explanation kept, with their weights |
+| warrant | why does that evidence bear on the claim? | `Explanation`: the method that ties those edges to the score |
+| backing | what else supports the warrant? | layers added later: literature candidates, annotation provenance, other networks |
+| qualifier | how strongly is it claimed? | the score, and the explanation's `fidelity` and `sparsity` |
+| rebuttal | when would it not hold? | the `flag_*` properties, and a reader's `refuted` verdict |
+
+The frame earns its place by making an empty part visible. A prediction with
+grounds but no warrant, or a warrant whose fidelity was never computed, is a
+recognisable kind of broken argument rather than a gap nobody notices -- which
+is why `not_run__*` sits on the manifest and why
+`honesty.unscored-fidelity-declared` is a MUST. A missing qualifier is not a
+strong claim; it is an unqualified one, and a reader is entitled to know which
+they are being handed.
+
+Backing stays a candidate, and the format keeps it that way: a literature edge
+says a paper may report the link, not that it does.
+
 ## The shape
 
 Four kinds of node carry the format. Everything else in a store -- genes,
