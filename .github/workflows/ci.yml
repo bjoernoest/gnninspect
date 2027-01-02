@@ -88,6 +88,24 @@ jobs:
           gnninspect-audit build/conformance/reference.rl \
             --fail-on sufficient-and-unnecessary
 
+      # cora.json is what the Colab notebook audits first. It is rewritten from
+      # the fixture with the committed writer, so it cannot drift from the
+      # format, and the headline count is pinned so it cannot drift from the
+      # README either.
+      - name: The notebook's Cora package is current, conforms, and says 11 of 24
+        run: |
+          python examples/cora/package_fixture.py --out build/cora.json
+          python - <<'EOF'
+          import json
+          a = json.load(open("build/cora.json")); b = json.load(open("examples/cora/cora.json"))
+          for d in (a, b):
+              for m in d["manifests"]:
+                  m.pop("written_at", None)
+          assert a == b, "examples/cora/cora.json is stale: rerun examples/cora/package_fixture.py"
+          EOF
+          gnninspect-validate examples/cora/cora.json --strict
+          gnninspect-audit examples/cora/cora.json | head -1 | grep -q "11 of 24"
+
   browser:
     # The loader's own tests run against a fake engine. This job opens a store
     # written by the Python build in the real wasm engine, which is where the

@@ -237,6 +237,11 @@ in a paper. Together they say the mask found *a* sufficient subgraph rather
 than the reason — which is the state [11 of the 24 Cora
 predictions](examples/cora) are in.
 
+**Try it on Cora without installing anything:**
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bjoernoest/gnninspect/blob/colab-notebook/examples/cora/audit_on_colab.ipynb)
+audits a packaged run in seconds, then trains the GCN, explains 24 predictions
+and audits your own.
+
 It reads a package and never runs a model, the same rule the adapters keep.
 That is what lets it run in CI, on someone else's published run, and on a store
 written a year ago. A finding is not a verdict: it says look here, and gives
