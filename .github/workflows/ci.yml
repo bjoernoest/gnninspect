@@ -38,6 +38,7 @@ jobs:
         run: |
           for t in tests/test_adapters.py tests/test_pyg_adapter.py \
                    tests/test_validate.py tests/test_json_codec.py \
+                   tests/test_audit.py \
                    tests/test_agent.py \
                    tests/test_delivery.py \
                    tests/test_literature.py tests/test_pipeline.py \
@@ -79,6 +80,13 @@ jobs:
           assert "relate" not in sys.modules, "the JSON path pulled in an engine"
           EOF
           gnninspect-validate build/smoke.json --strict
+
+      # The audit is meant to be a CI gate for other people, so it is one here.
+      - name: Audit the reference package
+        run: |
+          gnninspect-audit build/conformance/reference.rl
+          gnninspect-audit build/conformance/reference.rl \
+            --fail-on sufficient-and-unnecessary
 
   browser:
     # The loader's own tests run against a fake engine. This job opens a store
